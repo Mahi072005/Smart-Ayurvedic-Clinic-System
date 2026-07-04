@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyurClinic — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --forest:#1a3a2a;--leaf:#2d6a4f;--herb:#40916c;--mint:#74c69d;
+  --gold:#c9a84c;--gold-lt:#f0d080;--cream:#faf6ee;--sand:#f0e8d5;
+  --text:#1c2b20;--muted:#6b7c6e;--white:#fff;
+}
+
+body{
+  min-height:100vh;display:flex;
+  font-family:'DM Sans',sans-serif;
+  background:var(--forest);
+  overflow:hidden;
+}
+
+/* ── Botanical BG ── */
+.bg-art{
+  position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;
+}
+.bg-art svg{width:100%;height:100%;opacity:.12}
+
+/* ── Leaf particles ── */
+.leaf{
+  position:absolute;width:40px;height:40px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 C35 8 38 22 20 38 C2 22 5 8 20 2Z' fill='%2374c69d' opacity='.5'/%3E%3C/svg%3E") no-repeat center/contain;
+  animation:floatLeaf linear infinite;
+  opacity:0;
+}
+@keyframes floatLeaf{
+  0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+  10%{opacity:.6}
+  90%{opacity:.3}
+  100%{transform:translateY(-100px) rotate(360deg);opacity:0}
+}
+
+/* ── Split layout ── */
+.left-panel{
+  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:60px;position:relative;z-index:1;
+}
+
+.brand-glyph{
+  width:120px;height:120px;margin-bottom:32px;
+  background:radial-gradient(circle at 40% 40%,var(--mint),var(--leaf));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 60px rgba(116,198,157,.3);
+  animation:pulseGlow 3s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 0 40px rgba(116,198,157,.3)}
+  50%{box-shadow:0 0 80px rgba(116,198,157,.5)}
+}
+.brand-glyph svg{width:60px;height:60px;}
+
+.brand-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:300;color:var(--cream);
+  letter-spacing:.05em;line-height:1;
+  animation:fadeUp .8s ease both;
+}
+.brand-tagline{
+  font-size:14px;color:var(--mint);letter-spacing:.2em;text-transform:uppercase;
+  margin-top:12px;opacity:.8;
+  animation:fadeUp .8s .15s ease both;
+}
+.brand-desc{
+  font-size:15px;color:rgba(250,246,238,.5);line-height:1.7;
+  max-width:320px;text-align:center;margin-top:30px;
+  animation:fadeUp .8s .25s ease both;
+}
+
+/* ── Right panel ── */
+.right-panel{
+  width:480px;min-height:100vh;
+  background:var(--cream);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:60px 50px;position:relative;z-index:1;
+  animation:slideIn .7s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes slideIn{
+  from{transform:translateX(80px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+
+/* Decorative corner */
+.right-panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--leaf),var(--gold),var(--mint));
+}
+
+.panel-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;font-weight:600;color:var(--forest);
+  margin-bottom:6px;
+}
+.panel-sub{font-size:14px;color:var(--muted);margin-bottom:36px;}
+
+/* ── Role Toggle ── */
+.role-toggle{
+  display:flex;background:#e8ede9;border-radius:50px;
+  padding:4px;margin-bottom:32px;position:relative;
+}
+.role-indicator{
+  position:absolute;top:4px;bottom:4px;left:4px;
+  width:calc(50% - 4px);background:var(--forest);
+  border-radius:50px;transition:.3s cubic-bezier(.34,1.56,.64,1);
+  z-index:0;
+}
+.role-toggle.doctor .role-indicator{transform:translateX(100%)}
+.role-btn{
+  flex:1;padding:10px;border:none;background:transparent;
+  cursor:pointer;font-weight:600;font-size:13px;
+  border-radius:50px;z-index:1;position:relative;
+  transition:color .3s;color:var(--muted);letter-spacing:.05em;
+  font-family:'DM Sans',sans-serif;
+}
+.role-btn.active{color:var(--cream)}
+
+/* ── Input groups ── */
+.field{position:relative;margin-bottom:20px;}
+.field label{
+  display:block;font-size:11px;font-weight:600;
+  color:var(--leaf);letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.field-wrap{
+  display:flex;align-items:center;gap:12px;
+  background:#fff;border:1.5px solid #d5e0d7;
+  border-radius:12px;padding:0 16px;
+  transition:.2s;
+}
+.field-wrap:focus-within{
+  border-color:var(--herb);
+  box-shadow:0 0 0 3px rgba(64,145,108,.12);
+}
+.field-wrap i{color:var(--herb);font-size:15px;min-width:20px;}
+.field-wrap input{
+  flex:1;padding:14px 0;border:none;outline:none;
+  background:transparent;font-size:14px;color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+.field-wrap input::placeholder{color:#aab8ae;}
+
+/* ── Submit ── */
+.login-btn{
+  width:100%;padding:16px;border:none;border-radius:12px;
+  background:linear-gradient(135deg,var(--forest),var(--leaf));
+  color:var(--cream);font-size:15px;font-weight:600;
+  cursor:pointer;position:relative;overflow:hidden;
+  font-family:'DM Sans',sans-serif;letter-spacing:.05em;
+  transition:.3s;margin-top:8px;
+}
+.login-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--leaf),var(--gold));
+  opacity:0;transition:.3s;
+}
+.login-btn:hover::before{opacity:1}
+.login-btn span{position:relative;z-index:1;}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(26,58,42,.3);}
+
+/* ── Register link ── */
+.reg-link{
+  text-align:center;margin-top:24px;font-size:13px;color:var(--muted);
+}
+.reg-link a{color:var(--leaf);font-weight:600;text-decoration:none;}
+.reg-link a:hover{color:var(--gold);}
+
+/* ── Divider ── */
+.divider{
+  display:flex;align-items:center;gap:12px;margin:20px 0;
+}
+.divider span{font-size:11px;color:var(--muted);white-space:nowrap;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#d5e0d7;}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;top:24px;right:24px;
+  background:var(--forest);color:var(--cream);
+  padding:14px 22px;border-radius:10px;font-size:13px;
+  transform:translateY(-80px);opacity:0;transition:.4s;z-index:999;
+  border-left:3px solid var(--gold);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@keyframes fadeUp{
+  from{transform:translateY(20px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+@media(max-width:768px){
+  .left-panel{display:none}
+  .right-panel{width:100%;padding:40px 30px}
+}
+</style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-art">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="150" r="300" fill="#2d6a4f"/>
+    <circle cx="900" cy="600" r="250" fill="#1a3a2a"/>
+    <path d="M600,0 Q800,200 600,400 Q400,200 600,0Z" fill="#40916c" opacity=".3"/>
+    <path d="M0,400 Q200,200 400,400 Q200,600 0,400Z" fill="#74c69d" opacity=".15"/>
+    <path d="M800,100 Q1100,300 900,600 Q700,300 800,100Z" fill="#c9a84c" opacity=".08"/>
+  </svg>
+</div>
+
+<!-- Floating leaves -->
+<div id="leaves"></div>
+
+<!-- Left panel -->
+<div class="left-panel">
+  <img src="{{ url_for('static', filename='logo.png') }}" alt="Dr Ela's Clinic" style="height:90px;width:auto;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:20px;">
+  <h1 class="brand-name">Dr Ela's Clinic</h1>
+  <p class="brand-tagline">Ancient Wisdom · Modern Care</p>
+  <p class="brand-desc">Rooted in 5,000 years of Ayurvedic tradition, delivered through a portal built for your healing journey.</p>
+</div>
+
+<!-- Right panel -->
+<div class="right-panel">
+  <h2 class="panel-title">Welcome back</h2>
+  <p class="panel-sub">Sign in to your healing portal</p>
+
+  <!-- Role toggle -->
+  <div class="role-toggle" id="roleToggle">
+    <div class="role-indicator"></div>
+    <button class="role-btn active" onclick="setRole('patient',this)">🌿 Patient</button>
+    <button class="role-btn" onclick="setRole('doctor',this)">⚕️ Doctor</button>
+  </div>
+
+  <!-- Email -->
+  <div class="field">
+    <label>Email Address</label>
+    <div class="field-wrap">
+      <i class="fas fa-envelope"></i>
+      <input type="email" id="email" placeholder="your@email.com">
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="field">
+    <label>Password</label>
+    <div class="field-wrap">
+      <i class="fas fa-lock"></i>
+      <input type="password" id="password" placeholder="••••••••">
+    </div>
+  </div>
+
+  <button class="login-btn" onclick="login()"><span>Sign In to Portal</span></button>
+
+  <div class="reg-link">
+    <p>New to AyurClinic? <a href="/register">Create account</a></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let role = 'patient';
+
+// Spawn leaves
+(function(){
+  const c = document.getElementById('leaves');
+  for(let i=0;i<12;i++){
+    const l = document.createElement('div');
+    l.className = 'leaf';
+    l.style.cssText = `left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s;width:${20+Math.random()*30}px;height:${20+Math.random()*30}px;`;
+    c.appendChild(l);
+  }
+})();
+
+function setRole(r, btn){
+  role = r;
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const toggle = document.getElementById('roleToggle');
+  if(r==='doctor') toggle.classList.add('doctor');
+  else toggle.classList.remove('doctor');
+}
+
+function showToast(msg,ok){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderLeftColor = ok ? '#74c69d' : '#c0392b';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function validateEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+function validatePassword(p){return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(p);}
+
+function login(){
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  if(!email||!password){showToast('Please fill all fields');return;}
+  if(!validateEmail(email)){showToast('Enter a valid email address');return;}
+  if(role==='patient'&&!validatePassword(password)){showToast('Weak password format');return;}
+
+  fetch('/login',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email,password,role})
+  }).then(r=>r.json()).then(d=>{
+    if(d.success){
+      showToast('Welcome back! Redirecting…',true);
+      setTimeout(()=>window.location.href = d.role==='doctor' ? '/doctor_dashboard' : '/dashboard', 900);
+    } else {
+      showToast('Invalid credentials. Please try again.');
+    }
+  }).catch(()=>showToast('Server error. Try again.'));
+}
+</script>
+</body>
+</html>

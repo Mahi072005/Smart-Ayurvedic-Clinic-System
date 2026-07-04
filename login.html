@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Clinic Login | Ayurvedic Clinic</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="center fade-in">
+
+<form action="login.php" method="POST" class="card slide-up">
+    <h2>🌿 Welcome to Ayurvedic Clinic</h2>
+    <p style="text-align:center; font-size:1.1em; color:#555;">
+        Experience holistic healing through traditional Ayurvedic care. Please login to continue.
+    </p>
+
+    <input type="text" name="name" placeholder="Enter Full Name" required />
+
+    <select name="role" id="role" onchange="toggleFields()" required>
+        <option value="">Select Role</option>
+        <option value="doctor">Doctor</option>
+        <option value="patient">Patient</option>
+    </select>
+
+    <!-- Patient ID -->
+    <input
+        type="text"
+        name="patient_id"
+        id="patient_id"
+        placeholder="Patient ID"
+        style="display:none;"
+    />
+
+    <!-- Doctor Password -->
+    <input
+        type="password"
+        name="password"
+        id="password"
+        placeholder="Doctor Password"
+        style="display:none;"
+    />
+
+    <button type="submit">Login</button>
+</form>
+
+<script>
+function toggleFields() {
+    const role = document.getElementById("role").value;
+    const password = document.getElementById("password");
+    const patientId = document.getElementById("patient_id");
+    password.style.display = "none";
+    patientId.style.display = "none";
+
+    if (role === "doctor") {
+        password.style.display = "block";
+    } else if (role === "patient") {
+        patientId.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Ayurvedic Diet Plan</title>
+
+<style>
+
+body{
+font-family:'Segoe UI';
+background:#f4f6f9;
+padding:40px;
+}
+
+.card{
+
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.meal{
+padding:15px;
+border-bottom:1px solid #eee;
+}
+
+.meal h3{
+color:#4e73df;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Today's Ayurvedic Diet</h1>
+
+{% for d in diets %}
+
+<div class="meal">
+
+<h3>{{d.meal_type}}</h3>
+
+<p>{{d.diet}}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

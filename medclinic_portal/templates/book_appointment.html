@@ -1,0 +1,1305 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Book Appointment — Dr. Ela's Ayurvedic Clinic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  :root{
+    --forest:#0a3d2f;--leaf:#2e7d32;--leaf-lt:#4caf50;
+    --cream:#fdf6ec;--cream-dk:#f5ead8;
+    --gold:#c8a45a;--gold-lt:#e8d09a;--bark:#6b4e2a;
+    --text:#1a1a1a;--muted:#6b6b6b;--white:#ffffff;
+    --red:#e53935;--red-lt:#fdecea;--green-ok:#1b8c4e;
+    --shadow:0 20px 60px rgba(10,61,47,.13);
+    --tr:.35s cubic-bezier(.25,.46,.45,.94);
+  }
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+
+  /* PAGE LOADER */
+  .page-loader{position:fixed;inset:0;background:var(--forest);z-index:9999;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    transition:opacity .6s ease}
+  .page-loader.done{opacity:0;pointer-events:none}
+  .loader-leaf{width:48px;height:48px;border-radius:50% 0 50% 0;background:var(--gold);animation:leafSpin 1s ease infinite}
+  @keyframes leafSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(.8)}100%{transform:rotate(360deg) scale(1)}}
+  .loader-txt{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(255,255,255,.6);letter-spacing:3px;text-transform:uppercase}
+
+  /* SCROLL TOP */
+  .scroll-top{position:fixed;bottom:84px;right:22px;width:42px;height:42px;border-radius:50%;
+    background:var(--forest);color:var(--gold);display:flex;align-items:center;justify-content:center;
+    font-size:.85rem;cursor:pointer;z-index:999;opacity:0;pointer-events:none;transition:all var(--tr);border:none;outline:none}
+  .scroll-top.show{opacity:1;pointer-events:all}
+  .scroll-top:hover{background:var(--gold);color:var(--forest);transform:translateY(-3px)}
+
+  /* WHATSAPP */
+  .wa-float{position:fixed;bottom:22px;right:22px;width:54px;height:54px;border-radius:50%;
+    background:#25d366;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 28px rgba(37,211,102,.45);z-index:998;transition:all var(--tr)}
+  .wa-float:hover{transform:scale(1.12) rotate(-8deg)}
+  .wa-float i{color:#fff;font-size:1.5rem}
+
+  /* MOBILE NAV */
+  .mobile-nav{position:fixed;inset:0;background:var(--forest);z-index:200;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;transform:translateX(100%)}
+  .mobile-nav.open{opacity:1;pointer-events:all;transform:translateX(0)}
+  .mobile-nav a{font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:var(--cream);font-weight:600;
+    padding:8px 28px;border-radius:8px;transition:color .2s,transform .2s}
+  .mobile-nav a:hover{color:var(--gold);transform:translateX(8px)}
+  .mobile-nav .mob-sub{display:flex;flex-direction:column;align-items:center;gap:4px;
+    border-top:1px solid rgba(255,255,255,.1);padding-top:10px;margin-top:4px}
+  .mobile-nav .mob-sub a{font-size:1rem;color:rgba(255,255,255,.65);padding:5px 18px}
+  .close-mob{position:absolute;top:22px;right:26px;font-size:2rem;color:var(--gold);
+    cursor:pointer;background:none;border:none;transition:transform .3s;line-height:1}
+  .close-mob:hover{transform:rotate(90deg)}
+
+  /* NAVBAR */
+  .site-header{position:fixed;top:0;left:0;width:100%;z-index:100;
+    transition:background var(--tr),box-shadow var(--tr),padding var(--tr)}
+  .site-header.scrolled{background:rgba(255,255,255,.97);
+    box-shadow:0 4px 30px rgba(10,61,47,.10);backdrop-filter:blur(12px)}
+  .hdr-inner{max-width:1280px;margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;transition:padding var(--tr)}
+  .site-header.scrolled .hdr-inner{padding:10px 28px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:42px;width:auto;transition:height var(--tr)}
+  .site-header.scrolled .brand img{height:32px}
+  .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#fff;transition:color var(--tr)}
+  .site-header.scrolled .brand-name{color:var(--forest)}
+  .nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+  .nav-links>li{position:relative}
+  .nav-links>li>a{display:flex;align-items:center;gap:5px;padding:8px 12px;border-radius:8px;
+    font-size:.84rem;font-weight:500;color:rgba(255,255,255,.9);transition:all var(--tr);white-space:nowrap}
+  .site-header.scrolled .nav-links>li>a{color:var(--text)}
+  .nav-links>li>a:hover,.nav-links>li>a.active{background:rgba(200,164,90,.2);color:var(--gold)}
+  .site-header.scrolled .nav-links>li>a:hover,
+  .site-header.scrolled .nav-links>li>a.active{background:rgba(10,61,47,.08);color:var(--forest)}
+  .nav-appt-btn{background:linear-gradient(135deg,var(--gold),#a07c3a)!important;color:#fff!important;
+    border-radius:50px!important;padding:8px 16px!important;font-weight:600!important;
+    box-shadow:0 4px 16px rgba(200,164,90,.35)}
+  .nav-appt-btn:hover{transform:translateY(-2px)!important;box-shadow:0 8px 24px rgba(200,164,90,.5)!important}
+  .site-header.scrolled .nav-appt-btn{color:#fff!important}
+  .dropdown-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(8px);
+    min-width:240px;background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(10,61,47,.16);
+    border:1px solid rgba(200,164,90,.15);padding:8px 0;opacity:0;pointer-events:none;
+    transition:all .25s ease;z-index:50}
+  .nav-links>li:hover .dropdown-menu{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
+  .dropdown-menu a{display:flex;align-items:center;gap:8px;padding:9px 18px;font-size:.83rem;color:var(--muted);transition:all .2s}
+  .dropdown-menu a::before{content:'•';color:var(--gold);font-size:.7rem}
+  .dropdown-menu a:hover{background:var(--cream);color:var(--forest);padding-left:24px}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:none}
+  .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+  .site-header.scrolled .hamburger span{background:var(--forest)}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ANIMATIONS */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+  .reveal.visible{opacity:1;transform:none}
+  .reveal-left{opacity:0;transform:translateX(-48px);transition:opacity .75s ease,transform .75s ease}
+  .reveal-left.visible{opacity:1;transform:none}
+  .reveal-right{opacity:0;transform:translateX(48px);transition:opacity .75s ease,transform .75s ease}
+  .reveal-right.visible{opacity:1;transform:none}
+  .stagger>*{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease}
+  .stagger.visible>*:nth-child(1){transition-delay:.06s}
+  .stagger.visible>*:nth-child(2){transition-delay:.14s}
+  .stagger.visible>*:nth-child(3){transition-delay:.22s}
+  .stagger.visible>*:nth-child(4){transition-delay:.30s}
+  .stagger.visible>*:nth-child(5){transition-delay:.38s}
+  .stagger.visible>*{opacity:1;transform:none}
+
+  /* HERO */
+  .appt-hero{position:relative;min-height:500px;overflow:hidden;
+    background:linear-gradient(135deg,#051f15 0%,var(--forest) 50%,#0d4d38 100%);display:flex;align-items:flex-end}
+  .appt-hero::before{content:'';position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8a45a' fill-opacity='0.035'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+  .hg1{position:absolute;top:-80px;right:-80px;width:440px;height:440px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,164,90,.1) 0%,transparent 70%);pointer-events:none}
+  .hg2{position:absolute;bottom:-60px;left:-60px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(46,125,50,.12) 0%,transparent 70%);pointer-events:none}
+  .hero-deco{position:absolute;pointer-events:none;opacity:.07;font-size:8rem;line-height:1;animation:floatDeco 6s ease-in-out infinite}
+  .hero-deco.d1{top:10%;right:8%;animation-delay:0s}
+  .hero-deco.d2{bottom:15%;left:6%;animation-delay:3s;font-size:5rem}
+  .hero-deco.d3{top:40%;right:28%;animation-delay:1.5s;font-size:4rem}
+  @keyframes floatDeco{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+  .appt-hero-inner{position:relative;z-index:5;max-width:1200px;margin:0 auto;padding:130px 32px 60px;width:100%}
+  .breadcrumb{display:flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:2px;
+    text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:18px}
+  .breadcrumb a{color:var(--gold);transition:color .2s}
+  .tx-pill{display:inline-flex;align-items:center;background:rgba(200,164,90,.15);
+    border:1px solid rgba(200,164,90,.4);color:var(--gold);font-size:.7rem;font-weight:600;
+    letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:30px;margin-bottom:16px}
+  .tx-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;
+    color:#fff;line-height:1.1;margin-bottom:12px;animation:fadeUp .9s .3s both}
+  .tx-sub{font-size:.95rem;color:rgba(255,255,255,.7);max-width:480px;line-height:1.75;margin-bottom:0;animation:fadeUp .9s .5s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+  /* MAIN LAYOUT */
+  .appt-section{padding:72px 32px}
+  .appt-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start}
+
+  /* FORM CARD */
+  .form-card{background:var(--white);border-radius:20px;box-shadow:var(--shadow);
+    border:1px solid rgba(200,164,90,.15);overflow:hidden;position:relative}
+  .form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(to right,var(--forest),var(--gold),var(--leaf))}
+  .form-header{padding:30px 36px 22px;
+    background:linear-gradient(135deg,rgba(10,61,47,.04),rgba(200,164,90,.05));
+    border-bottom:1px solid rgba(200,164,90,.12)}
+  .form-header h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--forest);margin-bottom:5px}
+  .form-header p{font-size:.86rem;color:var(--muted)}
+
+  /* PROGRESS STEPS */
+  .progress-steps{display:flex;align-items:center;padding:22px 36px;border-bottom:1px solid rgba(200,164,90,.1)}
+  .step-item{display:flex;align-items:center;gap:10px;flex:1}
+  .step-item:last-child{flex:0}
+  .step-circle{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;
+    justify-content:center;font-size:.8rem;font-weight:700;border:2px solid rgba(10,61,47,.2);color:var(--muted);transition:all .4s}
+  .step-circle.active{background:var(--forest);border-color:var(--forest);color:var(--white)}
+  .step-circle.done{background:var(--leaf-lt);border-color:var(--leaf-lt);color:var(--white)}
+  .step-label{font-size:.72rem;font-weight:600;color:var(--muted);white-space:nowrap}
+  .step-item.active .step-label{color:var(--forest)}
+  .step-line{flex:1;height:1px;background:rgba(10,61,47,.15);margin:0 8px;transition:background .4s}
+  .step-line.done{background:var(--leaf-lt)}
+
+  /* FORM BODY */
+  .form-body{padding:30px 36px}
+  .form-step{display:none}
+  .form-step.active{display:block;animation:stepIn .4s ease}
+  @keyframes stepIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .field-row.single{grid-template-columns:1fr}
+  .field-row.triple{grid-template-columns:1fr 1fr 1fr}
+  .form-group{display:flex;flex-direction:column;gap:6px;position:relative}
+  .form-group label{font-size:.75rem;font-weight:600;color:var(--forest);letter-spacing:.5px;text-transform:uppercase}
+  .form-group label span.req{color:var(--gold);margin-left:2px}
+  .input-wrap{position:relative;display:flex;align-items:center}
+  .input-wrap .input-icon{position:absolute;left:12px;color:var(--muted);font-size:.82rem;pointer-events:none;z-index:1}
+  .input-wrap input,.input-wrap select{padding-left:34px}
+  .input-wrap .valid-ic{position:absolute;right:12px;font-size:.8rem;opacity:0;transition:opacity .25s}
+  .input-wrap .valid-ic.ok{color:var(--green-ok);opacity:1}
+  .input-wrap .valid-ic.err{color:var(--red);opacity:1}
+
+  .form-group input,.form-group select,.form-group textarea{
+    padding:11px 14px;border-radius:10px;font-size:.9rem;
+    border:1.5px solid rgba(10,61,47,.15);background:var(--cream);
+    color:var(--text);font-family:'DM Sans',sans-serif;transition:all .25s;outline:none;width:100%}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+    border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(200,164,90,.12)}
+
+  .form-group input.field-error,.form-group select.field-error,.form-group textarea.field-error{
+    border-color:var(--red)!important;background:#fff8f8;box-shadow:0 0 0 3px rgba(229,57,53,.10)!important}
+  .form-group input.field-ok,.form-group select.field-ok,.form-group textarea.field-ok{
+    border-color:var(--green-ok)!important;background:#f6fef9;box-shadow:0 0 0 3px rgba(27,140,78,.08)!important}
+
+  .field-msg{font-size:.72rem;font-weight:500;min-height:16px;display:flex;align-items:center;gap:4px;animation:msgIn .2s ease}
+  @keyframes msgIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .field-msg.error{color:var(--red)}
+  .field-msg.ok{color:var(--green-ok)}
+  .field-msg i{font-size:.65rem}
+
+  /* Phone row */
+  .phone-prefix{display:flex;align-items:stretch;gap:0}
+  .phone-prefix .prefix-box{padding:0 12px;border-radius:10px 0 0 10px;
+    border:1.5px solid rgba(10,61,47,.15);border-right:none;background:var(--cream-dk);
+    font-size:.88rem;font-weight:600;color:var(--forest);white-space:nowrap;
+    display:flex;align-items:center;gap:5px;flex-shrink:0}
+  .phone-prefix input{border-radius:0 10px 10px 0!important;border-left:none!important;flex:1}
+  .phone-prefix input:focus{border-color:var(--gold)!important;background:var(--white)!important}
+
+  .form-group textarea{resize:vertical;min-height:90px}
+  .char-count{font-size:.68rem;color:var(--muted);text-align:right;margin-top:2px}
+
+  /* Step hint */
+  .step-hint{background:rgba(200,164,90,.1);border:1px solid rgba(200,164,90,.3);
+    border-radius:10px;padding:10px 14px;font-size:.78rem;color:var(--bark);
+    margin-bottom:16px;display:none;align-items:center;gap:8px}
+  .step-hint.show{display:flex;animation:msgIn .25s ease}
+
+  /* Treatment grid */
+  .treatment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+  .treat-option{padding:12px 8px;border-radius:10px;border:1.5px solid rgba(10,61,47,.12);
+    cursor:pointer;text-align:center;transition:all .25s;background:var(--cream)}
+  .treat-option:hover{border-color:var(--gold);background:rgba(200,164,90,.08);transform:translateY(-2px)}
+  .treat-option.selected{border-color:var(--forest);background:rgba(10,61,47,.07);box-shadow:0 4px 14px rgba(10,61,47,.1)}
+  .treat-option-ic{font-size:1.3rem;display:block;margin-bottom:5px}
+  .treat-option-lbl{font-size:.7rem;font-weight:600;color:var(--forest);line-height:1.2}
+  .treat-grid-error{font-size:.72rem;color:var(--red);margin-top:6px;display:none;align-items:center;gap:4px}
+  .treat-grid-error.show{display:flex}
+
+  /* Time slots */
+  .slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+  .time-slot{padding:9px 6px;border-radius:8px;border:1.5px solid rgba(10,61,47,.12);
+    cursor:pointer;text-align:center;font-size:.75rem;font-weight:600;
+    color:var(--forest);background:var(--cream);transition:all .25s}
+  .time-slot:hover{border-color:var(--gold);background:rgba(200,164,90,.1)}
+  .time-slot.selected{background:var(--forest);color:var(--white);border-color:var(--forest)}
+  .time-slot.unavailable{opacity:.38;cursor:not-allowed;pointer-events:none}
+  .slot-error{font-size:.72rem;color:var(--red);margin-top:6px;display:none;align-items:center;gap:4px}
+  .slot-error.show{display:flex}
+
+  /* Mode toggle */
+  .mode-toggle{display:flex;gap:10px;margin-top:4px}
+  .mode-btn{flex:1;padding:13px 10px;border-radius:10px;border:1.5px solid rgba(10,61,47,.15);
+    cursor:pointer;text-align:center;transition:all .25s;background:var(--cream)}
+  .mode-btn:hover{border-color:var(--gold)}
+  .mode-btn.selected{border-color:var(--forest);background:rgba(10,61,47,.06);box-shadow:0 4px 14px rgba(10,61,47,.08)}
+  .mode-btn-ic{font-size:1.4rem;display:block;margin-bottom:6px}
+  .mode-btn-lbl{font-size:.78rem;font-weight:600;color:var(--forest);display:block}
+  .mode-btn-sub{font-size:.68rem;color:var(--muted)}
+
+  /* Nav buttons */
+  .form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;
+    padding-top:20px;border-top:1px solid rgba(10,61,47,.08)}
+  .btn-next{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:50px;
+    background:linear-gradient(135deg,var(--forest),var(--leaf));color:var(--white);
+    font-size:.88rem;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;
+    box-shadow:0 8px 24px rgba(10,61,47,.25);transition:all .3s}
+  .btn-next:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(10,61,47,.35)}
+  .btn-back{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:50px;
+    background:transparent;color:var(--muted);font-size:.85rem;font-weight:500;cursor:pointer;
+    border:1.5px solid rgba(10,61,47,.15);font-family:'DM Sans',sans-serif;transition:all .3s}
+  .btn-back:hover{border-color:var(--forest);color:var(--forest)}
+  .btn-submit{display:inline-flex;align-items:center;gap:8px;padding:13px 32px;border-radius:50px;
+    background:linear-gradient(135deg,var(--gold),#a07c3a);color:var(--white);
+    font-size:.9rem;font-weight:700;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;
+    box-shadow:0 8px 24px rgba(200,164,90,.4);transition:all .3s}
+  .btn-submit:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(200,164,90,.55)}
+  .btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+  /* Summary */
+  .summary-box{background:rgba(10,61,47,.04);border-radius:14px;padding:22px;
+    margin-bottom:20px;border:1px solid rgba(200,164,90,.15)}
+  .summary-box h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--forest);margin-bottom:14px}
+  .sum-row{display:flex;justify-content:space-between;gap:16px;
+    padding:7px 0;border-bottom:1px solid rgba(10,61,47,.06);font-size:.84rem}
+  .sum-row:last-child{border-bottom:none}
+  .sum-label{color:var(--muted)}
+  .sum-val{color:var(--text);font-weight:600;text-align:right;max-width:60%}
+
+  /* Terms */
+  .terms-box{display:flex;align-items:flex-start;gap:10px;padding:14px;
+    background:rgba(200,164,90,.07);border-radius:10px;border:1px solid rgba(200,164,90,.2);margin-bottom:6px}
+  .terms-box.error{border-color:var(--red);background:var(--red-lt)}
+  .terms-box input[type="checkbox"]{margin-top:3px;accent-color:var(--forest);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+  .terms-box label{font-size:.82rem;color:var(--muted);cursor:pointer;line-height:1.55}
+  .terms-error{font-size:.72rem;color:var(--red);margin-bottom:12px;display:none;align-items:center;gap:4px}
+  .terms-error.show{display:flex}
+
+  /* Error banner */
+  .error-banner{background:var(--red-lt);border:1px solid #f5c6cb;color:#c62828;
+    border-radius:10px;padding:12px 16px;font-size:.84rem;margin-bottom:16px;
+    display:none;align-items:center;gap:10px}
+  .error-banner.show{display:flex}
+
+  /* SUCCESS */
+  .success-state{display:none;text-align:center;padding:52px 36px}
+  .success-state.show{display:block;animation:stepIn .5s ease}
+  .success-ic{font-size:4rem;animation:successBounce .6s ease}
+  @keyframes successBounce{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .success-state h3{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--forest);margin:16px 0 10px}
+  .success-state p{color:var(--muted);font-size:.92rem;line-height:1.7;max-width:380px;margin:0 auto}
+  .success-id{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin-top:16px;font-weight:600}
+  .success-btns{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .success-btns a{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:50px;font-size:.85rem;font-weight:600;transition:all .3s}
+  .success-btns .sbtn-wa{background:#25d366;color:#fff}
+  .success-btns .sbtn-wa:hover{background:#1da855;transform:translateY(-2px)}
+  .success-btns .sbtn-home{background:var(--forest);color:#fff}
+  .success-btns .sbtn-home:hover{background:#0d4d38;transform:translateY(-2px)}
+
+  /* SIDEBAR */
+  .appt-sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:86px}
+  .side-card{background:var(--white);border-radius:16px;border:1px solid rgba(200,164,90,.12);
+    box-shadow:0 4px 18px rgba(10,61,47,.06);overflow:hidden}
+  .side-card-hd{padding:18px 22px 14px;
+    background:linear-gradient(135deg,rgba(10,61,47,.04),rgba(200,164,90,.06));
+    border-bottom:1px solid rgba(200,164,90,.1)}
+  .side-card-hd h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--forest)}
+  .side-card-body{padding:18px 22px}
+  .doc-card{display:flex;align-items:center;gap:14px}
+  .doc-avatar{width:58px;height:58px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--gold-lt)}
+  .doc-avatar img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .doc-name{font-weight:700;color:var(--forest);font-size:.95rem}
+  .doc-title{font-size:.75rem;color:var(--muted);margin-top:2px}
+  .doc-rating{display:flex;align-items:center;gap:4px;font-size:.74rem;color:var(--gold);margin-top:4px}
+  .appt-cta-card{background:var(--forest);border-radius:16px;padding:28px 24px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .appt-cta-card::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;
+    border-radius:50%;background:rgba(200,164,90,.1);pointer-events:none}
+  .appt-cta-card h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#fff;margin-bottom:8px}
+  .appt-cta-card p{font-size:.82rem;color:rgba(255,255,255,.62);line-height:1.6;margin-bottom:20px}
+  .btn-wa2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:11px;border-radius:50px;background:#25d366;color:#fff;font-weight:600;font-size:.88rem;transition:all .3s;margin-top:10px}
+  .btn-wa2:hover{background:#1da855;transform:translateY(-2px)}
+  .contact-list{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+  .cl-row{display:flex;align-items:flex-start;gap:12px}
+  .cl-ic{width:32px;height:32px;border-radius:8px;background:rgba(10,61,47,.07);
+    display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--forest);flex-shrink:0}
+  .cl-text{font-size:.83rem;color:var(--muted);line-height:1.5}
+  .cl-text a{color:var(--forest);font-weight:600}
+  .quick-btns{display:flex;flex-direction:column;gap:8px}
+  .qbtn{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:10px;
+    font-size:.85rem;font-weight:500;transition:all .25s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+  .qbtn.call{background:rgba(10,61,47,.08);color:var(--forest)}
+  .qbtn.call:hover{background:var(--forest);color:var(--white)}
+  .qbtn.whatsapp{background:rgba(37,211,102,.12);color:#1a9e50}
+  .qbtn.whatsapp:hover{background:#25d366;color:var(--white)}
+  .qbtn.maps{background:rgba(200,164,90,.12);color:var(--bark)}
+  .qbtn.maps:hover{background:var(--gold);color:var(--white)}
+  .benefit-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(10,61,47,.06)}
+  .benefit-item:last-child{border-bottom:none}
+  .benefit-ic{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+  .benefit-text .bt{font-size:.83rem;font-weight:600;color:var(--forest)}
+  .benefit-text .bs{font-size:.75rem;color:var(--muted);margin-top:2px}
+  .hours-grid{display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+  .hours-day{font-size:.83rem;color:var(--muted)}
+  .hours-time{font-size:.83rem;color:var(--forest);font-weight:600;text-align:right}
+  .hours-closed{color:var(--red)}
+
+  /* FOOTER */
+  .site-footer{background:var(--forest);padding:64px 28px 0;position:relative;overflow:hidden}
+  .site-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(to right,transparent,var(--gold),transparent)}
+  .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:40px;
+    padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-logo{height:44px;margin-bottom:14px}
+  .foot-desc{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.8;max-width:270px;margin-bottom:20px}
+  .foot-cta-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .fcta{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:50px;font-size:.8rem;font-weight:500;transition:all var(--tr)}
+  .fcta.call{background:rgba(255,255,255,.1);color:#fff}
+  .fcta.call:hover{background:var(--leaf)}
+  .fcta.wa{background:#25d366;color:#fff}
+  .fcta.wa:hover{background:#1da855}
+  .fcta.yt{background:rgba(255,0,0,.15);color:#ff5555}
+  .fcta.yt:hover{background:#ff0000;color:#fff}
+  .foot-socials{display:flex;gap:10px}
+  .fsoc{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+    display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:.85rem;transition:all var(--tr)}
+  .fsoc:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+  .foot-col h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold);margin-bottom:16px;font-weight:600}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .foot-col ul li a{font-size:.83rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:6px;transition:all var(--tr)}
+  .foot-col ul li a::before{content:'›';color:var(--gold)}
+  .foot-col ul li a:hover{color:#fff;padding-left:4px}
+  .contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+  .contact-item i{color:var(--gold);font-size:.8rem;margin-top:3px;flex-shrink:0}
+  .contact-item span{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.6}
+  .footer-btm{max-width:1200px;margin:0 auto;padding:20px 0;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .footer-btm p{font-size:.78rem;color:rgba(255,255,255,.35)}
+  .footer-btm-links{display:flex;gap:18px}
+  .footer-btm-links a{font-size:.78rem;color:rgba(255,255,255,.4);transition:color .2s}
+  .footer-btm-links a:hover{color:var(--gold)}
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .appt-inner{grid-template-columns:1fr}
+    .appt-sidebar{position:static}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:768px){
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .appt-section{padding:48px 20px}
+    .form-body{padding:24px 20px}
+    .form-header{padding:22px 20px 16px}
+    .progress-steps{padding:16px 20px}
+    .field-row{grid-template-columns:1fr}
+    .field-row.triple{grid-template-columns:1fr}
+    .treatment-grid{grid-template-columns:repeat(2,1fr)}
+    .slot-grid{grid-template-columns:repeat(3,1fr)}
+    .mode-toggle{flex-direction:column}
+    .footer-grid{grid-template-columns:1fr}
+    .footer-btm{flex-direction:column;text-align:center}
+    .appt-hero-inner{padding:110px 20px 52px}
+  }
+  @media(max-width:480px){
+    .treatment-grid{grid-template-columns:repeat(2,1fr)}
+    .slot-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader"><div class="loader-leaf"></div><div class="loader-txt">Booking</div></div>
+<button class="scroll-top" id="scrollTop" aria-label="Top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+<a class="wa-float" href="https://wa.me/919923026215" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-mob" id="closeNav">&times;</button>
+  <a href="{{ url_for('home') }}" onclick="closeMob()">Home</a>
+  <a href="{{ url_for('about') }}" onclick="closeMob()">About</a>
+  <a href="{{ url_for('service') }}" onclick="closeMob()">Services</a>
+  <a href="{{ url_for('product') }}" onclick="closeMob()">Products</a>
+  <a href="{{ url_for('login_page') }}" onclick="closeMob()">Login</a>
+  <div class="mob-sub">
+    <a href="{{ url_for('book_appointment') }}" onclick="closeMob()" style="color:var(--gold)!important;font-weight:700;">&#128197; Book Appointment</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="site-header" id="siteHeader">
+  <div class="hdr-inner">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="Dr Ela's Clinic" onerror="this.style.display='none'">
+      <span class="brand-name">Dr Ela's Clinic</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+      <li>
+        <a href="{{ url_for('service') }}">Services <i class="fas fa-chevron-down" style="font-size:.55rem;"></i></a>
+        <div class="dropdown-menu">
+          <a href="{{ url_for('thyroid') }}">Thyroid Treatments</a>
+          <a href="{{ url_for('kidney') }}">Kidney Treatments</a>
+          <a href="{{ url_for('skin') }}">Skin &amp; Hair Treatments</a>
+          <a href="{{ url_for('diesisi') }}">diesisi Treatments</a>
+          <a href="{{ url_for('piles') }}">Piles, Fissures &amp; Fistula</a>
+          <a href="{{ url_for('impotency') }}">Impotency Treatments</a>
+          <a href="{{ url_for('weight') }}">Weight &amp; Height</a>
+          <a href="{{ url_for('liver') }}">Liver Treatments</a>
+          <a href="{{ url_for('diabetes') }}">Diabetes</a>
+          <a href="{{ url_for('pcod') }}">PCOD / PCOS</a>
+          <a href="{{ url_for('asthama') }}">Asthma Treatments</a>
+          <a href="{{ url_for('arthritis') }}">Arthritis Treatments</a>
+          <a href="{{ url_for('cancer') }}">Cancer Support</a>
+          <a href="{{ url_for('corn') }}">Corn &amp; Gout</a>
+        </div>
+      </li>
+      <li><a href="{{ url_for('product') }}">Products</a></li>
+      <li><a href="{{ url_for('login_page') }}">Login</a></li>
+      <li><a href="{{ url_for('book_appointment') }}" class="nav-appt-btn active"><i class="fas fa-calendar-check"></i> Book Appointment</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="appt-hero">
+  <div class="hg1"></div><div class="hg2"></div>
+  <div class="hero-deco d1">🌿</div>
+  <div class="hero-deco d2">🍃</div>
+  <div class="hero-deco d3">✦</div>
+  <div class="appt-hero-inner">
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a>
+      <span>/</span>
+      <span style="color:var(--gold)">Book Appointment</span>
+    </div>
+    <div class="tx-pill">Personalized Ayurvedic Care</div>
+    <h1 class="tx-h1">Begin Your<br>Healing Journey<br><span style="color:var(--gold)">Today</span></h1>
+    <p class="tx-sub">Consult with Dr. Ela Rasal — 25 years of personalized Ayurvedic expertise, now available for you.</p>
+  </div>
+</div>
+
+<!-- MAIN SECTION -->
+<section class="appt-section">
+  <div class="appt-inner">
+
+    <!-- FORM CARD -->
+    <div class="form-card reveal-left">
+      <div class="form-header" id="formHeader">
+        <h2>Book Your Consultation</h2>
+        <p>Fill in the details below — it only takes 2 minutes.</p>
+      </div>
+
+      <!-- PROGRESS STEPS -->
+      <div class="progress-steps" id="progressSteps">
+        <div class="step-item active" id="sp1">
+          <div class="step-circle active" id="sc1">1</div>
+          <span class="step-label">Your Info</span>
+        </div>
+        <div class="step-line" id="sl1"></div>
+        <div class="step-item" id="sp2">
+          <div class="step-circle" id="sc2">2</div>
+          <span class="step-label">Treatment</span>
+        </div>
+        <div class="step-line" id="sl2"></div>
+        <div class="step-item" id="sp3">
+          <div class="step-circle" id="sc3">3</div>
+          <span class="step-label">Schedule</span>
+        </div>
+        <div class="step-line" id="sl3"></div>
+        <div class="step-item" id="sp4">
+          <div class="step-circle" id="sc4">4</div>
+          <span class="step-label">Confirm</span>
+        </div>
+      </div>
+
+      <!-- FORM BODY -->
+      <div class="form-body" id="formBody">
+
+        <!-- ═══ STEP 1: Personal Info ═══ -->
+        <div class="form-step active" id="step1">
+
+          <div id="hint1" class="step-hint"><i class="fas fa-info-circle"></i><span id="hint1Msg"></span></div>
+
+          <div class="field-row">
+            <div class="form-group">
+              <label>First Name <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="firstName" placeholder="Enter first name" autocomplete="given-name"
+                       oninput="liveValidate('firstName')" onblur="liveValidate('firstName')">
+                <i class="fas fa-check valid-ic" id="vi_firstName"></i>
+              </div>
+              <div class="field-msg" id="msg_firstName"></div>
+            </div>
+            <div class="form-group">
+              <label>Last Name <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" id="lastName" placeholder="Enter last name" autocomplete="family-name"
+                       oninput="liveValidate('lastName')" onblur="liveValidate('lastName')">
+                <i class="fas fa-check valid-ic" id="vi_lastName"></i>
+              </div>
+              <div class="field-msg" id="msg_lastName"></div>
+            </div>
+          </div>
+
+          <!-- Phone (plain, no OTP) -->
+          <div class="field-row single">
+            <div class="form-group">
+              <label>Phone Number <span class="req">*</span></label>
+              <div class="phone-prefix">
+                <div class="prefix-box">🇮🇳 +91</div>
+                <input type="tel" id="phone" placeholder="98765 43210" maxlength="10"
+                       autocomplete="tel" oninput="phoneInput(this)" onblur="liveValidate('phone')">
+              </div>
+              <div class="field-msg" id="msg_phone"></div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-wrap">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" id="email" placeholder="you@email.com" autocomplete="email"
+                       oninput="liveValidate('email')" onblur="liveValidate('email')">
+                <i class="fas fa-check valid-ic" id="vi_email"></i>
+              </div>
+              <div class="field-msg" id="msg_email"></div>
+            </div>
+            <div class="form-group" style="align-self:start;"></div>
+          </div>
+
+          <div class="field-row triple">
+            <div class="form-group">
+              <label>Age <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i class="fas fa-birthday-cake input-icon"></i>
+                <input type="number" id="age" placeholder="25" min="1" max="120"
+                       oninput="liveValidate('age')" onblur="liveValidate('age')">
+                <i class="fas fa-check valid-ic" id="vi_age"></i>
+              </div>
+              <div class="field-msg" id="msg_age"></div>
+            </div>
+            <div class="form-group">
+              <label>Gender <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i class="fas fa-venus-mars input-icon"></i>
+                <select id="gender" onchange="liveValidate('gender')">
+                  <option value="">Select</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+                <i class="fas fa-check valid-ic" id="vi_gender"></i>
+              </div>
+              <div class="field-msg" id="msg_gender"></div>
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <div class="input-wrap">
+                <i class="fas fa-city input-icon"></i>
+                <input type="text" id="city" placeholder="Pune" autocomplete="address-level2"
+                       oninput="liveValidate('city')" onblur="liveValidate('city')">
+                <i class="fas fa-check valid-ic" id="vi_city"></i>
+              </div>
+              <div class="field-msg" id="msg_city"></div>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <div></div>
+            <button class="btn-next" onclick="goStep(2)">Next: Treatment <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 2: Treatment ═══ -->
+        <div class="form-step" id="step2">
+          <div class="form-group" style="margin-bottom:20px;">
+            <label>Select Treatment Area <span class="req">*</span></label>
+            <div class="treatment-grid">
+              <div class="treat-option" data-val="Thyroid" onclick="selectTreat(this)"><span class="treat-option-ic">🦋</span><span class="treat-option-lbl">Thyroid Care</span></div>
+              <div class="treat-option" data-val="Kidney" onclick="selectTreat(this)"><span class="treat-option-ic">🫘</span><span class="treat-option-lbl">Kidney Support</span></div>
+              <div class="treat-option" data-val="Skin & Hair" onclick="selectTreat(this)"><span class="treat-option-ic">✨</span><span class="treat-option-lbl">Skin &amp; Hair</span></div>
+              <div class="treat-option" data-val="Diabetes" onclick="selectTreat(this)"><span class="treat-option-ic">🩺</span><span class="treat-option-lbl">Diabetes</span></div>
+              <div class="treat-option" data-val="PCOD/PCOS" onclick="selectTreat(this)"><span class="treat-option-ic">🌸</span><span class="treat-option-lbl">PCOD/PCOS</span></div>
+              <div class="treat-option" data-val="Liver" onclick="selectTreat(this)"><span class="treat-option-ic">💚</span><span class="treat-option-lbl">Liver Care</span></div>
+              <div class="treat-option" data-val="Arthritis" onclick="selectTreat(this)"><span class="treat-option-ic">🦴</span><span class="treat-option-lbl">Arthritis</span></div>
+              <div class="treat-option" data-val="Asthma" onclick="selectTreat(this)"><span class="treat-option-ic">🌬️</span><span class="treat-option-lbl">Asthma</span></div>
+              <div class="treat-option" data-val="Cancer Support" onclick="selectTreat(this)"><span class="treat-option-ic">🛡️</span><span class="treat-option-lbl">Cancer Support</span></div>
+              <div class="treat-option" data-val="Piles & Fissures" onclick="selectTreat(this)"><span class="treat-option-ic">🌿</span><span class="treat-option-lbl">Piles &amp; Fissures</span></div>
+              <div class="treat-option" data-val="Weight" onclick="selectTreat(this)"><span class="treat-option-ic">⚖️</span><span class="treat-option-lbl">Weight &amp; Height</span></div>
+              <div class="treat-option" data-val="Other" onclick="selectTreat(this)"><span class="treat-option-ic">🌱</span><span class="treat-option-lbl">Other</span></div>
+            </div>
+            <div class="treat-grid-error" id="treatError"><i class="fas fa-exclamation-circle"></i> Please select a treatment area to continue.</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:20px;">
+            <label>Consultation Mode <span class="req">*</span></label>
+            <div class="mode-toggle">
+              <div class="mode-btn selected" data-val="In-Person" onclick="selectMode(this)"><span class="mode-btn-ic">🏥</span><span class="mode-btn-lbl">In-Person</span><span class="mode-btn-sub">Visit the clinic</span></div>
+              <div class="mode-btn" data-val="Video Call" onclick="selectMode(this)"><span class="mode-btn-ic">📱</span><span class="mode-btn-lbl">Video Call</span><span class="mode-btn-sub">From anywhere</span></div>
+              <div class="mode-btn" data-val="Phone Call" onclick="selectMode(this)"><span class="mode-btn-ic">📞</span><span class="mode-btn-lbl">Phone Call</span><span class="mode-btn-sub">Quick consult</span></div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:20px;">
+            <label>Briefly describe your concern</label>
+            <textarea id="concern" placeholder="Tell us about your health condition, duration, previous treatments…" maxlength="500" oninput="updateCharCount()"></textarea>
+            <div class="char-count"><span id="charCount">0</span> / 500 characters</div>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn-back" onclick="goStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn-next" onclick="goStep(3)">Next: Schedule <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 3: Schedule ═══ -->
+        <div class="form-step" id="step3">
+          <div class="field-row single" style="margin-bottom:6px;">
+            <div class="form-group">
+              <label>Preferred Date <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i class="fas fa-calendar input-icon"></i>
+                <input type="date" id="apptDate" oninput="liveValidate('apptDate')" onchange="liveValidate('apptDate')">
+                <i class="fas fa-check valid-ic" id="vi_apptDate"></i>
+              </div>
+              <div class="field-msg" id="msg_apptDate"></div>
+            </div>
+          </div>
+          <p style="font-size:.73rem;color:var(--muted);margin-bottom:18px;">
+            <i class="fas fa-info-circle" style="color:var(--gold);"></i>
+            Clinic is open Mon–Sat. Sundays &amp; same-day bookings are not available.
+          </p>
+
+          <div class="form-group" style="margin-bottom:8px;">
+            <label>Preferred Time Slot <span class="req">*</span></label>
+            <div class="slot-grid">
+              <div class="time-slot" onclick="selectSlot(this)">9:00 AM</div>
+              <div class="time-slot" onclick="selectSlot(this)">10:00 AM</div>
+              <div class="time-slot unavailable">11:00 AM</div>
+              <div class="time-slot" onclick="selectSlot(this)">12:00 PM</div>
+              <div class="time-slot unavailable">1:00 PM</div>
+              <div class="time-slot" onclick="selectSlot(this)">2:00 PM</div>
+              <div class="time-slot" onclick="selectSlot(this)">3:00 PM</div>
+              <div class="time-slot" onclick="selectSlot(this)">4:00 PM</div>
+              <div class="time-slot" onclick="selectSlot(this)">5:00 PM</div>
+              <div class="time-slot unavailable">6:00 PM</div>
+              <div class="time-slot" onclick="selectSlot(this)">10:30 AM</div>
+              <div class="time-slot" onclick="selectSlot(this)">3:30 PM</div>
+            </div>
+            <div class="slot-error" id="slotError"><i class="fas fa-exclamation-circle"></i> Please select a time slot to continue.</div>
+            <p style="font-size:.72rem;color:var(--muted);margin-top:8px;">
+              <i class="fas fa-circle" style="color:var(--red);font-size:.5rem;vertical-align:middle;"></i>
+              Greyed slots are currently unavailable. Mon–Sat, 9 AM–6 PM.
+            </p>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn-back" onclick="goStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn-next" onclick="goStep(4)">Review &amp; Confirm <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 4: Confirm ═══ -->
+        <div class="form-step" id="step4">
+          <div class="error-banner" id="errorBanner">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorBannerMsg"></span>
+          </div>
+
+          <div class="summary-box">
+            <h4>Appointment Summary</h4>
+            <div id="summaryContent"></div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:18px;">
+            <label>How did you hear about us?</label>
+            <div class="input-wrap">
+              <i class="fas fa-share-alt input-icon"></i>
+              <select id="source">
+                <option value="">Select an option</option>
+                <option>Google Search</option>
+                <option>Instagram</option>
+                <option>YouTube</option>
+                <option>WhatsApp</option>
+                <option>Friend / Family</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="terms-box" id="termsBox">
+            <input type="checkbox" id="termsCheck" onchange="clearTermsError()">
+            <label for="termsCheck">
+              I agree to be contacted by Dr. Ela's Clinic team regarding my appointment. I understand this is an Ayurvedic consultation and not a replacement for emergency medical care.
+            </label>
+          </div>
+          <div class="terms-error" id="termsError">
+            <i class="fas fa-exclamation-circle"></i> You must accept the terms to confirm your booking.
+          </div>
+
+          <div class="form-nav">
+            <button class="btn-back" onclick="goStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn-submit" id="submitBtn" onclick="submitAppointment()">
+              <i class="fas fa-calendar-check"></i> Confirm Appointment
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /form-body -->
+
+      <!-- SUCCESS STATE -->
+      <div class="success-state" id="successState">
+        <div class="success-ic">🌿</div>
+        <h3>Appointment Booked!</h3>
+        <p>Thank you for choosing Dr. Ela's Clinic. Our team will contact you within 24 hours to confirm your appointment details.</p>
+        <div class="success-id" id="bookingId">Booking Ref: #AYU2025XXXX</div>
+        <div class="success-btns">
+          <a href="https://wa.me/919923026215" target="_blank" class="sbtn-wa"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          <a href="{{ url_for('home') }}" class="sbtn-home"><i class="fas fa-home"></i> Back to Home</a>
+        </div>
+      </div>
+
+    </div><!-- /form-card -->
+
+    <!-- SIDEBAR -->
+    <div class="appt-sidebar reveal-right">
+      <div class="side-card">
+        <div class="side-card-hd"><h4>Your Consultant</h4></div>
+        <div class="side-card-body">
+          <div class="doc-card">
+            <div class="doc-avatar">
+              <img src="{{ url_for('static', filename='Screenshot 2025-10-29 132551.png') }}" alt="Dr. Ela Rasal"
+                   onerror="this.src='https://placehold.co/58x58/0a3d2f/c8a45a?text=Dr'">
+            </div>
+            <div>
+              <div class="doc-name">Dr. Ela Rasal</div>
+              <div class="doc-title">BAMS · Ayurvedic Physician</div>
+              <div class="doc-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span style="color:var(--muted);margin-left:3px;">5.0 · 25+ yrs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appt-cta-card">
+        <h3>Need Help Booking?</h3>
+        <p>Our team is ready to assist you. Reach out directly via call or WhatsApp.</p>
+        <a href="tel:+919923026215" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:50px;background:linear-gradient(135deg,var(--gold),#a07c3a);color:#fff;font-weight:600;font-size:.88rem;box-shadow:0 8px 22px rgba(200,164,90,.35);transition:all .3s;">
+          <i class="fas fa-phone"></i> Call the Clinic
+        </a>
+        <a href="https://wa.me/919923026215" target="_blank" class="btn-wa2"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-hd"><h4>Contact Us Directly</h4></div>
+        <div class="side-card-body">
+          <div class="contact-list">
+            <div class="cl-row"><div class="cl-ic"><i class="fas fa-phone"></i></div><div class="cl-text"><a href="tel:+919923026215">+91 99230 26215</a></div></div>
+            <div class="cl-row"><div class="cl-ic"><i class="fas fa-map-marker-alt"></i></div><div class="cl-text">Plot 42, Daulatnagar, Dhankawadi, Pune 411043</div></div>
+            <div class="cl-row"><div class="cl-ic"><i class="fas fa-clock"></i></div><div class="cl-text">Mon–Sat: 9 AM – 6 PM</div></div>
+          </div>
+          <div class="quick-btns">
+            <a href="tel:+919923026215" class="qbtn call"><i class="fas fa-phone"></i> Call the Clinic</a>
+            <a href="https://wa.me/919923026215" target="_blank" class="qbtn whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+            <a href="https://maps.google.com/?q=Daulatnagar,Dhankawadi,Pune" target="_blank" class="qbtn maps"><i class="fas fa-directions"></i> Get Directions</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-hd"><h4>What to Expect</h4></div>
+        <div class="side-card-body">
+          <div class="benefit-item"><div class="benefit-ic">🌿</div><div class="benefit-text"><div class="bt">Personalized Assessment</div><div class="bs">Dr. Ela studies your Prakriti (body constitution) before prescribing</div></div></div>
+          <div class="benefit-item"><div class="benefit-ic">🧪</div><div class="benefit-text"><div class="bt">Custom Herbal Formulation</div><div class="bs">Your medicine is prepared specifically for you, not off-the-shelf</div></div></div>
+          <div class="benefit-item"><div class="benefit-ic">🏠</div><div class="benefit-text"><div class="bt">Home Delivery</div><div class="bs">Medicines delivered across India, fresh and professionally sealed</div></div></div>
+          <div class="benefit-item"><div class="benefit-ic">📞</div><div class="benefit-text"><div class="bt">Follow-Up Support</div><div class="bs">Regular check-ins to track progress and adjust treatment</div></div></div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-hd"><h4>Clinic Hours</h4></div>
+        <div class="side-card-body">
+          <div class="hours-grid">
+            <span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 AM – 6:00 PM</span>
+            <span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 4:00 PM</span>
+            <span class="hours-day">Sunday</span><span class="hours-time hours-closed">Closed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <img src="{{ url_for('static', filename='logo.png') }}" class="foot-logo" alt="Dr Ela's Clinic" onerror="this.style.display='none'">
+      <p class="foot-desc">At Dr Ela's Clinic, we believe in healing through nature. Our personalized herbal formulations rejuvenate your body, mind, and soul using ancient Ayurvedic wisdom.</p>
+      <div class="foot-cta-bar">
+        <a href="tel:+919923026215" class="fcta call"><i class="fas fa-phone"></i> Call Us</a>
+        <a href="https://wa.me/919923026215" target="_blank" class="fcta wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="https://youtube.com/@drelaclinic" target="_blank" class="fcta yt"><i class="fab fa-youtube"></i> YouTube</a>
+      </div>
+      <div class="foot-socials">
+        <a href="https://www.instagram.com/saa_clinic" target="_blank" class="fsoc"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@drelaclinic" target="_blank" class="fsoc"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="fsoc"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/919923026215" target="_blank" class="fsoc"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('service') }}">All Services</a></li>
+        <li><a href="{{ url_for('product') }}">Products</a></li>
+        <li><a href="{{ url_for('book_appointment') }}">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Treatments</h4>
+      <ul>
+        <li><a href="{{ url_for('thyroid') }}">Thyroid Care</a></li>
+        <li><a href="{{ url_for('kidney') }}">Kidney Support</a></li>
+        <li><a href="{{ url_for('skin') }}">Skin &amp; Hair</a></li>
+        <li><a href="{{ url_for('diabetes') }}">Diabetes</a></li>
+        <li><a href="{{ url_for('pcod') }}">PCOD / PCOS</a></li>
+        <li><a href="{{ url_for('liver') }}">Liver Care</a></li>
+        <li><a href="{{ url_for('arthritis') }}">Arthritis</a></li>
+        <li><a href="{{ url_for('cancer') }}">Cancer Support</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Get In Touch</h4>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Plot no 42, Daulatnagar Co-op Society, Dhankawadi, Pune — 411043, Maharashtra</span></div>
+      <div class="contact-item"><i class="fas fa-phone"></i><span><a href="tel:+919923026215" style="color:rgba(255,255,255,.55)">+91 99230 26215</a></span></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i><span>info@aryavishwa.com</span></div>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <p>&#169; 2025 SAA Ayurvedic Clinic &middot; Dr. Ela Rasal | Sudhir Rasal &#128154;</p>
+    <div class="footer-btm-links">
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('service') }}">Services</a>
+      <a href="{{ url_for('product') }}">Products</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   PAGE LOADER
+══════════════════════════════════════════════════════ */
+window.addEventListener('load', function(){
+  setTimeout(function(){ var l=document.getElementById('pageLoader'); if(l) l.classList.add('done'); }, 700);
+});
+
+/* ══════════════════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════════════════ */
+var _hdr = document.getElementById('siteHeader');
+var _stp = document.getElementById('scrollTop');
+window.addEventListener('scroll', function(){
+  if(_hdr) _hdr.classList.toggle('scrolled', window.scrollY > 60);
+  if(_stp) _stp.classList.toggle('show', window.scrollY > 400);
+}, {passive:true});
+
+var _ham = document.getElementById('hamburger');
+var _mob = document.getElementById('mobileNav');
+var _cls = document.getElementById('closeNav');
+function closeMob(){
+  if(_ham) _ham.classList.remove('open');
+  if(_mob) _mob.classList.remove('open');
+  document.body.style.overflow = '';
+}
+if(_ham && _mob){
+  _ham.addEventListener('click', function(){
+    _ham.classList.toggle('open');
+    _mob.classList.toggle('open');
+    document.body.style.overflow = _mob.classList.contains('open') ? 'hidden' : '';
+  });
+}
+if(_cls) _cls.addEventListener('click', closeMob);
+
+/* ══════════════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════════════ */
+var _io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('visible'); _io.unobserve(e.target); }
+  });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(function(el){ _io.observe(el); });
+
+/* ══════════════════════════════════════════════════════
+   MIN DATE
+══════════════════════════════════════════════════════ */
+(function(){
+  var d = new Date(); d.setDate(d.getDate() + 1);
+  var mo  = ('0'+(d.getMonth()+1)).slice(-2);
+  var day = ('0'+d.getDate()).slice(-2);
+  var el  = document.getElementById('apptDate');
+  if(el) el.min = d.getFullYear()+'-'+mo+'-'+day;
+})();
+
+/* ══════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════ */
+var currentStep       = 1;
+var totalSteps        = 4;
+var selectedTreatment = '';
+var selectedMode      = 'In-Person';
+var selectedSlot      = '';
+
+/* ══════════════════════════════════════════════════════
+   VALIDATION RULES
+══════════════════════════════════════════════════════ */
+var RULES = {
+  firstName: function(v){
+    if(!v) return {ok:false, msg:'First name is required.'};
+    if(v.length < 2) return {ok:false, msg:'Must be at least 2 characters.'};
+    if(!/^[a-zA-Z\s\u00C0-\u024F'-]+$/.test(v)) return {ok:false, msg:'Only letters, hyphens and apostrophes allowed.'};
+    if(v.length > 50) return {ok:false, msg:'Maximum 50 characters.'};
+    return {ok:true, msg:'Looks good!'};
+  },
+  lastName: function(v){
+    if(!v) return {ok:false, msg:'Last name is required.'};
+    if(v.length < 2) return {ok:false, msg:'Must be at least 2 characters.'};
+    if(!/^[a-zA-Z\s\u00C0-\u024F'-]+$/.test(v)) return {ok:false, msg:'Only letters, hyphens and apostrophes allowed.'};
+    if(v.length > 50) return {ok:false, msg:'Maximum 50 characters.'};
+    return {ok:true, msg:'Looks good!'};
+  },
+  phone: function(v){
+    var digits = v.replace(/\D/g,'');
+    if(!digits) return {ok:false, msg:'Phone number is required.'};
+    if(digits.length !== 10) return {ok:false, msg:'Enter a 10-digit Indian mobile number.'};
+    if(!/^[6-9]\d{9}$/.test(digits)) return {ok:false, msg:'Number must start with 6, 7, 8 or 9.'};
+    return {ok:true, msg:'+91 ' + digits.replace(/(\d{5})(\d{5})/, '$1 $2')};
+  },
+  email: function(v){
+    if(!v) return {ok:true, msg:''};
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return {ok:false, msg:'Enter a valid email address.'};
+    if(v.length > 100) return {ok:false, msg:'Email too long (max 100 chars).'};
+    return {ok:true, msg:'Valid email ✓'};
+  },
+  age: function(v){
+    if(!v) return {ok:false, msg:'Age is required.'};
+    var n = parseInt(v, 10);
+    if(isNaN(n) || !Number.isInteger(n)) return {ok:false, msg:'Enter a whole number.'};
+    if(n < 1)   return {ok:false, msg:'Age must be at least 1.'};
+    if(n > 120) return {ok:false, msg:'Age cannot exceed 120.'};
+    return {ok:true, msg:''};
+  },
+  gender: function(v){
+    if(!v) return {ok:false, msg:'Please select a gender.'};
+    return {ok:true, msg:''};
+  },
+  city: function(v){
+    if(!v) return {ok:true, msg:''};
+    if(!/^[a-zA-Z\s\u00C0-\u024F'-]+$/.test(v)) return {ok:false, msg:'City name should contain only letters.'};
+    if(v.length > 60) return {ok:false, msg:'Maximum 60 characters.'};
+    return {ok:true, msg:''};
+  },
+  apptDate: function(v){
+    if(!v) return {ok:false, msg:'Please select a date.'};
+    var chosen   = new Date(v + 'T00:00:00');
+    var today    = new Date(); today.setHours(0,0,0,0);
+    var tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+    if(chosen < tomorrow) return {ok:false, msg:'Appointments must be booked at least 1 day in advance.'};
+    if(chosen.getDay() === 0) return {ok:false, msg:'Clinic is closed on Sundays. Please choose another day.'};
+    var maxDate = new Date(today); maxDate.setDate(today.getDate() + 60);
+    if(chosen > maxDate) return {ok:false, msg:'Cannot book more than 60 days in advance.'};
+    return {ok:true, msg:''};
+  }
+};
+
+/* ══════════════════════════════════════════════════════
+   PHONE INPUT
+══════════════════════════════════════════════════════ */
+function phoneInput(el){
+  var digits = el.value.replace(/\D/g,'').slice(0,10);
+  el.value = digits;
+  liveValidate('phone');
+}
+
+/* ══════════════════════════════════════════════════════
+   LIVE VALIDATE
+══════════════════════════════════════════════════════ */
+function liveValidate(fieldId){
+  var el  = document.getElementById(fieldId);
+  var msg = document.getElementById('msg_' + fieldId);
+  var vi  = document.getElementById('vi_' + fieldId);
+  if(!el || !RULES[fieldId]) return;
+
+  var val    = el.value.trim();
+  var result = RULES[fieldId](val);
+
+  el.classList.remove('field-error','field-ok');
+  if(msg){ msg.className='field-msg'; msg.innerHTML=''; }
+  if(vi) { vi.className='fas fa-check valid-ic'; }
+
+  if(!val) return;
+
+  if(result.ok){
+    el.classList.add('field-ok');
+    if(vi) vi.className='fas fa-check valid-ic ok';
+    if(msg && result.msg){ msg.className='field-msg ok'; msg.innerHTML='<i class="fas fa-check"></i> ' + result.msg; }
+  } else {
+    el.classList.add('field-error');
+    if(vi) vi.className='fas fa-times valid-ic err';
+    if(msg){ msg.className='field-msg error'; msg.innerHTML='<i class="fas fa-exclamation-circle"></i> ' + result.msg; }
+  }
+}
+
+function forceValidate(fieldId){
+  var el = document.getElementById(fieldId);
+  if(!el || !RULES[fieldId]) return true;
+  var val    = el.value.trim();
+  var result = RULES[fieldId](val);
+  var msg    = document.getElementById('msg_' + fieldId);
+  var vi     = document.getElementById('vi_' + fieldId);
+
+  el.classList.remove('field-error','field-ok');
+  if(msg){ msg.className='field-msg'; msg.innerHTML=''; }
+  if(vi) { vi.className='fas fa-check valid-ic'; }
+
+  if(result.ok){
+    if(val !== ''){ el.classList.add('field-ok'); if(vi) vi.className='fas fa-check valid-ic ok'; }
+  } else {
+    el.classList.add('field-error');
+    if(vi) vi.className='fas fa-times valid-ic err';
+    if(msg){ msg.className='field-msg error'; msg.innerHTML='<i class="fas fa-exclamation-circle"></i> ' + result.msg; }
+  }
+  return result.ok;
+}
+
+/* ══════════════════════════════════════════════════════
+   CHAR COUNT
+══════════════════════════════════════════════════════ */
+function updateCharCount(){
+  var ta = document.getElementById('concern');
+  var cc = document.getElementById('charCount');
+  if(ta && cc){ var len = ta.value.length; cc.textContent = len; cc.style.color = len > 450 ? 'var(--red)' : 'var(--muted)'; }
+}
+
+/* ══════════════════════════════════════════════════════
+   STEP VALIDATION
+══════════════════════════════════════════════════════ */
+function validateStep(s){
+  if(s === 1){
+    var fields = ['firstName','lastName','phone','age','gender'];
+    var allOk  = true;
+    fields.forEach(function(f){ if(!forceValidate(f)) allOk = false; });
+    ['email','city'].forEach(function(f){
+      var el = document.getElementById(f);
+      if(el && el.value.trim()) forceValidate(f);
+    });
+    if(!allOk){
+      showHint(1, 'Please fix the highlighted fields before continuing.');
+      var firstErr = document.querySelector('#step1 .field-error');
+      if(firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+      return false;
+    }
+    hideHint(1);
+    return true;
+  }
+
+  if(s === 2){
+    var te = document.getElementById('treatError');
+    if(!selectedTreatment){ if(te) te.classList.add('show'); return false; }
+    if(te) te.classList.remove('show');
+    return true;
+  }
+
+  if(s === 3){
+    var dateOk = forceValidate('apptDate');
+    var se = document.getElementById('slotError');
+    if(!selectedSlot){ if(se) se.classList.add('show'); } else { if(se) se.classList.remove('show'); }
+    if(!dateOk || !selectedSlot) return false;
+    return true;
+  }
+  return true;
+}
+
+function showHint(step, msg){
+  var h = document.getElementById('hint'+step); var m = document.getElementById('hint'+step+'Msg');
+  if(h) h.classList.add('show'); if(m) m.textContent = msg;
+}
+function hideHint(step){ var h = document.getElementById('hint'+step); if(h) h.classList.remove('show'); }
+
+/* ══════════════════════════════════════════════════════
+   TREATMENT / MODE / SLOT
+══════════════════════════════════════════════════════ */
+function selectTreat(el){
+  document.querySelectorAll('.treat-option').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected'); selectedTreatment = el.dataset.val;
+  var te = document.getElementById('treatError'); if(te) te.classList.remove('show');
+}
+function selectMode(el){
+  document.querySelectorAll('.mode-btn').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected'); selectedMode = el.dataset.val;
+}
+function selectSlot(el){
+  if(el.classList.contains('unavailable')) return;
+  document.querySelectorAll('.time-slot').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected'); selectedSlot = el.textContent.trim();
+  var se = document.getElementById('slotError'); if(se) se.classList.remove('show');
+}
+
+/* ══════════════════════════════════════════════════════
+   TERMS
+══════════════════════════════════════════════════════ */
+function clearTermsError(){
+  var te = document.getElementById('termsError'); var tb = document.getElementById('termsBox');
+  if(te) te.classList.remove('show'); if(tb) tb.classList.remove('error');
+}
+
+/* ══════════════════════════════════════════════════════
+   GO STEP
+══════════════════════════════════════════════════════ */
+function goStep(n){
+  if(n > currentStep && !validateStep(currentStep)) return;
+  document.getElementById('step'+currentStep).classList.remove('active');
+  currentStep = n;
+  document.getElementById('step'+currentStep).classList.add('active');
+
+  for(var i=1; i<=totalSteps; i++){
+    var sc = document.getElementById('sc'+i); var sp = document.getElementById('sp'+i);
+    if(i < n){ sc.classList.remove('active'); sc.classList.add('done'); sc.innerHTML='<i class="fas fa-check" style="font-size:.65rem;"></i>'; sp.classList.remove('active'); }
+    else if(i === n){ sc.classList.add('active'); sc.classList.remove('done'); sc.innerHTML=i; sp.classList.add('active'); }
+    else { sc.classList.remove('active','done'); sc.innerHTML=i; sp.classList.remove('active'); }
+    if(i < totalSteps){ var sl = document.getElementById('sl'+i); if(i < n) sl.classList.add('done'); else sl.classList.remove('done'); }
+  }
+
+  if(n === 4) buildSummary();
+  window.scrollTo({top:320, behavior:'smooth'});
+}
+
+/* ══════════════════════════════════════════════════════
+   BUILD SUMMARY
+══════════════════════════════════════════════════════ */
+function buildSummary(){
+  var fn  = document.getElementById('firstName').value;
+  var ln  = document.getElementById('lastName').value;
+  var ph  = document.getElementById('phone').value;
+  var ag  = document.getElementById('age').value;
+  var gn  = document.getElementById('gender').value;
+  var dt  = document.getElementById('apptDate').value;
+  var em  = document.getElementById('email').value;
+  var con = document.getElementById('concern').value;
+
+  var rows = [
+    {label:'Patient',      value:(fn+' '+ln).trim()||'—'},
+    {label:'Phone',        value: ph ? '+91 '+ph.replace(/(\d{5})(\d{5})/, '$1 $2') : '—'},
+    {label:'Age / Gender', value: ag+' yrs · '+gn},
+    {label:'Treatment',    value: selectedTreatment||'—'},
+    {label:'Mode',         value: selectedMode},
+    {label:'Date',         value: dt ? new Date(dt+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) : '—'},
+    {label:'Time',         value: selectedSlot||'—'},
+  ];
+  if(em)  rows.push({label:'Email',   value: em});
+  if(con) rows.push({label:'Concern', value: con.substring(0,80)+(con.length>80?'…':'')});
+
+  var html = '';
+  rows.forEach(function(r){ html += '<div class="sum-row"><span class="sum-label">'+r.label+'</span><span class="sum-val">'+r.value+'</span></div>'; });
+  document.getElementById('summaryContent').innerHTML = html;
+}
+
+/* ══════════════════════════════════════════════════════
+   SUBMIT
+══════════════════════════════════════════════════════ */
+function submitAppointment(){
+  var termsOk = document.getElementById('termsCheck').checked;
+  if(!termsOk){
+    var te = document.getElementById('termsError'); var tb = document.getElementById('termsBox');
+    if(te) te.classList.add('show'); if(tb) tb.classList.add('error');
+    return;
+  }
+
+  var btn    = document.getElementById('submitBtn');
+  var banner = document.getElementById('errorBanner');
+  var banMsg = document.getElementById('errorBannerMsg');
+
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking…';
+  btn.disabled  = true;
+  banner.classList.remove('show');
+
+  var fd = new FormData();
+  fd.append('firstName',  document.getElementById('firstName').value.trim());
+  fd.append('lastName',   document.getElementById('lastName').value.trim());
+  fd.append('phone',      document.getElementById('phone').value.trim());
+  fd.append('email',      document.getElementById('email').value.trim());
+  fd.append('age',        document.getElementById('age').value.trim());
+  fd.append('gender',     document.getElementById('gender').value);
+  fd.append('city',       document.getElementById('city').value.trim());
+  fd.append('treatment',  selectedTreatment);
+  fd.append('mode',       selectedMode);
+  fd.append('concern',    document.getElementById('concern').value.trim());
+  fd.append('apptDate',   document.getElementById('apptDate').value);
+  fd.append('apptTime',   selectedSlot);
+  fd.append('source',     document.getElementById('source').value);
+
+  fetch('/book-appointment', {
+    method:      'POST',
+    body:        fd,
+    credentials: 'same-origin'
+  })
+  .then(function(res){ return res.json().then(function(data){ return {ok: res.ok, data: data}; }); })
+  .then(function(result){
+    if(result.ok && result.data.success){
+      document.getElementById('bookingId').textContent = 'Booking Ref: #' + result.data.booking_ref;
+      document.getElementById('formBody').style.display      = 'none';
+      document.getElementById('progressSteps').style.display = 'none';
+      document.getElementById('formHeader').style.display    = 'none';
+      document.getElementById('successState').classList.add('show');
+      window.scrollTo({top:280, behavior:'smooth'});
+    } else {
+      if(banMsg) banMsg.textContent = result.data.message || 'Something went wrong. Please try again.';
+      banner.classList.add('show');
+      btn.innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Appointment';
+      btn.disabled  = false;
+    }
+  })
+  .catch(function(err){
+    if(banMsg) banMsg.textContent = 'Network error. Please check your connection and try again.';
+    banner.classList.add('show');
+    btn.innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Appointment';
+    btn.disabled  = false;
+    console.error('Booking fetch error:', err);
+  });
+}
+</script>
+</body>
+</html>

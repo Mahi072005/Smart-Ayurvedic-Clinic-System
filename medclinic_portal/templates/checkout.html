@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout | Ayurveda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{--forest:#0a3d2f;--leaf:#2e7d32;--cream:#fdf6ec;--gold:#c8a45a;--sand:#e8d9bc;--bark:#6b4e2a;--text:#1a1a1a;--muted:#7a7060;--red:#c62828;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);}
+.nav{position:sticky;top:0;z-index:100;background:var(--forest);display:flex;justify-content:space-between;align-items:center;padding:12px 36px;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.nav img{height:38px;}
+.nav-r{display:flex;align-items:center;gap:6px;font-size:.82rem;color:rgba(255,255,255,.65);}
+.bc{background:#fff;border-bottom:1px solid rgba(10,61,47,.07);padding:12px 36px;font-size:.82rem;color:var(--muted);}
+.bc a{color:var(--muted);text-decoration:none;}
+.bc a:hover{color:var(--forest);}
+.wrap{max-width:1040px;margin:28px auto;padding:0 18px 60px;display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start;}
+.card{background:#fff;border-radius:14px;border:1px solid rgba(200,164,90,.15);box-shadow:0 3px 16px rgba(10,61,47,.07);overflow:hidden;margin-bottom:18px;}
+.card:last-child{margin-bottom:0;}
+.chd{background:linear-gradient(135deg,var(--forest),#1b5e20);padding:14px 22px;display:flex;align-items:center;gap:11px;}
+.sn{width:26px;height:26px;border-radius:50%;background:rgba(200,164,90,.25);border:1.5px solid rgba(200,164,90,.5);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;color:var(--gold);flex-shrink:0;}
+.chd h3{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--gold);}
+.cbd{padding:20px 22px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:500;}
+.fg input{width:100%;padding:10px 12px;border:1.5px solid var(--sand);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;}
+.fg input:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(46,125,50,.1);}
+.fg input.ERR{border-color:var(--red);}
+.field-hint{font-size:.71rem;color:var(--red);margin-top:3px;display:none;}
+.field-hint.show{display:block;}
+.full{grid-column:1/-1;}
+.ptabs{display:flex;gap:9px;margin-bottom:16px;}
+.ptab{flex:1;padding:10px 12px;border:1.5px solid var(--sand);border-radius:9px;background:var(--cream);cursor:pointer;text-align:center;font-family:'DM Sans',sans-serif;font-size:.81rem;font-weight:500;color:var(--muted);transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.ptab svg{width:17px;height:17px;}
+.ptab:hover{border-color:var(--leaf);color:var(--forest);}
+.ptab.on{border-color:var(--forest);background:rgba(10,61,47,.06);color:var(--forest);}
+.ppanel{display:none;}
+.ppanel.on{display:block;}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.upi-or{text-align:center;margin:12px 0 8px;font-size:.77rem;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.upi-or::before,.upi-or::after{content:'';flex:1;height:1px;background:var(--sand);}
+.qrb{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px;border:1.5px dashed var(--sand);border-radius:9px;}
+.qrb img{width:120px;height:120px;object-fit:contain;border-radius:6px;display:block;}
+.qrb span{font-size:.74rem;color:var(--muted);}
+.codb{background:var(--cream);border:1.5px solid var(--sand);border-radius:9px;padding:20px;text-align:center;}
+.cod-icon{width:44px;height:44px;margin:0 auto 10px;background:rgba(10,61,47,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.codb p{font-size:.86rem;color:var(--muted);line-height:1.55;}
+.sum{background:#fff;border-radius:14px;border:1px solid rgba(200,164,90,.15);box-shadow:0 3px 16px rgba(10,61,47,.07);position:sticky;top:68px;overflow:hidden;}
+.shd{background:linear-gradient(135deg,var(--forest),#1b5e20);padding:15px 20px;}
+.shd h3{font-family:'Cormorant Garamond',serif;font-size:1.02rem;font-weight:600;color:var(--gold);}
+.sbd{padding:16px 20px;}
+.si{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(10,61,47,.07);font-size:.85rem;}
+.si:last-child{border-bottom:none;}
+.sin{font-weight:500;}
+.siq{font-size:.75rem;color:var(--muted);margin-left:3px;}
+.sip{color:var(--forest);font-weight:500;flex-shrink:0;margin-left:6px;}
+.divl{border:none;border-top:1px solid var(--sand);margin:12px 0;}
+.sr{display:flex;justify-content:space-between;font-size:.83rem;color:var(--muted);margin-bottom:6px;}
+.sr.grand{font-size:.98rem;font-weight:600;color:var(--forest);border-top:1.5px solid var(--sand);padding-top:9px;margin-top:4px;margin-bottom:12px;}
+.cr{display:flex;gap:7px;margin-bottom:9px;}
+.ci-input{flex:1;padding:9px 12px;border:1.5px solid var(--sand);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.83rem;color:var(--text);outline:none;transition:border-color .2s;}
+.ci-input:focus{border-color:var(--leaf);}
+.cb{padding:9px 14px;background:var(--forest);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.81rem;font-weight:500;cursor:pointer;white-space:nowrap;}
+.cb:hover{background:var(--bark);}
+.cmsg{font-size:.75rem;padding:5px 9px;border-radius:6px;margin-bottom:9px;display:none;}
+.cmsg.ok{display:block;background:#e8f5e9;color:var(--leaf);}
+.cmsg.no{display:block;background:#ffebee;color:var(--red);}
+.pbtn{width:100%;padding:14px;background:linear-gradient(135deg,var(--forest),#1b5e20);color:#fff;border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:all .25s;letter-spacing:.3px;}
+.pbtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(10,61,47,.3);}
+.pbtn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none;}
+.sec-n{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.73rem;color:var(--muted);margin-top:10px;}
+.loader{position:fixed;inset:0;background:rgba(10,61,47,.65);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;}
+.loader.on{display:flex;}
+.spin{width:42px;height:42px;border:3px solid rgba(200,164,90,.3);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;}
+.loader p{color:#fff;font-size:.88rem;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.warn-box{background:#fff3e0;border:1px solid #ffb74d;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:.86rem;color:#e65100;display:none;align-items:center;gap:9px;}
+.warn-box.show{display:flex;}
+.err-banner{background:#ffebee;border:1px solid #ef9a9a;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:.84rem;color:var(--red);display:none;}
+.err-banner.show{display:block;}
+@media(max-width:800px){
+  .wrap{grid-template-columns:1fr;}
+  .sum{position:static;}
+  .nav,.bc{padding-left:16px;padding-right:16px;}
+  .fg2{grid-template-columns:1fr;}
+  .full{grid-column:1;}
+  .ptabs{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- Jinja URLs pre-rendered for JS -->
+<script>
+  var URL_HOME    = "{{ url_for('home') }}";
+  var URL_PRODUCT = "{{ url_for('product') }}";
+  var URL_TRACK   = "{{ url_for('track_order') }}";
+</script>
+
+<div class="loader" id="loader">
+  <div class="spin"></div>
+  <p>Processing your order…</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <img src="{{ url_for('static', filename='logo.png') }}" alt="Dr Ela's Clinic">
+  <div class="nav-r">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    Secure Checkout
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="bc">
+  <a href="{{ url_for('home') }}">Home</a> &rsaquo;
+  <a href="{{ url_for('product') }}">Products</a> &rsaquo;
+  <span style="color:var(--forest);font-weight:500">Checkout</span>
+</div>
+
+<div class="wrap">
+  <div>
+
+    <!-- EMPTY CART WARNING -->
+    <div class="warn-box" id="emptyWarn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      Your cart is empty.
+      <a href="{{ url_for('product') }}" style="color:var(--forest);font-weight:600;margin-left:4px;">
+        Go back and add products &rarr;
+      </a>
+    </div>
+
+    <!-- Error banner shown if server rejects order -->
+    <div class="err-banner" id="errBanner"></div>
+
+    <!-- STEP 1: SHIPPING ADDRESS -->
+    <div class="card">
+      <div class="chd">
+        <div class="sn">1</div>
+        <h3>Shipping Address</h3>
+      </div>
+      <div class="cbd">
+        <div class="fg2">
+          <div class="fg">
+            <label>Full Name *</label>
+            <input type="text" id="f-name" placeholder="Your full name"
+              oninput="validateNameField(this)" onkeypress="return blockNumbersInName(event)">
+            <span class="field-hint" id="hint-name">Name must contain only letters and spaces (min 3 characters).</span>
+          </div>
+          <div class="fg">
+            <label>Phone Number *</label>
+            <input type="tel" id="f-phone" placeholder="10-digit mobile number" maxlength="10"
+              oninput="validatePhoneField(this)" onkeypress="return allowOnlyDigits(event)">
+            <span class="field-hint" id="hint-phone">Enter a valid 10-digit mobile number.</span>
+          </div>
+          <div class="fg full">
+            <label>Email Address</label>
+            <input type="email" id="f-email" placeholder="you@email.com">
+          </div>
+          <div class="fg full">
+            <label>Full Address</label>
+            <input type="text" id="f-addr" placeholder="House / Flat, Street, Area">
+          </div>
+          <div class="fg">
+            <label>City</label>
+            <input type="text" id="f-city" placeholder="City">
+          </div>
+          <div class="fg">
+            <label>Pincode</label>
+            <input type="text" id="f-pin" placeholder="6-digit pincode" maxlength="6">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: PAYMENT METHOD -->
+    <div class="card">
+      <div class="chd">
+        <div class="sn">2</div>
+        <h3>Payment Method</h3>
+      </div>
+      <div class="cbd">
+
+        <div class="ptabs">
+          <button class="ptab on" id="tab-card" onclick="switchTab('card')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="4" width="22" height="16" rx="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            Card
+          </button>
+          <button class="ptab" id="tab-upi" onclick="switchTab('upi')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 12l2 2 5-5"/>
+            </svg>
+            UPI
+          </button>
+          <button class="ptab" id="tab-cod" onclick="switchTab('cod')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="6" width="20" height="14" rx="2"/>
+              <path d="M16 20V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+            </svg>
+            Cash on Delivery
+          </button>
+        </div>
+
+        <!-- Card panel -->
+        <div class="ppanel on" id="ppanel-card">
+          <div class="fg2">
+            <div class="fg full">
+              <label>Cardholder Name</label>
+              <input type="text" placeholder="Name as on card">
+            </div>
+            <div class="fg full">
+              <label>Card Number</label>
+              <input type="text" placeholder="XXXX  XXXX  XXXX  XXXX" maxlength="19">
+            </div>
+          </div>
+          <div class="r2">
+            <div class="fg">
+              <label>Expiry</label>
+              <input type="text" placeholder="MM / YY" maxlength="7">
+            </div>
+            <div class="fg">
+              <label>CVV</label>
+              <input type="password" placeholder="•••" maxlength="4">
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI panel -->
+        <div class="ppanel" id="ppanel-upi">
+          <div class="fg">
+            <label>UPI ID</label>
+            <input type="text" placeholder="yourname@upi">
+          </div>
+          <div class="upi-or">OR scan QR code</div>
+          <div class="qrb">
+            <img src="{{ url_for('static', filename='uploads/scanner.png') }}"> 
+            <span>Scan to pay instantly</span>
+          </div>
+        </div>
+
+        <!-- COD panel -->
+        <div class="ppanel" id="ppanel-cod">
+          <div class="codb">
+            <div class="cod-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a3d2f" stroke-width="1.5">
+                <rect x="2" y="6" width="20" height="14" rx="2"/>
+                <path d="M16 20V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+              </svg>
+            </div>
+            <p>Pay in cash at time of delivery.<br>No extra charges. Safe &amp; convenient.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /left col -->
+
+  <!-- ORDER SUMMARY SIDEBAR -->
+  <div class="sum">
+    <div class="shd"><h3>Order Summary</h3></div>
+    <div class="sbd">
+      <div id="sumItems"></div>
+      <hr class="divl">
+      <div class="sr"><span>Subtotal</span><span>&#8377;<span id="sS">0</span></span></div>
+      <div class="sr"><span>GST (5%)</span><span>&#8377;<span id="sG">0</span></span></div>
+      <div class="sr"><span>Delivery</span><span id="sD">&#8377;50</span></div>
+      <div class="sr grand"><span>Grand Total</span><span>&#8377;<span id="sT">0</span></span></div>
+
+      <div class="cr">
+        <input class="ci-input" type="text" id="cupIn" placeholder="Coupon e.g. AYUR10">
+        <button class="cb" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div class="cmsg" id="cmsg"></div>
+
+      <button class="pbtn" id="placeBtn">🛍 Place Your Order</button>
+      <div class="sec-n">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        128-bit SSL encrypted &amp; secure
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.wrap -->
+
+<script>
+/* ── READ CART ── */
+var cart = {};
+try {
+  var _raw = localStorage.getItem('checkoutCart');
+  if (_raw) {
+    var _parsed = JSON.parse(_raw);
+    if (_parsed && typeof _parsed === 'object') cart = _parsed;
+  }
+} catch(e) { cart = {}; }
+
+/* ── GLOBALS ── */
+var baseSubtotal    = 0;
+var currentSubtotal = 0;
+var couponUsed      = false;
+var couponCode      = '';
+var currentTab      = 'card';
+
+/* ── SHOW EMPTY WARNING ── */
+if (Object.keys(cart).length === 0) {
+  document.getElementById('emptyWarn').classList.add('show');
+  document.getElementById('placeBtn').disabled = true;
+}
+
+/* ── BUILD ORDER SUMMARY ── */
+var sumEl    = document.getElementById('sumItems');
+var cartKeys = Object.keys(cart);
+
+if (cartKeys.length > 0) {
+  cartKeys.forEach(function(id) {
+    var item      = cart[id];
+    var lineTotal = Number(item.price) * Number(item.qty);
+    baseSubtotal += lineTotal;
+    var row = document.createElement('div');
+    row.className = 'si';
+    row.innerHTML =
+      '<span><span class="sin">' + escHtml(item.name) + '</span>' +
+      '<span class="siq"> ×' + item.qty + '</span></span>' +
+      '<span class="sip">&#8377;' + lineTotal + '</span>';
+    sumEl.appendChild(row);
+  });
+} else {
+  var emptyRow = document.createElement('p');
+  emptyRow.style.cssText = 'font-size:.85rem;color:var(--muted);text-align:center;padding:14px 0';
+  emptyRow.innerHTML = 'Cart is empty. <a href="' + URL_PRODUCT + '" style="color:var(--forest)">Add products</a>';
+  sumEl.appendChild(emptyRow);
+}
+
+currentSubtotal = baseSubtotal;
+calcTotals();
+
+/* ── HELPERS ── */
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── TOTALS ── */
+function calcTotals() {
+  var gst   = Math.round(currentSubtotal * 0.05);
+  var del   = (currentSubtotal === 0) ? 0 : (currentSubtotal > 1000 ? 0 : 50);
+  var total = currentSubtotal + gst + del;
+  document.getElementById('sS').textContent = currentSubtotal;
+  document.getElementById('sG').textContent = gst;
+  document.getElementById('sD').innerHTML   = (del === 0) ? 'FREE' : '&#8377;50';
+  document.getElementById('sT').textContent = total;
+  return { subtotal: currentSubtotal, gst: gst, delivery: del, grand_total: total };
+}
+
+/* ── TAB SWITCH ── */
+function switchTab(name) {
+  document.querySelectorAll('.ptab').forEach(function(t)   { t.classList.remove('on'); });
+  document.querySelectorAll('.ppanel').forEach(function(p) { p.classList.remove('on'); });
+  document.getElementById('tab-'    + name).classList.add('on');
+  document.getElementById('ppanel-' + name).classList.add('on');
+  currentTab = name;
+}
+
+/* ── COUPON ── */
+function applyCoupon() {
+  var el   = document.getElementById('cmsg');
+  var code = document.getElementById('cupIn').value.trim().toUpperCase();
+  if (baseSubtotal === 0) { setMsg(el,'Cart is empty','no'); return; }
+  if (couponUsed)          { setMsg(el,'Coupon already applied','no'); return; }
+  if (code === 'AYUR10') {
+    currentSubtotal = Math.round(currentSubtotal * 0.9);
+    couponUsed      = true;
+    couponCode      = code;
+    calcTotals();
+    setMsg(el,'AYUR10 applied — 10% off!','ok');
+  } else {
+    setMsg(el,'Invalid coupon code','no');
+  }
+}
+function setMsg(el, txt, cls) { el.textContent = txt; el.className = 'cmsg ' + cls; }
+
+/* ────────────────────────────────────────────────
+   INLINE FIELD VALIDATORS (real-time feedback)
+──────────────────────────────────────────────── */
+
+/* Allow only letter keys and spaces in the name field */
+function blockNumbersInName(e) {
+  var char = String.fromCharCode(e.which || e.keyCode);
+  // Allow backspace, delete, arrows, tab
+  if (e.keyCode < 32) return true;
+  // Block digits
+  if (/[0-9]/.test(char)) return false;
+  return true;
+}
+
+/* Allow only digit keys in phone field */
+function allowOnlyDigits(e) {
+  var char = String.fromCharCode(e.which || e.keyCode);
+  if (e.keyCode < 32) return true;
+  if (!/[0-9]/.test(char)) return false;
+  return true;
+}
+
+/* Validate name on every input event */
+function validateNameField(input) {
+  // Strip any digits that may have been pasted
+  input.value = input.value.replace(/[^a-zA-Z\s]/g, '');
+  var hint = document.getElementById('hint-name');
+  var trimmed = input.value.trim();
+  if (trimmed.length > 0 && (!/^[a-zA-Z\s]+$/.test(trimmed) || trimmed.length < 3)) {
+    input.classList.add('ERR');
+    hint.classList.add('show');
+  } else {
+    input.classList.remove('ERR');
+    hint.classList.remove('show');
+  }
+}
+
+/* Validate phone on every input event */
+function validatePhoneField(input) {
+  // Strip any non-digit characters pasted in
+  input.value = input.value.replace(/\D/g, '').slice(0, 10);
+  var hint = document.getElementById('hint-phone');
+  if (input.value.length > 0 && input.value.length !== 10) {
+    input.classList.add('ERR');
+    hint.classList.add('show');
+  } else {
+    input.classList.remove('ERR');
+    hint.classList.remove('show');
+  }
+}
+
+/* ── FORM VALIDATION ── */
+function validate() {
+  var nameEl  = document.getElementById('f-name');
+  var phoneEl = document.getElementById('f-phone');
+  var nameHint  = document.getElementById('hint-name');
+  var phoneHint = document.getElementById('hint-phone');
+
+  var name  = nameEl.value.trim();
+  var phone = phoneEl.value.trim().replace(/\D/g, ''); // digits only
+  var ok    = true;
+
+  // Validate name: only letters and spaces, minimum 3 chars
+  if (!name || !/^[a-zA-Z\s]{3,}$/.test(name)) {
+    nameEl.classList.add('ERR');
+    nameHint.classList.add('show');
+    ok = false;
+  } else {
+    nameEl.classList.remove('ERR');
+    nameHint.classList.remove('show');
+  }
+
+  // Validate phone: exactly 10 digits
+  if (!phone || phone.length !== 10) {
+    phoneEl.classList.add('ERR');
+    phoneHint.classList.add('show');
+    ok = false;
+  } else {
+    phoneEl.classList.remove('ERR');
+    phoneHint.classList.remove('show');
+  }
+
+  if (!ok) {
+    // Scroll to first error
+    var firstErr = document.querySelector('.fg input.ERR');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return null;
+  }
+
+  return {
+    name    : name,
+    phone   : phone,
+    email   : document.getElementById('f-email').value.trim(),
+    address : document.getElementById('f-addr').value.trim(),
+    city    : document.getElementById('f-city').value.trim(),
+    pincode : document.getElementById('f-pin').value.trim()
+  };
+}
+
+/* ─────────────────────────────────────────────────────────────
+   saveOrderToDB — POSTs the full order payload to Flask
+   Returns a Promise that resolves to { success, order_id }
+───────────────────────────────────────────────────────────────*/
+function saveOrderToDB(fields, paymentId, paymentStatus) {
+  var totals = calcTotals();
+
+  var payload = {
+    name           : fields.name,
+    phone          : fields.phone,
+    email          : fields.email,
+    address        : fields.address,
+    city           : fields.city,
+    pincode        : fields.pincode,
+    payment_method : currentTab,
+    payment_id     : paymentId,
+    payment_status : paymentStatus,
+    subtotal       : totals.subtotal,
+    gst            : totals.gst,
+    delivery       : totals.delivery,
+    grand_total    : totals.grand_total,
+    coupon_code    : couponCode,
+    items          : cart
+  };
+
+  return fetch('/place-order', {
+    method  : 'POST',
+    headers : { 'Content-Type': 'application/json' },
+    body    : JSON.stringify(payload)
+  }).then(function(res) {
+    return res.json();
+  });
+}
+
+/* ─────────────────────────────────────────────────────────────
+   completeOrder — called after DB save succeeds
+───────────────────────────────────────────────────────────────*/
+function completeOrder(orderId) {
+  try {
+    localStorage.setItem('lastOrderId', orderId);
+    localStorage.setItem('lastCart',    JSON.stringify(cart));
+    localStorage.removeItem('checkoutCart');
+  } catch(e) { console.error('localStorage error:', e); }
+
+  document.getElementById('loader').classList.remove('on');
+  window.location.href = URL_TRACK;
+}
+
+/* ── SHOW ERROR BANNER ── */
+function showError(msg) {
+  var el = document.getElementById('errBanner');
+  el.textContent = msg;
+  el.classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── RESET BUTTON ── */
+function resetBtn() {
+  var btn = document.getElementById('placeBtn');
+  btn.innerHTML = '🛍 Place Your Order';
+  btn.disabled  = false;
+  document.getElementById('loader').classList.remove('on');
+}
+
+/* ────────────────────────────────────────────────────────────
+   PLACE ORDER — main handler
+────────────────────────────────────────────────────────────*/
+document.getElementById('placeBtn').addEventListener('click', function() {
+
+  var fields = validate();
+  if (!fields) return;
+
+  if (Object.keys(cart).length === 0 || baseSubtotal === 0) {
+    alert('Your cart is empty. Please go back and add products.');
+    return;
+  }
+
+  var btn = document.getElementById('placeBtn');
+  btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-right:6px;"></span>Saving…';
+  btn.disabled  = true;
+  document.getElementById('loader').classList.add('on');
+
+  /* ── COD ── */
+  if (currentTab === 'cod') {
+    saveOrderToDB(fields, 'COD', 'Pending')
+      .then(function(res) {
+        if (res.success) {
+          completeOrder(res.order_id);
+        } else {
+          resetBtn();
+          showError(res.message || 'Something went wrong. Please try again.');
+        }
+      })
+      .catch(function(err) {
+        resetBtn();
+        showError('Network error. Please check your connection.');
+        console.error(err);
+      });
+    return;
+  }
+
+  /* ── UPI (manual, no gateway) ── */
+  if (currentTab === 'upi') {
+    saveOrderToDB(fields, 'UPI-Pending', 'Pending')
+      .then(function(res) {
+        if (res.success) {
+          completeOrder(res.order_id);
+        } else {
+          resetBtn();
+          showError(res.message || 'Something went wrong. Please try again.');
+        }
+      })
+      .catch(function(err) {
+        resetBtn();
+        showError('Network error. Please check your connection.');
+        console.error(err);
+      });
+    return;
+  }
+
+  /* ── CARD — Razorpay ── */
+  var RZP_KEY = 'rzp_test_yourRealKeyHere';
+
+  if (!window.Razorpay || RZP_KEY.indexOf('yourRealKey') !== -1) {
+    resetBtn();
+    alert('Online payment is not configured yet.\nPlease choose Cash on Delivery.');
+    switchTab('cod');
+    return;
+  }
+
+  var totals  = calcTotals();
+  var options = {
+    key         : RZP_KEY,
+    amount      : totals.grand_total * 100,
+    currency    : 'INR',
+    name        : "Dr Ela's Clinic",
+    description : 'Ayurvedic Product Order',
+    prefill     : { name: fields.name, contact: fields.phone, email: fields.email },
+    theme       : { color: '#0a3d2f' },
+    handler     : function(resp) {
+      saveOrderToDB(fields, resp.razorpay_payment_id, 'Paid')
+        .then(function(res) {
+          if (res.success) {
+            completeOrder(res.order_id);
+          } else {
+            resetBtn();
+            showError(res.message || 'Order could not be saved. Contact us with your payment ID: ' + resp.razorpay_payment_id);
+          }
+        })
+        .catch(function(err) {
+          resetBtn();
+          showError('Network error after payment. Please contact us with payment ID: ' + resp.razorpay_payment_id);
+        });
+    },
+    modal: {
+      ondismiss: function() { resetBtn(); }
+    }
+  };
+
+  try {
+    var rzp = new Razorpay(options);
+    rzp.on('payment.failed', function() {
+      resetBtn();
+      alert('Payment failed. Please use Cash on Delivery.');
+      switchTab('cod');
+    });
+    rzp.open();
+  } catch(e) {
+    resetBtn();
+    alert('Payment gateway error. Please use Cash on Delivery.');
+    switchTab('cod');
+  }
+});
+</script>
+</body>
+</html>

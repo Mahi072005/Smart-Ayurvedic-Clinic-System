@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us — Ayur Bliss</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (icons) -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous" defer></script>
+
+  <style>
+    :root{
+      --green-900: #1b5e20;
+      --green-700: #2e7d32;
+      --green-500: #43a047;
+      --green-300: #a5d6a7;
+      --cream: #f7fbf6;
+      --card: rgba(255,255,255,0.95);
+      --glass: rgba(255,255,255,0.6);
+      --accent: #81c784;
+      --shadow: 0 12px 30px rgba(14, 28, 20, 0.12);
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ---------- Page layout ---------- */
+    html,body{height:100%; margin:0; background: linear-gradient(180deg,#e8f5e9 0%, #f3f9f4 100%); color:var(--green-900); -webkit-font-smoothing:antialiased;}
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 20px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:0;
+      border-radius:18px;
+      background:var(--card);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* left: contact info */
+    .left {
+      background: linear-gradient(180deg, var(--green-700), var(--green-500));
+      color:white;
+      padding:42px;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      justify-content:center;
+    }
+
+    .brand {
+      display:flex; align-items:center; gap:12px;
+    }
+    .brand .logo {
+      width:56px; height:56px; border-radius:12px; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12) inset;
+    }
+    .left h1{margin:0; font-size:28px; letter-spacing:0.2px;}
+    .left p{margin:0; opacity:0.95; line-height:1.55;}
+
+    .info-list{margin-top:8px; display:flex; flex-direction:column; gap:12px;}
+    .info-item{display:flex; gap:12px; align-items:flex-start;}
+    .info-item i{
+      min-width:44px; min-height:44px; border-radius:50%; background:rgba(255,255,255,0.12);
+      display:inline-flex; align-items:center; justify-content:center; font-size:18px; color:white;
+    }
+    .info-item div h4{margin:0; font-size:14px}
+    .info-item div p{margin:2px 0 0; font-size:13px; opacity:0.92}
+
+    .socials{display:flex; gap:10px; margin-top:8px;}
+    .socials a{display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,0.12); color:white; text-decoration:none; transition:transform .5s ease, background .25s;}
+    .socials a:hover{transform:rotate(360deg) scale(1.05); background:rgba(255,255,255,0.18);}
+
+    /* right: form */
+    .right{padding:36px; background:var(--cream); position:relative; display:flex; flex-direction:column; justify-content:center;}
+    .right h2{margin:0 0 8px; color:var(--green-900);}
+    .right p.sub{margin:0 0 18px; color: #375a3f; opacity:0.9;}
+
+    form#contactForm{display:flex; flex-direction:column; gap:12px; width:100%;}
+    label{font-size:13px; color:var(--green-900); font-weight:600;}
+    .row{display:flex; gap:12px;}
+    .col{flex:1; display:flex; flex-direction:column; gap:6px;}
+
+    input[type="text"], input[type="email"], input[type="tel"], textarea{
+      width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid var(--green-300); background:transparent; box-sizing:border-box;
+      font-size:14px; outline:none; transition: box-shadow .25s ease, border-color .25s ease, transform .12s ease;
+    }
+    textarea{min-height:120px; resize:vertical;}
+    input:focus, textarea:focus{border-color:var(--green-500); box-shadow:0 6px 18px rgba(67,160,71,0.12); transform:translateY(-1px);}
+
+    .helper{font-size:12px; color:#4b7b58; opacity:0.95}
+
+    .btn-wrap{display:flex; gap:12px; align-items:center; margin-top:8px;}
+    button.send {
+      background:linear-gradient(180deg,var(--green-500),var(--green-700));
+      color:white; border:none; padding:12px 18px; border-radius:999px; cursor:pointer; font-weight:700; letter-spacing:0.2px;
+      box-shadow: 0 8px 20px rgba(46,125,50,0.18); transition: transform .18s ease, box-shadow .18s ease;
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    button.send:active{transform:translateY(1px)}
+    button.send[disabled]{opacity:0.7; cursor:not-allowed; transform:none;}
+
+    .send .spinner{ width:18px; height:18px; border-radius:50%; border:2px solid rgba(255,255,255,0.35); border-top-color:rgba(255,255,255,0.95); animation:spin .9s linear infinite; display:inline-block; }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* small note & map */
+    .map-wrap{margin-top:18px; border-radius:12px; overflow:hidden; border:1px solid #e6efe3;}
+    .map-embed{width:100%; height:220px; display:block; border:0}
+
+    /* floating leaves decorations */
+    .leaf{
+      position:absolute; top:-30px; right:-30px; width:96px; height:96px; opacity:0.12; background-image:url('https://cdn-icons-png.flaticon.com/512/765/765613.png'); background-size:contain; background-repeat:no-repeat; transform:rotate(-10deg); animation:leafFloat 12s linear infinite;
+    }
+    .leaf.left{left:-40px; top:10px; transform:scale(.9) rotate(10deg); opacity:0.14; animation-duration:14s}
+    @keyframes leafFloat{
+      0%{transform:translateY(0) rotate(0deg)}
+      50%{transform:translateY(10px) rotate(8deg)}
+      100%{transform:translateY(0) rotate(0deg)}
+    }
+
+    /* success modal */
+    .modal {
+      position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(10,12,10,0.35); opacity:0; pointer-events:none; transition:opacity .22s;
+    }
+    .modal.show{opacity:1; pointer-events:auto;}
+    .modal-card{background:white; padding:22px 26px; border-radius:14px; max-width:420px; width:92%; text-align:center; box-shadow:0 20px 50px rgba(10,20,10,0.2);}
+    .modal-card h3{margin:6px 0 8px; color:var(--green-900)}
+    .modal-card p{margin:0 0 12px; color:#3f6b52}
+    .modal-card button{background:var(--green-500); color:white; border:0; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700;}
+
+    /* responsive */
+    @media (max-width:900px){
+      .card{grid-template-columns:1fr; max-width:920px;}
+      .left{order:2; padding:28px;}
+      .right{order:1; padding:24px;}
+      .map-embed{height:180px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <main class="card" aria-labelledby="contactTitle">
+
+      <!-- Decorative leaves -->
+      <div class="leaf" aria-hidden="true"></div>
+      <div class="leaf left" aria-hidden="true"></div>
+
+      <!-- LEFT: Contact details -->
+      <section class="left" aria-label="Contact information">
+        <div class="brand" aria-hidden="false">
+          <div class="logo" aria-hidden="true">AB</div>
+          <div>
+            <div style="font-size:12px; opacity:0.95;">SAA-CLINIC</div>
+            <div style="font-size:12px; opacity:0.85;">Natural Healing • Authentic Ayurveda</div>
+          </div>
+        </div>
+
+        <h1 id="contactTitle">We're here to help</h1>
+
+        <p>Book a consultation, ask about therapies, or inquire about our herbal products — we’ll reply within 24 hours.</p>
+
+        <div class="info-list" role="list">
+          <div class="info-item" role="listitem">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <div><h4>Visit</h4><p>Aryavishwa Ayurvedic clinic Dhankawadi</p></div>
+          </div>
+
+          <div class="info-item" role="listitem">
+            <i class="fas fa-phone" aria-hidden="true"></i>
+            <div><h4>Call</h4><p>+91 9923026215</p></div>
+          </div>
+
+          <div class="info-item" role="listitem">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <div><h4>Email</h4><p>aryavishwa@gmail.com</p></div>
+          </div>
+        </div>
+
+        <div class="socials" aria-label="Social links">
+          <a href="#" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </section>
+
+      <!-- RIGHT: Form -->
+      <section class="right" aria-label="Contact form">
+        <h2>Send us a message</h2>
+        <p class="sub">Tell us briefly about your needs and preferred contact time. We'll get back soon.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="row">
+            <div class="col">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required minlength="2" />
+              <div class="helper" id="nameHelp" aria-live="polite"></div>
+            </div>
+
+            <div class="col">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+91 9XXXXXXXXX" pattern="^\+?\d{7,15}$" required />
+              <div class="helper" id="phoneHelp" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:6px;">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <div class="helper" id="emailHelp" aria-live="polite"></div>
+          </div>
+
+          <div style="margin-top:6px;">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help you?" required minlength="10"></textarea>
+            <div class="helper" id="messageHelp" aria-live="polite"></div>
+          </div>
+
+          <div class="btn-wrap" role="group" aria-label="Send message">
+            <button type="submit" class="send" id="sendBtn" aria-live="polite">
+              <span class="label">Send Message</span>
+              <span class="spinner" id="spinner" style="display:none" aria-hidden="true"></span>
+            </button>
+
+            <!-- <textarea id="message" name="message" placeholder="Your Message" required></textarea> -->
+
+            <!-- quick CTA -->
+            <a href="tel:+919923026215" style="display:inline-flex; align-items:center; padding:12px 14px; border-radius:10px; text-decoration:none; color:var(--green-900); background:transparent; border:1.5px solid var(--green-300); font-weight:600;">
+              <i class="fas fa-phone"></i>&nbsp; Quick Call
+            </a>
+          </div>
+
+
+
+          <!-- Map (optional) -->
+   <div class="map-wrap" style="margin-top:16px; text-align:center;">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.230567659826!2d73.85088897498234!3d18.452409582633607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2eb4c7ebc47a3%3A0x35b04e7c8f3f94a3!2sShree%20Aryavishwa%20Ayurvedic%20Clinic%20%26%20Panchakarma%20Center%20-%20Dr.%20Sudhir%20Rasal!5e0!3m2!1sen!2sin!4v1730229870000!5m2!1sen!2sin"
+    width="100%"
+    height="400"
+    style="border:0; border-radius:12px;"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Shree Aryavishwa Ayurvedic Clinic & Panchakarma Center - Dr. Sudhir Rasal">
+  </iframe>
+
+  <br>
+  <a href="https://www.google.com/maps/place/Shree+Aryavishwa+Ayurvedic+Clinic+%26+Panchakarma+Center+-+Dr.+Sudhir+Rasal/@18.4524095,73.8508889,944m"
+     target="_blank"
+     style="display:inline-block; margin-top:8px; padding:10px 20px; background-color:#4CAF50; color:white; text-decoration:none; border-radius:6px; font-weight:600;">
+     📍 View on Google Maps
+  </a>
+</div>
+
+        </form>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- success modal -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div style="font-size:40px; line-height:1;">🌿</div>
+      <h3>Message Sent</h3>
+      <p>Thank you — we'll contact you within 24 hours.</p>
+      <button id="closeModal">Close</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const form = document.getElementById('contactForm');
+  const sendBtn = document.getElementById('sendBtn');
+  const spinner = document.getElementById('spinner');
+
+  // ✅ Helper to show validation messages
+  function showHelp(id, msg) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = msg || '';
+  }
+
+  // ✅ Validation function
+  function validateField(field) {
+    const id = field.id;
+    const val = field.value.trim();
+
+    if (!val) {
+      showHelp(id + 'Help', 'This field is required.');
+      return false;
+    }
+
+    if (id === 'name') {
+      const ok = /^[A-Za-z\s]+$/.test(val);
+      showHelp(id + 'Help', ok ? '' : 'Name should only contain letters.');
+      return ok;
+    }
+
+    if (id === 'email') {
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      showHelp(id + 'Help', ok ? '' : 'Enter a valid email.');
+      return ok;
+    }
+
+    if (id === 'phone') {
+      const ok = /^[6-9]\d{9}$/.test(val.replace(/\s|-/g, ''));
+      showHelp(id + 'Help', ok ? '' : 'Enter a valid 10-digit Indian mobile number.');
+      return ok;
+    }
+
+    if (id === 'message') {
+      const ok = val.length >= 10;
+      showHelp(id + 'Help', ok ? '' : 'Message must be at least 10 characters.');
+      return ok;
+    }
+
+    return true;
+  }
+
+  // ✅ Blur event validations
+  ['name', 'email', 'phone', 'message'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => validateField(el));
+  });
+
+  // ✅ Form submission
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const fields = ['name', 'email', 'phone', 'message'].map(id => document.getElementById(id));
+    let ok = true;
+    fields.forEach(f => { if (!validateField(f)) ok = false; });
+    if (!ok) return;
+
+    // ✅ Gather data
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    // ✅ Encode for WhatsApp
+    const text = encodeURIComponent(
+      `🌿 Hello, I want to book an appointment.%0A%0A` +
+      `*Name:* ${name}%0A` +
+      `*Phone:* ${phone}%0A` +
+      `*Email:* ${email}%0A` +
+      `*Message:* ${message}`
+    );
+
+    // ✅ Redirect to WhatsApp number
+    const whatsappURL = `https://wa.me/919923026215?text=${text}`;
+    window.open(whatsappURL, '_blank');
+
+    // ✅ Reset form
+    form.reset();
+  });
+
+  // ✅ Autofill message from URL
+  const params = new URLSearchParams(window.location.search);
+  const subject = params.get("subject");
+  if (subject) {
+    const messageBox = document.getElementById("message");
+    if (messageBox) {
+      messageBox.value = decodeURIComponent(subject);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Dr. Ela's Beauty Academy</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scrollbar from animations */
+        }
+        
+        /* Custom color for the brand, inspired by the image */
+        .brand-peach {
+            background-color: #FFF7F5; /* A very light, elegant peach/rose */
+        }
+        .brand-text {
+            color: #4A3E3B; /* A dark, warm grey */
+        }
+        .brand-button {
+            background-color: #4A3E3B;
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+        }
+        .brand-button:hover {
+            background-color: #6d5a55;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Custom icon style */
+        .icon-circle {
+            background-color: #FFFFFF;
+            border: 1px solid #F3E5E1;
+        }
+
+        /* Footer styles */
+        footer{
+            background:#d9b89a;
+            color:white;
+            padding:22px 28px;
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+            align-items:center;
+            justify-content:center
+        }
+        /* New style for footer links */
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Testimonial Player Styles */
+        .testimonial-bg {
+            background-color: #4A3E3B; /* Dark brown background */
+            color: white;
+        }
+        .testimonial-tab {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .testimonial-tab.active {
+            background-color: #FFFFFF;
+            color: #4A3E3B;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body class="bg-white brand-text">
+
+    <nav class="sticky top-0 z-50 p-5 bg-white shadow-md">
+        <div class="container flex items-center justify-between mx-auto">
+            <a href="#" class="text-2xl font-bold brand-text">Dr. Ela's Beauty <span class="font-light">Academy</span></a>
+            <div class="hidden space-x-6 md:flex">
+                <a href="beauty1.html" class="text-gray-600 hover:text-gray-900">Home</a>
+                <a href="training.html" class="font-bold text-gray-900">training</a>
+                <a href="workshop.html" class="text-gray-600 hover:text-gray-900">workshop</a>
+                <a href="workshopcontact.html" class="text-gray-600 hover:text-gray-900">Contact</a>
+            </div>
+            <button class="px-5 py-2 brand-button rounded-full md:hidden">Menu</button>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="container px-6 py-16 mx-auto md:py-24">
+            <div class="grid items-center grid-cols-1 gap-12 md:grid-cols-2">
+                
+                <div class="flex flex-col justify-center">
+                    <span class="mb-2 text-sm font-bold tracking-widest text-pink-500 uppercase" data-aos="fade-down">
+                        Dr. Ela's Beuty Academy
+                    </span>
+                    <h1 class="mb-6 text-4xl font-extrabold leading-tight md:text-6xl" data-aos="fade-right" data-aos-delay="100">
+                        Who we are?
+                    </h1>
+                    <p class="mb-8 text-lg text-gray-600" data-aos="fade-right" data-aos-delay="200">
+                        Hello Everyone! I am Dr. Ela Sudhir Rasal... Global Health Expert| Reversing Rheumatoid Arthritis| Thyroid,Pcos,Gut issue and more... Certified GCTA Australia
+                    </p>
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <a href="workshop.html" class="inline-block px-10 py-4 font-bold tracking-wide brand-button rounded-full text-lg">
+                            Explore Courses
+                        </a>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left" data-aos-delay="200">
+                    <img src="images/image1.webp" 
+                        alt="Portrait of a beauty professional" 
+                        class="object-cover w-full h-full rounded-2xl shadow-xl"
+                        onerror="this.src='https://placehold.co/600x700/FFEAE3/4A3E3B?text=Image+Loading+Error&font=inter'">
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-10 bg-gray-50 md:py-16">
+            <div class="container px-6 mx-auto text-center">
+                <h2 class="mb-4 text-4xl font-extrabold brand-text md:text-5xl" data-aos="fade-up">
+                    Watch Our Academy Showcase
+                </h2>
+                <p class="mb-8 text-lg text-gray-600 md:text-xl" data-aos="fade-up" data-aos-delay="100">
+                    See our state-of-the-art facilities and meet our expert faculty.
+                </p>
+                <div class="max-w-xl mx-auto rounded-xl shadow-2xl overflow-hidden" data-aos="zoom-in" data-aos-delay="200">
+                    <video 
+                        controls 
+                        class="w-full h-auto"
+                        poster="images/training.mp4"
+                        autoplay 
+                        muted 
+                        loop
+                        playsinline 
+                    >
+                        <source src="images/training.mp4" type="video/mp4"> 
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="py-20 brand-peach md:py-28">
+            <div class="container px-6 mx-auto">
+                <div class="mb-16 text-center">
+                    <h2 class="text-4xl font-extrabold md:text-5xl" data-aos="fade-up">Our Premier Programs</h2>
+                    <p class="mt-4 text-lg text-gray-600 md:text-xl" data-aos="fade-up" data-aos-delay="100">
+                        Master the industry's most in-demand skills.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+                    <div class="flex flex-col p-8 text-center bg-white shadow-lg rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center justify-center w-20 h-20 mx-auto mb-6 icon-circle rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-pink-500">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+                            </svg>
+                        </div>
+                        <h3 class="mb-3 text-2xl font-bold">Skin Aesthetic</h3>
+                        <p class="mb-5 text-gray-600">
+                            From chemical peels to micro-needling, become a true skincare specialist.
+                        </p>
+                        <a href="workshopcontact.html" class="mt-auto font-bold text-pink-500 hover:text-pink-600">MORE &rarr;</a>
+                    </div>
+                    
+                    <div class="flex flex-col p-8 text-center bg-white shadow-lg rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center justify-center w-20 h-20 mx-auto mb-6 icon-circle rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-pink-500">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                            </svg>
+                        </div>
+                        <h3 class="mb-3 text-2xl font-bold">Trichologist Aromatherapy</h3>
+                        <p class="mb-5 text-gray-600">
+                            Learn the Trichologist Aromatherapy
+                        </p>
+                        <a href="workshopcontact.html" class="mt-auto font-bold text-pink-500 hover:text-pink-600">MORE &rarr;</a>
+                    </div>
+                    
+                    <div class="flex flex-col p-8 text-center bg-white shadow-lg rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center justify-center w-20 h-20 mx-auto mb-6 icon-circle rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-pink-500">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                            </svg>
+                        </div>
+                        <h3 class="mb-3 text-2xl font-bold">Gut Health</h3>
+                        <p class="mb-5 text-gray-600">
+                            Digesting GUt Health the guide to learn,Listen!!!
+                        </p>
+                        <a href="workshopcontact.html" class="mt-auto font-bold text-pink-500 hover:text-pink-600">MORE &rarr;</a>
+                    </div>
+
+                    <div class="flex flex-col p-8 text-center bg-white shadow-lg rounded-2xl" data-aos="fade-up" data-aos-delay="400">
+                        <div class="flex items-center justify-center w-20 h-20 mx-auto mb-6 icon-circle rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-pink-500">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                            </svg>
+                        </div>
+                        <h3 class="mb-3 text-2xl font-bold">Laser Hair Removal Treatment</h3>
+                        <p class="mb-5 text-gray-600">
+                            Explore the connection between inner wellness and outer beauty.
+                        </p>
+                        <a href="workshopcontact.html" class="mt-auto font-bold text-pink-500 hover:text-pink-600">MORE &rarr;</a>
+                    </div> 
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="container px-6 py-20 mx-auto md:py-28">
+            <div class="mb-16 text-center">
+                <span class="mb-2 text-sm font-bold tracking-widest text-pink-500 uppercase" data-aos="fade-down">
+                    STUDENT SUCCESS STORIES
+                </span>
+                <h2 class="text-4xl font-extrabold md:text-5xl" data-aos="fade-up">Hear From Our Successful Students</h2>
+                <p class="mt-4 text-lg text-gray-600 md:text-xl" data-aos="fade-up" data-aos-delay="100">
+                    See the real-world impact of a Dr. Ela's Beauty Academy education.
+                </p>
+            </div>
+            
+            <div class="max-w-xl mx-auto rounded-2xl shadow-2xl testimonial-bg p-6 md:p-8" data-aos="zoom-in">
+
+                <div class="flex justify-center space-x-4 mb-6">
+                    <button id="tab-aisha" class="px-6 py-2 rounded-full text-sm sm:text-base testimonial-tab active" onclick="showTestimonial('aisha')">
+                        Aisha R.
+                    </button>
+                    <button id="tab-ben" class="px-6 py-2 rounded-full text-sm sm:text-base testimonial-tab" onclick="showTestimonial('ben')">
+                        Ben K.
+                    </button>
+                </div>
+
+                <div id="video-container-aisha" class="testimonial-content">
+                    <div class="w-full rounded-xl overflow-hidden mb-4">
+                        <video id="video-aisha" controls class="w-full h-auto" poster="images/video-poster-aisha.jpg">
+                            <source src="images/studentreview1.mp4" type="video/mp4"> 
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <p class="text-center italic text-lg font-medium text-white p-2">
+                        "The best decision for my career! The hands-on guidance was unmatched."
+                    </p>
+                </div>
+
+                <div id="video-container-ben" class="testimonial-content hidden">
+                    <div class="w-full rounded-xl overflow-hidden mb-4">
+                        <video id="video-ben" controls class="w-full h-auto" poster="images/video-poster-ben.jpg">
+                            <source src="images/studentreview2.mp4" type="video/mp4">
+                            Your browser does support the video tag.
+                        </video>
+                    </div>
+                    <p class="text-center italic text-lg font-medium text-white p-2">
+                        "Unmatched hands-on experience. Dr. Ela's Academy prepared me perfectly for the industry."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="container px-6 py-20 mx-auto text-center md:py-32">
+            <div class="flex flex-col items-center">
+                
+                <div class="mb-8" data-aos="fade-down">
+                    <img src="images/image1.webp" 
+                        alt="Close-up of a skincare treatment"
+                        class="object-cover w-40 h-40 rounded-full shadow-xl"
+                        onerror="this.src='https://placehold.co/150x150/FFF7F5/4A3E3B?text=Error&font=inter'">
+                </div>
+                
+                <span class="mb-4 text-sm font-bold tracking-widest text-pink-500 uppercase" data-aos="fade-up" data-aos-delay="100">
+                    ABOUT OUR Ela's Beuty ACADEMY
+                </span>
+                
+                <h2 class="max-w-4xl mx-auto mb-10 text-4xl font-extrabold md:text-5xl" data-aos="fade-up" data-aos-delay="200">
+                    Our mission is to empower the next generation of beauty leaders with world-class education.
+                </h2>
+                
+                <p class="max-w-2xl mx-auto mb-12 text-lg text-gray-600" data-aos="fade-up" data-aos-delay="300">
+                    We believe in hands-on training, cutting-edge science, and the mentorship needed to build not just a job, but a lifelong passion. Our graduates are the industry's most sought-after professionals for a reason.
+                </p>
+
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <a href="workshopcontact.html" class="inline-block px-10 py-4 font-bold tracking-wide brand-button rounded-full text-lg">
+                        Book Your Session 
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <div style="text-align:center;">
+            <div style="font-size:18px;font-weight:700">Ready to Begin Your Skin | Hair | Gut Transformation?</div>
+            <div style="margin-top:8px;color:rgba(255,255,255,0.95)">Book your consultation today and experience personalized care from Dr. Ela’s Academy.</div>
+        </div>
+
+        <div style="margin-top:10px">
+            <button class="btn" onclick="alert('Demo: booking modal (replace)')">Book Appointment</button>
+        </div>
+
+        <div class="quick-links">
+            <div style="font-size: 14px; font-weight: 600; margin-top: 15px; margin-bottom: 8px; color: #FFF3E0;">
+                Quick Links
+            </div>
+            <div style="display:flex; gap: 20px; font-size: 14px;">
+                <a href="beauty1.html" class="footer-link">Home</a>
+                <a href="training.html" class="footer-link">Training</a>
+                <a href="workshop.html" class="footer-link">workshop</a>
+                <a href="workshopcontact.html" class="footer-link">contact</a>
+            </div>
+        </div>
+        <div class="workshop-contact-info">
+            <div style="font-size: 14px; font-weight: 600; margin-top: 15px; margin-bottom: 5px; color: #FFF3E0;">
+                Home Training Workshop Inquiries:
+            </div>
+            <div class="contact-links-container">
+                <a href="https://wa.me/919923026215" target="_blank" style="color: #4CAF50; margin: 0 10px; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center;">
+                    <span style="font-size:16px;">💬</span> WhatsApp Now
+                </a>
+                <a href="tel:+919923026215" style="color: #FFECB3; margin: 0 10px; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center;">
+                    <span style="font-size:16px;">📞</span> Call 9923026215
+                </a>
+            </div>
+        </div>
+        <div style="margin-top:14px;font-size:13px;color:rgba(255,255,255,0.9)">© <span id="year"></span>  Dr. Ela’s Skin | Hair | Gut | Laser Clinic — All rights reserved</div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS library
+        AOS.init({
+            duration: 800,  // Animation duration
+            easing: 'ease-in-out', // Animation easing
+            once: true,     // Whether animation should happen only once
+            offset: 50,     // Offset (in px) from the original trigger point
+        });
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // --- Testimonial Player Logic ---
+        function showTestimonial(student) {
+            // Get all video containers and video elements
+            const containers = document.querySelectorAll('.testimonial-content');
+            const videos = document.querySelectorAll('.testimonial-content video');
+            const tabs = document.querySelectorAll('.testimonial-tab');
+
+            // Pause all videos first
+            videos.forEach(video => {
+                video.pause();
+                // video.currentTime = 0; // Optional: Reset video position
+            });
+
+            // Hide all containers and deactivate all tabs
+            containers.forEach(container => container.classList.add('hidden'));
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show the selected container and activate the corresponding tab
+            const selectedContainer = document.getElementById('video-container-' + student);
+            const selectedTab = document.getElementById('tab-' + student);
+
+            if (selectedContainer) {
+                selectedContainer.classList.remove('hidden');
+            }
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

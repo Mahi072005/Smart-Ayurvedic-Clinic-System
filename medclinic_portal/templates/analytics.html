@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyurClinic — Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --forest:   #1a3a2a;
+  --leaf:     #2d6a4f;
+  --herb:     #40916c;
+  --mint:     #74c69d;
+  --sage:     #b7e4c7;
+  --gold:     #c9a84c;
+  --gold-lt:  #f0d080;
+  --cream:    #faf6ee;
+  --text:     #1c2b20;
+  --muted:    #6b7c6e;
+  --white:    #ffffff;
+  --danger:   #c0392b;
+  --blue:     #4e73df;
+  --sw:       260px;
+
+  /* Analytics dark theme extras */
+  --dark-bg:    #0d1f16;
+  --dark-card:  #111f18;
+  --dark-card2: #162a1f;
+  --dark-border:#1e3428;
+  --dark-muted: #4a6b57;
+  --glow-green: rgba(64,145,108,.18);
+  --glow-gold:  rgba(201,168,76,.15);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark-bg);
+  color: #d4e8db;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── SUBTLE GRID BACKGROUND ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(64,145,108,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(64,145,108,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: var(--sw);
+  min-height: 100vh;
+  position: fixed;
+  top: 0; left: 0; z-index: 100;
+  background: linear-gradient(180deg, var(--forest) 0%, #0d2218 100%);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 30px rgba(0,0,0,.35);
+}
+.sb-brand {
+  padding: 28px 24px 24px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  flex-shrink: 0;
+}
+.sb-brand a { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.sb-logo-img { height:38px; width:auto; object-fit:contain; filter:brightness(0) invert(1); flex-shrink:0; }
+.sb-logo-name { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; color:var(--cream); line-height:1.1; }
+.sb-logo-sub  { font-size:10px; color:var(--gold); letter-spacing:.1em; text-transform:uppercase; margin-top:2px; }
+.sb-nav { flex:1; padding:16px 0; overflow-y:auto; }
+.sb-section { font-size:10px; font-weight:700; color:rgba(255,255,255,.3); letter-spacing:.15em; text-transform:uppercase; padding:14px 24px 6px; }
+.sb-link { display:flex; align-items:center; gap:12px; padding:12px 16px; margin:2px 10px; border-radius:10px; color:rgba(255,255,255,.65); text-decoration:none; font-size:14px; font-weight:400; transition:.2s; position:relative; }
+.sb-link i { width:18px; text-align:center; font-size:14px; flex-shrink:0; }
+.sb-link:hover { background:rgba(201,168,76,.12); color:var(--cream); }
+.sb-link.active { background:rgba(201,168,76,.15); color:var(--gold-lt); }
+.sb-link.active::before { content:''; position:absolute; left:-10px; top:25%; bottom:25%; width:3px; background:var(--gold); border-radius:0 3px 3px 0; }
+.sb-footer { padding:16px 24px; border-top:1px solid rgba(255,255,255,.08); flex-shrink:0; }
+.sb-logout { display:flex; align-items:center; gap:12px; color:rgba(255,255,255,.5); text-decoration:none; font-size:13px; padding:10px 12px; border-radius:8px; transition:.2s; }
+.sb-logout:hover { background:rgba(192,57,43,.2); color:#ff7675; }
+
+/* ─── MAIN ─── */
+.main { margin-left: var(--sw); flex:1; display:flex; flex-direction:column; min-height:100vh; min-width:0; position:relative; z-index:1; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: rgba(13,31,22,.9);
+  backdrop-filter: blur(12px);
+  padding: 18px 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--dark-border);
+  position: sticky; top:0; z-index:50; flex-shrink:0;
+}
+.topbar-left h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 600;
+  color: var(--cream); line-height:1.1;
+}
+.topbar-left h1 span { color: var(--gold); font-style:italic; }
+.topbar-left p { font-size:13px; color:var(--dark-muted); margin-top:3px; }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+
+.live-badge {
+  display: flex; align-items:center; gap:7px;
+  background: rgba(64,145,108,.12);
+  border: 1px solid rgba(64,145,108,.3);
+  border-radius: 50px; padding: 7px 14px;
+  font-size:12px; font-weight:600; color: var(--mint);
+}
+.live-dot { width:7px; height:7px; border-radius:50%; background:var(--herb); animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+.last-upd { font-size:11px; color:var(--dark-muted); }
+.last-upd span { color: var(--mint); }
+
+.refresh-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  background: rgba(64,145,108,.12); color:var(--mint);
+  border: 1px solid rgba(64,145,108,.3); border-radius:8px;
+  padding:7px 14px; font-size:12px; font-weight:600;
+  cursor:pointer; font-family:'DM Sans',sans-serif; transition:.2s;
+}
+.refresh-btn:hover { background:rgba(64,145,108,.25); }
+.refresh-btn.spinning i { animation: spin .7s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ─── CONTENT ─── */
+.content { padding:28px 36px 40px; flex:1; }
+
+/* ─── HERO KPI STRIP ─── */
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4,1fr); gap:16px;
+  margin-bottom: 26px;
+}
+.kpi-card {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 16px; padding: 22px 22px 18px;
+  position: relative; overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+  animation: fadeUp .5s ease both;
+}
+.kpi-card:hover { transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,.4); }
+.kpi-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px; border-radius:16px 16px 0 0;
+}
+.kpi-card:nth-child(1)::before { background:linear-gradient(90deg,var(--herb),var(--mint)); }
+.kpi-card:nth-child(2)::before { background:linear-gradient(90deg,var(--gold),var(--gold-lt)); }
+.kpi-card:nth-child(3)::before { background:linear-gradient(90deg,#4e73df,#74a4df); }
+.kpi-card:nth-child(4)::before { background:linear-gradient(90deg,#c0392b,#e74c3c); }
+.kpi-card:nth-child(1){ animation-delay:.04s }
+.kpi-card:nth-child(2){ animation-delay:.08s }
+.kpi-card:nth-child(3){ animation-delay:.12s }
+.kpi-card:nth-child(4){ animation-delay:.16s }
+
+.kpi-glow {
+  position:absolute; right:-10px; bottom:-10px;
+  width:80px; height:80px; border-radius:50%; opacity:.07; pointer-events:none;
+}
+.kpi-card:nth-child(1) .kpi-glow { background:var(--herb); }
+.kpi-card:nth-child(2) .kpi-glow { background:var(--gold); }
+.kpi-card:nth-child(3) .kpi-glow { background:#4e73df; }
+.kpi-card:nth-child(4) .kpi-glow { background:var(--danger); }
+
+.kpi-icon {
+  width:38px; height:38px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; margin-bottom:14px;
+}
+.kpi-card:nth-child(1) .kpi-icon { background:rgba(64,145,108,.15); color:var(--mint); }
+.kpi-card:nth-child(2) .kpi-icon { background:rgba(201,168,76,.15); color:var(--gold-lt); }
+.kpi-card:nth-child(3) .kpi-icon { background:rgba(78,115,223,.15); color:#74a4df; }
+.kpi-card:nth-child(4) .kpi-icon { background:rgba(192,57,43,.15); color:#e74c3c; }
+
+.kpi-val {
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px; font-weight:600; color:var(--cream); line-height:1;
+}
+.kpi-lbl { font-size:11px; color:var(--dark-muted); margin-top:5px; }
+.kpi-badge {
+  display:inline-flex; align-items:center; gap:4px;
+  margin-top:10px; font-size:10px; font-weight:600;
+  padding:3px 9px; border-radius:10px;
+}
+.badge-up   { background:rgba(64,145,108,.2); color:var(--mint); }
+.badge-gold { background:rgba(201,168,76,.2); color:var(--gold-lt); }
+.badge-blue { background:rgba(78,115,223,.2); color:#74a4df; }
+.badge-red  { background:rgba(192,57,43,.2);  color:#e74c3c; }
+
+/* ─── CHART CARD ─── */
+.chart-card {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 18px; overflow:hidden;
+  transition: box-shadow .3s;
+  animation: fadeUp .5s ease both;
+}
+.chart-card:hover { box-shadow:0 12px 36px rgba(0,0,0,.35); }
+
+.cc-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 18px 22px 0;
+}
+.cc-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px; font-weight:600; color:var(--cream);
+}
+.cc-sub { font-size:11px; color:var(--dark-muted); margin-top:2px; }
+.cc-badge {
+  font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:4px 10px; border-radius:20px;
+}
+.ccb-green  { background:rgba(64,145,108,.18);  color:var(--mint); }
+.ccb-gold   { background:rgba(201,168,76,.18);  color:var(--gold-lt); }
+.ccb-blue   { background:rgba(78,115,223,.18);  color:#74a4df; }
+.ccb-red    { background:rgba(192,57,43,.18);   color:#e74c3c; }
+
+.cc-body { padding:14px 22px 22px; }
+
+/* ─── GRID ROWS ─── */
+.grid-3    { display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; margin-bottom:18px; }
+.grid-2    { display:grid; grid-template-columns:1fr 1fr;     gap:18px; margin-bottom:18px; }
+.grid-3-2  { display:grid; grid-template-columns:1.6fr 1fr;  gap:18px; margin-bottom:18px; }
+.grid-2-3  { display:grid; grid-template-columns:1fr 1.6fr;  gap:18px; margin-bottom:18px; }
+
+/* ─── PAYMENT BARS ─── */
+.pay-list { display:flex; flex-direction:column; gap:13px; margin-top:6px; }
+.pay-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+.pay-name  { font-size:12px; font-weight:500; color:#c8ddd1; }
+.pay-stat  { font-size:11px; color:var(--dark-muted); }
+.pay-track { height:6px; background:rgba(255,255,255,.06); border-radius:3px; overflow:hidden; }
+.pay-fill  { height:100%; border-radius:3px; transition:width 1.2s cubic-bezier(.4,0,.2,1); }
+
+/* ─── STATUS PILLS ─── */
+.sp-list { display:flex; flex-direction:column; gap:9px; margin-top:8px; }
+.sp-item {
+  display:flex; align-items:center; gap:11px;
+  padding:9px 13px; border-radius:10px;
+  background:rgba(255,255,255,.03); border:1px solid var(--dark-border);
+}
+.sp-dot  { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.sp-name { font-size:12px; font-weight:500; color:#c8ddd1; flex:1; }
+.sp-bar-wrap { width:60px; height:4px; background:rgba(255,255,255,.07); border-radius:2px; overflow:hidden; }
+.sp-bar  { height:100%; border-radius:2px; }
+.sp-val  { font-size:12px; font-weight:700; color:var(--cream); min-width:22px; text-align:right; }
+
+/* ─── CITY MINI CARDS ─── */
+.city-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px; }
+.city-item {
+  background:rgba(255,255,255,.03); border:1px solid var(--dark-border);
+  border-radius:10px; padding:10px 13px;
+}
+.city-name   { font-size:11px; font-weight:600; color:var(--cream); margin-bottom:3px; }
+.city-cnt    { font-size:10px; color:var(--dark-muted); }
+.city-bar    { height:3px; background:rgba(255,255,255,.07); border-radius:2px; margin-top:7px; overflow:hidden; }
+.city-bar-fill { height:100%; border-radius:2px; }
+
+/* ─── LEGEND ─── */
+.legend {
+  display:flex; flex-wrap:wrap; gap:12px;
+  margin-top:10px;
+}
+.leg-item { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--dark-muted); }
+.leg-dot  { width:9px; height:9px; border-radius:2px; flex-shrink:0; }
+
+/* ─── REVENUE BIG ─── */
+.rev-hero { text-align:center; padding:18px 0 10px; }
+.rev-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--dark-muted); margin-bottom:6px; }
+.rev-amount {
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px; font-weight:600; color:var(--cream); line-height:1;
+}
+.rev-amount span { color:var(--gold); }
+.rev-period { font-size:12px; color:var(--dark-muted); margin-top:4px; }
+.rev-pill {
+  display:inline-flex; align-items:center; gap:5px;
+  background:rgba(64,145,108,.18); color:var(--mint);
+  font-size:11px; font-weight:600;
+  padding:5px 13px; border-radius:12px; margin-top:10px;
+}
+
+/* ─── DIVIDER ─── */
+.div-line { display:flex; align-items:center; gap:10px; margin:12px 0; }
+.div-line-bar { flex:1; height:1px; background:var(--dark-border); }
+.div-line-dot { font-size:10px; color:var(--dark-muted); }
+
+/* ─── SECTION LABEL ─── */
+.section-label {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:16px;
+}
+.section-label h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px; font-weight:600; color:var(--cream);
+  white-space:nowrap;
+}
+.section-label-line { flex:1; height:1px; background:linear-gradient(90deg,var(--dark-border),transparent); }
+.section-label-badge {
+  font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  padding:3px 10px; border-radius:10px;
+  background:rgba(64,145,108,.15); color:var(--mint); white-space:nowrap;
+}
+
+/* ─── TABLE ─── */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table thead tr { border-bottom:1px solid var(--dark-border); }
+.data-table th { padding:10px 14px; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--dark-muted); text-align:left; }
+.data-table td { padding:12px 14px; border-bottom:1px solid rgba(30,52,40,.5); color:#c8ddd1; vertical-align:middle; }
+.data-table tbody tr:last-child td { border-bottom:none; }
+.data-table tbody tr:hover td { background:rgba(64,145,108,.04); }
+.status-chip { display:inline-block; padding:3px 10px; border-radius:10px; font-size:11px; font-weight:600; text-transform:capitalize; }
+.chip-pending   { background:rgba(201,168,76,.15); color:var(--gold-lt); }
+.chip-confirmed { background:rgba(64,145,108,.15); color:var(--mint); }
+.chip-completed { background:rgba(45,106,79,.2);   color:#74c69d; }
+.chip-cancelled { background:rgba(192,57,43,.15);  color:#e74c3c; }
+
+@keyframes fadeUp { from{transform:translateY(18px);opacity:0} to{transform:translateY(0);opacity:1} }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <a href="/">
+      <img class="sb-logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Dr Ela's Clinic">
+      <div>
+        <div class="sb-logo-name">Dr Ela's Clinic</div>
+        <div class="sb-logo-sub">{{ doctor_name }}</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Clinic</div>
+    <a class="sb-link" href="/doctor_dashboard"><i class="fas fa-home"></i>Dashboard</a>
+    <a class="sb-link active" href="/analytics"><i class="fas fa-chart-line"></i>Analytics</a>
+    <a class="sb-link" href="/doctor_calendar"><i class="fas fa-calendar-alt"></i>Calendar Scheduler</a>
+  </nav>
+  <div class="sb-footer">
+    <a class="sb-logout" href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Clinic <span>Analytics</span></h1>
+      <p>Real-time insights across patients, revenue, treatments &amp; more</p>
+    </div>
+    <div class="topbar-right">
+      <div class="last-upd">Updated <span id="lastUpdTime">—</span></div>
+      <button class="refresh-btn" id="refreshBtn" onclick="refreshAll()">
+        <i class="fas fa-sync-alt" id="refreshIcon"></i> Refresh
+      </button>
+      <div class="live-badge">
+        <div class="live-dot"></div> Live Data
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ── KPI STRIP ── -->
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-glow"></div>
+        <div class="kpi-icon"><i class="fas fa-users"></i></div>
+        <div class="kpi-val" id="kpiPatients">—</div>
+        <div class="kpi-lbl">Total Patients</div>
+        <div class="kpi-badge badge-up"><i class="fas fa-arrow-up"></i> Registered</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-glow"></div>
+        <div class="kpi-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+        <div class="kpi-val" id="kpiRevenue">—</div>
+        <div class="kpi-lbl">Total Revenue</div>
+        <div class="kpi-badge badge-gold"><i class="fas fa-bag-shopping"></i> All Orders</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-glow"></div>
+        <div class="kpi-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="kpi-val" id="kpiAppts">—</div>
+        <div class="kpi-lbl">Today's Appointments</div>
+        <div class="kpi-badge badge-blue"><i class="fas fa-clock"></i> Scheduled</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-glow"></div>
+        <div class="kpi-icon"><i class="fas fa-leaf"></i></div>
+        <div class="kpi-val" id="kpiActive">—</div>
+        <div class="kpi-lbl">Active Treatments</div>
+        <div class="kpi-badge badge-red"><i class="fas fa-circle-dot"></i> Pending tasks</div>
+      </div>
+    </div>
+
+    <!-- ── ROW 1: Monthly Trend (wide) + Appt Status ── -->
+    <div class="section-label">
+      <h2>Revenue &amp; Appointment Trends</h2>
+      <div class="section-label-line"></div>
+      <div class="section-label-badge">Last 6 Months</div>
+    </div>
+    <div class="grid-3-2" style="margin-bottom:18px;">
+
+      <div class="chart-card" style="animation-delay:.10s">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">Monthly Revenue vs Appointments</div>
+            <div class="cc-sub">Revenue (bars, left axis) · Appointments (line, right axis)</div>
+          </div>
+          <div class="cc-badge ccb-green">Trend</div>
+        </div>
+        <div class="cc-body">
+          <div style="position:relative;height:260px;">
+            <canvas id="trendChart"></canvas>
+          </div>
+          <div class="legend" id="trendLegend" style="margin-top:12px;">
+            <div class="leg-item"><span class="leg-dot" style="background:#40916c;"></span>Revenue (₹)</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#c9a84c;"></span>Appointments</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="animation-delay:.14s">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">Appointment Status</div>
+            <div class="cc-sub">All-time breakdown</div>
+          </div>
+          <div class="cc-badge ccb-gold">Status</div>
+        </div>
+        <div class="cc-body">
+          <div style="position:relative;height:180px;">
+            <canvas id="apptStatusChart"></canvas>
+          </div>
+          <div class="sp-list" id="statusPillList" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ROW 2: Revenue card + Treatments bar + City chart ── -->
+    <div class="section-label">
+      <h2>Revenue &amp; Orders</h2>
+      <div class="section-label-line"></div>
+      <div class="section-label-badge">All Time</div>
+    </div>
+    <div class="grid-3" style="margin-bottom:18px;">
+
+      <!-- Revenue -->
+      <div class="chart-card" style="animation-delay:.18s">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">Total Revenue</div>
+            <div class="cc-sub">Grand total · all orders</div>
+          </div>
+          <div class="cc-badge ccb-gold">₹</div>
+        </div>
+        <div class="cc-body">
+          <div class="rev-hero">
+            <div class="rev-label">Grand Total</div>
+            <div class="rev-amount"><span>₹</span><span id="revAmount">0</span></div>
+            <div class="rev-period">Lifetime · all cities</div>
+            <div class="rev-pill"><i class="fas fa-bag-shopping"></i> <span id="revOrders">0</span> orders</div>
+          </div>
+          <div class="div-line"><div class="div-line-bar"></div><div class="div-line-dot">✦</div><div class="div-line-bar"></div></div>
+          <div class="pay-list" id="paymentMethodsList"></div>
+        </div>
+      </div>
+
+      <!-- Treatments bar -->
+      <div class="chart-card" style="animation-delay:.22s">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">Appointments by Type</div>
+            <div class="cc-sub">Patient count per treatment</div>
+          </div>
+          <div class="cc-badge ccb-green">Dept.</div>
+        </div>
+        <div class="cc-body">
+          <div style="position:relative;height:260px;">
+            <canvas id="treatmentsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- City chart -->
+      <div class="chart-card" style="animation-delay:.26s">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">Orders by City</div>
+            <div class="cc-sub">Geographic distribution</div>
+          </div>
+          <div class="cc-badge ccb-blue">Cities</div>
+        </div>
+        <div class="cc-body">
+          <div style="position:relative;height:180px;">
+            <canvas id="cityChart"></canvas>
+          </div>
+          <div class="city-grid" id="cityGrid" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ROW 3: Diagnosis pie + Patient Growth ── -->
+    <div class="section-label">
+      <h2>Patients &amp; Treatments</h2>
+      <div class="section-label-line"></div>
+      <div class="section-label-badge">Reports Data</div>
+    </div>
+    <div class="grid-2-3" style="margin-bottom:18px;">
+
+      <!-- Diagnosis pie -->
+      <div class="chart-card" style="animation-delay:.30s">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">Treatment Distribution</div>
+            <div class="cc-sub">From patient reports</div>
+          </div>
+          <div class="cc-badge ccb-green">Reports</div>
+        </div>
+        <div class="cc-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;">
+            <div style="position:relative;height:200px;">
+              <canvas id="diagnosisChart"></canvas>
+            </div>
+            <div id="diagnosisLegend" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patient Growth -->
+      <div class="chart-card" style="animation-delay:.34s">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">Patient Registration Growth</div>
+            <div class="cc-sub">New registrations · last 6 months</div>
+          </div>
+          <div class="cc-badge ccb-gold">Growth</div>
+        </div>
+        <div class="cc-body">
+          <div style="position:relative;height:220px;">
+            <canvas id="patientGrowthChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ROW 4: Recent Appointments Table ── -->
+    <div class="section-label">
+      <h2>Recent Appointments</h2>
+      <div class="section-label-line"></div>
+      <div class="section-label-badge">Latest 10</div>
+    </div>
+    <div class="chart-card" style="animation-delay:.38s;margin-bottom:0;">
+      <div class="cc-body" style="padding-top:18px;">
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="recentApptTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Patient</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Doctor</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentApptBody">
+              <tr><td colspan="7" style="text-align:center;padding:30px;color:var(--dark-muted);">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+/* ══════════════════════════════════════════
+   CHART.JS DEFAULTS — dark theme
+══════════════════════════════════════════ */
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size   = 11;
+Chart.defaults.color       = '#4a6b57';
+
+const P = {
+  leaf:'#2d6a4f', herb:'#40916c', mint:'#74c69d',
+  gold:'#c9a84c', goldLt:'#f0d080',
+  blue:'#4e73df', blueLt:'#74a4df',
+  red:'#c0392b',  teal:'#1abc9c', orange:'#e67e22', purple:'#8e44ad',
+};
+const COLS = [P.herb,P.gold,P.blue,P.mint,P.red,P.teal,P.orange,P.purple,P.goldLt,P.blueLt];
+const GRID = 'rgba(64,145,108,.07)';
+
+let charts = {};
+function kill(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+
+/* ══════════════════════════════════════════
+   FETCH
+══════════════════════════════════════════ */
+async function loadAll(){
+  try{
+    const res  = await fetch('/api/analytics');
+    const data = await res.json();
+    if(!data.success){ console.error(data); return; }
+    renderAll(data);
+    document.getElementById('lastUpdTime').textContent =
+      new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){ console.error(e); }
+}
+
+function refreshAll(){
+  const btn=document.getElementById('refreshBtn');
+  btn.classList.add('spinning');
+  loadAll().finally(()=>setTimeout(()=>btn.classList.remove('spinning'),700));
+}
+
+loadAll();
+setInterval(loadAll, 60000);
+
+/* ══════════════════════════════════════════
+   RENDER ALL
+══════════════════════════════════════════ */
+function renderAll(d){
+  updateKPIs(d.stats, d.revenue);
+  renderTrend(d.monthly_trend);
+  renderApptStatus(d.appt_status);
+  renderRevenue(d.revenue);
+  renderTreatments(d.treatments);
+  renderCity(d.cities);
+  renderDiagnosis(d.diagnoses);
+  renderGrowth(d.patient_growth);
+  renderRecentAppts(d.recent_appointments);
+}
+
+/* ── KPIs ── */
+function updateKPIs(stats, rev){
+  if(stats){
+    document.getElementById('kpiPatients').textContent = stats.total_patients ?? '—';
+    document.getElementById('kpiAppts').textContent    = stats.appt_count ?? '—';
+    document.getElementById('kpiActive').textContent   = stats.active_treatments ?? '—';
+  }
+  if(rev){
+    const amt = Number(rev.grand_total||0);
+    document.getElementById('kpiRevenue').textContent =
+      amt >= 100000 ? '₹'+(amt/100000).toFixed(1)+'L' :
+      amt >= 1000   ? '₹'+(amt/1000).toFixed(1)+'K'  :
+      '₹'+amt.toLocaleString('en-IN');
+  }
+}
+
+/* ── Monthly Trend ── */
+function renderTrend(data){
+  if(!data?.labels) return;
+  kill('trend');
+  const ctx = document.getElementById('trendChart').getContext('2d');
+  charts['trend'] = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels: data.labels,
+      datasets:[
+        {
+          type:'bar', label:'Revenue (₹)', data: data.revenue,
+          backgroundColor:'rgba(64,145,108,.2)',
+          borderColor:P.herb, borderWidth:1.5,
+          borderRadius:5, borderSkipped:false, yAxisID:'yRev',
+        },
+        {
+          type:'line', label:'Appointments', data: data.appointments,
+          borderColor:P.gold, backgroundColor:'rgba(201,168,76,.1)',
+          borderWidth:2.5, pointRadius:4, pointBackgroundColor:P.gold,
+          tension:0.4, fill:true, yAxisID:'yAppt',
+        }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ grid:{display:false}, ticks:{font:{size:10}} },
+        yRev:{
+          position:'left', grid:{color:GRID}, border:{display:false},
+          ticks:{font:{size:10}, callback:v=>'₹'+Number(v).toLocaleString('en-IN')}
+        },
+        yAppt:{ position:'right', grid:{display:false}, border:{display:false}, ticks:{font:{size:10}} }
+      }
+    }
+  });
+}
+
+/* ── Appt Status Donut ── */
+function renderApptStatus(data){
+  if(!data?.labels) return;
+  kill('status');
+  const statusColors = [P.herb, P.gold, P.red, P.blue, P.orange];
+  const ctx = document.getElementById('apptStatusChart').getContext('2d');
+  charts['status'] = new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels: data.labels,
+      datasets:[{
+        data: data.values,
+        backgroundColor: data.labels.map((_,i)=>statusColors[i%statusColors.length]),
+        borderWidth:3, borderColor:'#0d1f16', hoverOffset:6,
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'65%',
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}
+      }
+    }
+  });
+
+  const list = document.getElementById('statusPillList');
+  list.innerHTML='';
+  const maxV = Math.max(...data.values,1);
+  data.labels.forEach((lbl,i)=>{
+    const pct = Math.round((data.values[i]/maxV)*100);
+    list.innerHTML+=`
+      <div class="sp-item">
+        <div class="sp-dot" style="background:${statusColors[i%statusColors.length]};"></div>
+        <div class="sp-name">${lbl}</div>
+        <div class="sp-bar-wrap"><div class="sp-bar" style="width:${pct}%;background:${statusColors[i%statusColors.length]};"></div></div>
+        <div class="sp-val">${data.values[i]}</div>
+      </div>`;
+  });
+}
+
+/* ── Revenue + Payment Methods ── */
+function renderRevenue(r){
+  if(!r) return;
+  document.getElementById('revAmount').textContent  = Number(r.grand_total||0).toLocaleString('en-IN');
+  document.getElementById('revOrders').textContent  = r.order_count||0;
+  const payColors = [P.herb, P.gold, P.blue, P.mint, P.red];
+  const list = document.getElementById('paymentMethodsList');
+  list.innerHTML='';
+  const maxC = Math.max(...(r.payment_methods||[]).map(p=>p.count),1);
+  (r.payment_methods||[]).forEach((pm,i)=>{
+    const pct=Math.round((pm.count/maxC)*100);
+    list.innerHTML+=`
+      <div>
+        <div class="pay-row">
+          <span class="pay-name">${pm.method}</span>
+          <span class="pay-stat">${pm.count} · ₹${Number(pm.total).toLocaleString('en-IN')}</span>
+        </div>
+        <div class="pay-track">
+          <div class="pay-fill" style="width:${pct}%;background:${payColors[i%payColors.length]};"></div>
+        </div>
+      </div>`;
+  });
+}
+
+/* ── Treatments Bar ── */
+function renderTreatments(data){
+  if(!data?.labels) return;
+  kill('treatments');
+  const ctx = document.getElementById('treatmentsChart').getContext('2d');
+  charts['treatments'] = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels: data.labels,
+      datasets:[{
+        label:'Appointments',
+        data: data.values,
+        backgroundColor: data.labels.map((_,i)=>COLS[i%COLS.length]),
+        borderRadius:6, borderSkipped:false,
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{display:false}, ticks:{maxRotation:30,font:{size:10}}},
+        y:{grid:{color:GRID}, border:{display:false}, ticks:{font:{size:10}}}
+      }
+    }
+  });
+}
+
+/* ── City horizontal bar ── */
+function renderCity(data){
+  if(!data?.labels) return;
+  kill('city');
+  const ctx = document.getElementById('cityChart').getContext('2d');
+  charts['city'] = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels: data.labels,
+      datasets:[{
+        label:'Orders',
+        data: data.values,
+        backgroundColor: data.labels.map((_,i)=>COLS[i%COLS.length]),
+        borderRadius:4, borderSkipped:false,
+      }]
+    },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{color:GRID}, border:{display:false}, ticks:{font:{size:10}}},
+        y:{grid:{display:false}, ticks:{font:{size:10}}}
+      }
+    }
+  });
+
+  const grid = document.getElementById('cityGrid');
+  grid.innerHTML='';
+  const maxV = Math.max(...data.values,1);
+  data.labels.slice(0,6).forEach((city,i)=>{
+    const pct=Math.round((data.values[i]/maxV)*100);
+    grid.innerHTML+=`
+      <div class="city-item">
+        <div class="city-name">🏙 ${city}</div>
+        <div class="city-cnt">${data.values[i]} orders</div>
+        <div class="city-bar"><div class="city-bar-fill" style="width:${pct}%;background:${COLS[i%COLS.length]};"></div></div>
+      </div>`;
+  });
+}
+
+/* ── Diagnosis Pie ── */
+function renderDiagnosis(data){
+  if(!data?.labels) return;
+  kill('diagnosis');
+  const ctx = document.getElementById('diagnosisChart').getContext('2d');
+  charts['diagnosis'] = new Chart(ctx,{
+    type:'pie',
+    data:{
+      labels: data.labels,
+      datasets:[{
+        data: data.values,
+        backgroundColor: data.labels.map((_,i)=>COLS[i%COLS.length]),
+        borderWidth:3, borderColor:'#0d1f16', hoverOffset:8,
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}
+      }
+    }
+  });
+
+  const leg = document.getElementById('diagnosisLegend');
+  leg.innerHTML='';
+  const total = data.values.reduce((a,b)=>a+b,0);
+  data.labels.forEach((lbl,i)=>{
+    const pct = total>0 ? Math.round((data.values[i]/total)*100) : 0;
+    leg.innerHTML+=`
+      <div class="leg-item" style="justify-content:space-between;">
+        <span style="display:flex;align-items:center;gap:6px;">
+          <span class="leg-dot" style="background:${COLS[i%COLS.length]};"></span>
+          <span style="font-size:11px;color:#c8ddd1;">${lbl}</span>
+        </span>
+        <span style="font-size:11px;color:var(--dark-muted);margin-left:8px;">${pct}%</span>
+      </div>`;
+  });
+}
+
+/* ── Patient Growth ── */
+function renderGrowth(data){
+  if(!data?.labels) return;
+  kill('growth');
+  const ctx = document.getElementById('patientGrowthChart').getContext('2d');
+  charts['growth'] = new Chart(ctx,{
+    type:'line',
+    data:{
+      labels: data.labels,
+      datasets:[{
+        label:'New Patients',
+        data: data.values,
+        borderColor: P.herb,
+        backgroundColor:'rgba(64,145,108,.1)',
+        borderWidth:2.5, pointRadius:5, pointBackgroundColor:P.herb,
+        tension:0.4, fill:true,
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{display:false}, ticks:{font:{size:10}}},
+        y:{grid:{color:GRID}, border:{display:false}, ticks:{font:{size:10}}}
+      }
+    }
+  });
+}
+
+/* ── Recent Appointments Table ── */
+function renderRecentAppts(rows){
+  const tbody = document.getElementById('recentApptBody');
+  if(!rows || rows.length===0){
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--dark-muted);">No appointments found.</td></tr>';
+    return;
+  }
+  const chipClass = s => {
+    s = (s||'').toLowerCase();
+    if(s==='completed') return 'chip-completed';
+    if(s==='confirmed') return 'chip-confirmed';
+    if(s==='cancelled') return 'chip-cancelled';
+    return 'chip-pending';
+  };
+  tbody.innerHTML = rows.map((r,i)=>`
+    <tr>
+      <td style="color:var(--dark-muted);">${i+1}</td>
+      <td style="font-weight:500;color:var(--cream);">${r.patient_name||'—'}</td>
+      <td>${r.department||'—'}</td>
+      <td>${r.appointment_date||'—'}</td>
+      <td>${r.time_formatted||'—'}</td>
+      <td>${r.doctor_name||'—'}</td>
+      <td><span class="status-chip ${chipClass(r.status)}">${r.status||'Pending'}</span></td>
+    </tr>`).join('');
+}
+</script>
+</body>
+</html>

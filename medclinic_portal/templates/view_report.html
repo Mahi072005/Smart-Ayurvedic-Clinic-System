@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AyurClinic — View Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--forest:#1a3a2a;--leaf:#2d6a4f;--herb:#40916c;--mint:#74c69d;--gold:#c9a84c;--cream:#faf6ee;--text:#1c2b20;--muted:#6b7c6e;--white:#fff;--sw:260px;}
+body{display:flex;background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--text);}
+/* Sidebar */
+.sidebar{width:var(--sw);min-height:100vh;position:fixed;background:linear-gradient(180deg,var(--forest),#0d2218);display:flex;flex-direction:column;padding:32px 0;}
+.sb-brand{padding:0 28px 32px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-logo{display:flex;align-items:center;gap:12px;}
+.sb-logo-icon{display:flex;align-items:center;}
+.sb-logo h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--cream);}
+.sb-nav{flex:1;padding:20px 0;}
+.sb-link{display:flex;align-items:center;gap:14px;padding:13px 28px;color:rgba(255,255,255,.65);text-decoration:none;font-size:14px;transition:.2s;margin:2px 12px;border-radius:10px;}
+.sb-link i{width:18px;text-align:center;}
+.sb-link:hover,.sb-link.active{background:rgba(116,198,157,.12);color:var(--cream);}
+.sb-footer{padding:20px 28px;border-top:1px solid rgba(255,255,255,.08);}
+.sb-logout{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;padding:10px 12px;border-radius:8px;transition:.2s;}
+.sb-logout:hover{background:rgba(192,57,43,.2);color:#ff7675;}
+.main{margin-left:var(--sw);flex:1;padding:40px;}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--herb);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:24px;transition:.2s;}
+.back-link:hover{color:var(--forest);}
+.report-card{background:var(--white);border-radius:24px;overflow:hidden;border:1px solid #e8f0ea;box-shadow:0 8px 40px rgba(26,58,42,.08);animation:riseUp .6s ease both;}
+@keyframes riseUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.report-header{background:linear-gradient(135deg,var(--forest),var(--leaf));padding:36px 40px;position:relative;overflow:hidden;}
+.report-header::after{content:'🌿';position:absolute;right:30px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.06;}
+.report-tag{display:inline-block;background:rgba(116,198,157,.2);color:var(--mint);font-size:11px;font-weight:700;letter-spacing:.12em;padding:6px 14px;border-radius:20px;margin-bottom:12px;}
+.report-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--cream);margin-bottom:8px;}
+.report-patient{font-size:14px;color:var(--mint);}
+.report-body{padding:40px;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.detail-block{background:var(--cream);border-radius:14px;padding:22px;border:1px solid #e0ebe2;}
+.detail-block h4{font-size:11px;font-weight:700;color:var(--leaf);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.detail-block p{font-size:14px;color:var(--text);line-height:1.7;}
+.file-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 24px;background:var(--forest);color:var(--cream);
+  border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;
+  transition:.2s;margin-top:24px;
+}
+.file-btn:hover{background:var(--leaf);transform:translateY(-2px);}
+
+.sb-logo-img{height:38px;width:auto;object-fit:contain;filter:brightness(0) invert(1);}
+.sb-logo-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--cream);line-height:1.1;}
+.sb-logo-sub{font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;}
+
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-brand">
+    <a href="/" class="sb-logo" style="text-decoration:none;">
+      <img class="sb-logo-img" src="{{ url_for('static', filename='logo1.png') }}" alt="Dr Ela's Clinic">
+      <div>
+        <div class="sb-logo-name">Dr Ela's Clinic</div>
+        <div class="sb-logo-sub">Ayurvedic Healing</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sb-nav">
+    <a class="sb-link active" href="/dashboard"><i class="fas fa-home"></i>Dashboard</a>
+    <a class="sb-link" href="/calendar"><i class="fas fa-calendar-alt"></i>Calendar</a>
+    <a class="sb-link" href="/medical_records"><i class="fas fa-file-medical"></i>Records</a>
+    <a class="sb-link" href="/personal_details"><i class="fas fa-user"></i>Profile</a>
+  </nav>
+  <div class="sb-footer"><a class="sb-logout" href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+</aside>
+<div class="main">
+  <a class="back-link" href="/dashboard"><i class="fas fa-arrow-left"></i>Back to Dashboard</a>
+  <div class="report-card">
+    <div class="report-header">
+      <div class="report-tag">MEDICAL REPORT</div>
+      <div class="report-title">{{ report.report_title }}</div>
+      <div class="report-patient"><i class="fas fa-user-circle"></i> Patient: {{ report.patient_name }}</div>
+    </div>
+    <div class="report-body">
+      <div class="detail-grid">
+        <div class="detail-block"><h4>Diagnosis</h4><p>{{ report.diagnosis or '—' }}</p></div>
+        <div class="detail-block"><h4>Symptoms</h4><p>{{ report.symptoms or '—' }}</p></div>
+        <div class="detail-block"><h4>Treatment Plan</h4><p>{{ report.treatment or '—' }}</p></div>
+        <div class="detail-block"><h4>Additional Notes</h4><p>{{ report.notes or '—' }}</p></div>
+      </div>
+      {% if report.file_name %}
+      <a class="file-btn" href="/static/uploads/{{ report.file_name }}" target="_blank">
+        <i class="fas fa-download"></i>Download Attached File
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* General Reset & Body */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+h2 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2e7d32;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 2em;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: #2e7d32;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Card */
+.card {
+    background: #ffffffcc; /* semi-transparent white for elegance */
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 380px;
+    animation: fadeInUp 1s ease-in-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+input, textarea, select, button {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 8px rgba(46, 125, 50, 0.2);
+}
+
+button {
+    background-color: #2e7d32;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #1b5e20;
+    transform: translateY(-2px);
+}
+
+#reports {
+    background: #ffffffcc;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.report-card {
+    background: #f9fdfb;
+    border-left: 4px solid #2e7d32;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Additional styling for headers & paragraphs */
+p {
+    line-height: 1.6;
+    color: #333;
+}
+a {
+    text-decoration: none;
+}
+a button {
+    padding: 12px 30px;
+    font-size: 1em;
+}

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Products | Ayurveda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #0a3d2f; --leaf: #2e7d32; --cream: #fdf6ec;
+  --gold: #c8a45a; --sand: #e8d9bc; --bark: #6b4e2a;
+  --text: #1a1a1a; --muted: #7a7060; --white: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+/* NAVBAR */
+.navbar {
+  position: sticky; top: 0; z-index: 500; background: var(--forest);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 40px; box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+}
+.nav-brand img { height: 40px; width: auto; }
+.nav-links { list-style: none; display: flex; gap: 28px; align-items: center; }
+.nav-links a { color: rgba(255,255,255,0.78); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.cart-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(200,164,90,0.18); border: 1px solid rgba(200,164,90,0.4);
+  color: var(--gold); padding: 8px 20px; border-radius: 30px;
+  cursor: pointer; font-family: 'DM Sans',sans-serif; font-size: 0.88rem; font-weight: 500; transition: all 0.22s;
+}
+.cart-btn:hover { background: rgba(200,164,90,0.3); }
+.badge { background: var(--gold); color: var(--forest); width: 20px; height: 20px; border-radius: 50%; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* HERO SLIDER */
+.hero { position: relative; height: 56vh; min-height: 320px; overflow: hidden; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; background-size: cover; background-position: center; }
+.slide.active { opacity: 1; }
+.slide-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,61,47,0.75) 0%, rgba(10,61,47,0.25) 70%, transparent 100%); }
+.slide-text { position: absolute; bottom: 12%; left: 7%; color: white; z-index: 2; }
+.slide-tag { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.slide-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+.slide-text p { font-size: 0.9rem; opacity: 0.85; max-width: 360px; }
+.dots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 3; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; }
+.dot.active { background: var(--gold); width: 18px; border-radius: 3px; }
+
+/* FILTER BAR */
+.filter-bar { background: white; border-bottom: 1px solid rgba(10,61,47,0.08); padding: 16px 40px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.filter-bar span { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--bark); white-space: nowrap; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { padding: 6px 16px; border-radius: 30px; border: 1.5px solid var(--sand); background: transparent; font-family: 'DM Sans',sans-serif; font-size: 0.82rem; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+.chip:hover, .chip.active { background: var(--forest); border-color: var(--forest); color: white; }
+
+/* PRODUCTS */
+.products-wrap { max-width: 1280px; margin: 0 auto; padding: 40px 40px 80px; }
+.sec-head { margin-bottom: 32px; }
+.sec-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--forest); }
+.sec-head p { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+
+/* PRODUCT CARD */
+.card { background: white; border-radius: 16px; border: 1px solid rgba(200,164,90,0.18); box-shadow: 0 4px 20px rgba(10,61,47,0.07); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; position: relative; animation: fadeUp 0.5s ease both; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(10,61,47,0.13); }
+.card-lbl { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 3px 10px; border-radius: 20px; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+.lbl-best { background: var(--forest); color: var(--gold); }
+.lbl-new  { background: var(--bark); color: #fdf6ec; }
+.lbl-sale { background: #c62828; color: white; }
+.lbl-pure { background: #1b5e20; color: #c8ffc8; }
+.lbl-spf  { background: #e65100; color: white; }
+.img-wrap { height: 220px; overflow: hidden; background: var(--cream); }
+.img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.card:hover .img-wrap img { transform: scale(1.07); }
+.card-body { padding: 16px 18px 18px; }
+.cat-tag { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+.card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; font-weight: 600; color: var(--text); margin-bottom: 5px; line-height: 1.3; }
+.card-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.55; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.price { font-size: 1.1rem; font-weight: 600; color: var(--forest); }
+.price-old { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; margin-left: 5px; }
+.atc-btn { display: flex; align-items: center; gap: 5px; padding: 9px 16px; background: linear-gradient(135deg, var(--forest), #1b5e20); color: white; border: none; border-radius: 30px; font-family: 'DM Sans',sans-serif; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: all 0.22s; white-space: nowrap; }
+.atc-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(10,61,47,0.3); }
+.atc-btn:active { transform: scale(0.97); }
+
+/* CART SIDEBAR */
+.overlay { position: fixed; inset: 0; background: rgba(10,61,47,0.4); z-index: 900; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.overlay.on { opacity: 1; pointer-events: all; }
+.cart-sidebar { position: fixed; top: 0; right: -400px; width: 380px; height: 100%; background: white; z-index: 1000; display: flex; flex-direction: column; transition: right 0.38s cubic-bezier(0.25,0.46,0.45,0.94); box-shadow: -6px 0 32px rgba(10,61,47,0.12); }
+.cart-sidebar.open { right: 0; }
+.cart-head { background: var(--forest); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.cart-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--gold); }
+.close-btn { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.15); border: none; color: white; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+.close-btn:hover { background: rgba(255,255,255,0.28); }
+.cart-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+.cart-empty { text-align: center; padding: 50px 20px; color: var(--muted); }
+.cart-empty svg { width: 44px; height: 44px; opacity: 0.25; margin: 0 auto 12px; display: block; }
+.cart-empty p { font-size: 0.88rem; }
+.ci { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(10,61,47,0.07); }
+.ci img { width: 58px; height: 58px; border-radius: 8px; object-fit: cover; background: var(--cream); flex-shrink: 0; }
+.ci-info { flex: 1; }
+.ci-name { font-size: 0.86rem; font-weight: 500; margin-bottom: 3px; }
+.ci-price { font-size: 0.8rem; color: var(--forest); font-weight: 500; margin-bottom: 7px; }
+.qty-row { display: flex; align-items: center; gap: 8px; }
+.qb { width: 25px; height: 25px; border-radius: 50%; border: 1.5px solid var(--sand); background: transparent; cursor: pointer; font-size: 0.95rem; color: var(--forest); display: flex; align-items: center; justify-content: center; transition: all 0.18s; }
+.qb:hover { background: var(--forest); color: white; border-color: var(--forest); }
+.qn { font-size: 0.86rem; font-weight: 500; min-width: 18px; text-align: center; }
+.rm-btn { font-size: 0.73rem; color: #c62828; background: none; border: none; cursor: pointer; margin-left: auto; opacity: 0.75; transition: opacity 0.2s; }
+.rm-btn:hover { opacity: 1; }
+.cart-foot { padding: 18px 20px; border-top: 1px solid rgba(10,61,47,0.08); background: var(--cream); flex-shrink: 0; }
+.tot-row { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+.tot-row.grand { font-size: 1rem; font-weight: 600; color: var(--forest); border-top: 1.5px solid var(--sand); padding-top: 10px; margin-top: 6px; margin-bottom: 14px; }
+.checkout-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--forest), #1b5e20); color: white; border: none; border-radius: 50px; font-family: 'DM Sans',sans-serif; font-size: 0.92rem; font-weight: 500; cursor: pointer; transition: all 0.25s; }
+.checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,61,47,0.3); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(60px); background: var(--forest); color: white; padding: 11px 22px; border-radius: 30px; font-size: 0.86rem; font-weight: 500; z-index: 2000; opacity: 0; transition: all 0.32s ease; border: 1px solid rgba(200,164,90,0.3); white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 768px) {
+  .navbar, .filter-bar, .products-wrap { padding-left: 16px; padding-right: 16px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+  .cart-sidebar { width: 100%; right: -100%; }
+  .img-wrap { height: 170px; }
+  .nav-links { gap: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── PRE-RENDER JINJA URLs for safe JS use ── -->
+<script>
+  var URL_HOME      = "{{ url_for('home') }}";
+  var URL_ABOUT     = "{{ url_for('about') }}";
+  var URL_PRODUCT   = "{{ url_for('product') }}";
+  var URL_SERVICE   = "{{ url_for('service') }}";
+  var URL_LOGIN     = "{{ url_for('login_page') }}";
+  var URL_CHECKOUT  = "{{ url_for('checkout') }}";
+  var FALLBACK_IMG  = "{{ url_for('static', filename='IMG_6783.PNG') }}";
+</script>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Ayurveda">
+  </div>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="{{ url_for('about') }}">About</a></li>
+    <li><a href="{{ url_for('product') }}" class="active">Products</a></li>
+    <li><a href="{{ url_for('service') }}">Services</a></li>
+    <li><a href="{{ url_for('login_page') }}">Login</a></li>
+  </ul>
+  <button class="cart-btn" id="openCart">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+    </svg>
+    Cart <span class="badge" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+  <div class="slide active" style="background-image:url('{{ url_for('static', filename='background1.jpg') }}')">
+    <div class="slide-overlay"></div>
+    <div class="slide-text">
+      <p class="slide-tag">Premium Ayurveda</p>
+      <h2>Ancient Wisdom,<br>Modern Wellness</h2>
+      <p>Handcrafted formulas rooted in 5000 years of healing.</p>
+    </div>
+  </div>
+  <div class="slide" style="background-image:url('{{ url_for('static', filename='background2.jpg') }}')">
+    <div class="slide-overlay"></div>
+    <div class="slide-text">
+      <p class="slide-tag">Pure &amp; Natural</p>
+      <h2>Nourish from<br>Within &amp; Without</h2>
+      <p>Cold-pressed oils and herbal extracts for complete care.</p>
+    </div>
+  </div>
+  <div class="slide" style="background-image:url('{{ url_for('static', filename='background3.jpg') }}')">
+    <div class="slide-overlay"></div>
+    <div class="slide-text">
+      <p class="slide-tag">Skin &amp; Sun Care</p>
+      <h2>Protect with<br>Nature's Shield</h2>
+      <p>Ayurvedic SPF protection blended with healing herbs.</p>
+    </div>
+  </div>
+  <div class="dots">
+    <div class="dot active" onclick="goSlide(0)"></div>
+    <div class="dot" onclick="goSlide(1)"></div>
+    <div class="dot" onclick="goSlide(2)"></div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span>Our Products</span>
+  <div class="chips">
+    <button class="chip active" onclick="filterCards('all',this)">All</button>
+    <button class="chip" onclick="filterCards('kit',this)">Wellness Kits</button>
+    <button class="chip" onclick="filterCards('skin',this)">Skin Care</button>
+    <button class="chip" onclick="filterCards('hair',this)">Hair Care</button>
+    <button class="chip" onclick="filterCards('oil',this)">Oils</button>
+  </div>
+</div>
+
+<!-- PRODUCTS GRID -->
+<div class="products-wrap">
+  <div class="sec-head">
+    <h2>Curated Wellness Collection</h2>
+    <p>Every product crafted with intention and ancient knowledge</p>
+  </div>
+  <div class="grid" id="grid">
+
+    <div class="card" data-cat="kit" style="animation-delay:0.05s">
+      <span class="card-lbl lbl-best">Bestseller</span>
+      <div class="img-wrap"><img src="{{ url_for('static', filename='IMG_6783.PNG') }}" alt="GUT Reset Kit"></div>
+      <div class="card-body">
+        <p class="cat-tag">Wellness Kit</p>
+        <h3 class="card-title">GUT Reset Kit</h3>
+        <p class="card-desc">Customised to your symptoms — restores digestive balance with ancient Ayurvedic herbs.</p>
+        <div class="card-foot">
+          <div><span class="price">&#8377;999</span><span class="price-old">&#8377;1,299</span></div>
+          <button class="atc-btn"
+            data-id="1"
+            data-name="GUT Reset Kit"
+            data-price="999"
+            data-img="{{ url_for('static', filename='IMG_6783.PNG') }}">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="kit" style="animation-delay:0.1s">
+      <span class="card-lbl lbl-new">New</span>
+      <div class="img-wrap"><img src="{{ url_for('static', filename='IMG_6787.JPG') }}" alt="Herbal Weight Kit"></div>
+      <div class="card-body">
+        <p class="cat-tag">Wellness Kit</p>
+        <h3 class="card-title">Herbal Weight Kit</h3>
+        <p class="card-desc">Balances doshas and supports sustainable, natural weight management through Ayurveda.</p>
+        <div class="card-foot">
+          <div><span class="price">&#8377;999</span></div>
+          <button class="atc-btn"
+            data-id="2"
+            data-name="Herbal Weight Kit"
+            data-price="999"
+            data-img="{{ url_for('static', filename='IMG_6787.JPG') }}">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="hair" style="animation-delay:0.15s">
+      <div class="img-wrap"><img src="{{ url_for('static', filename='IMG_6781.JPG') }}" alt="Ayurvedic Hair Mask"></div>
+      <div class="card-body">
+        <p class="cat-tag">Hair Care</p>
+        <h3 class="card-title">Ayurvedic Hair Mask</h3>
+        <p class="card-desc">Customised to root cause — combats hair fall, dryness and scalp issues with pure herbs.</p>
+        <div class="card-foot">
+          <div><span class="price">&#8377;999</span></div>
+          <button class="atc-btn"
+            data-id="3"
+            data-name="Ayurvedic Hair Mask"
+            data-price="999"
+            data-img="{{ url_for('static', filename='IMG_6781.JPG') }}">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="oil" style="animation-delay:0.2s">
+      <span class="card-lbl lbl-pure">Pure</span>
+      <div class="img-wrap"><img src="{{ url_for('static', filename='baby-oil.jpg') }}" alt="Herbal Baby Oil"></div>
+      <div class="card-body">
+        <p class="cat-tag">Oils</p>
+        <h3 class="card-title">Herbal Baby Oil</h3>
+        <p class="card-desc">Gentle cold-pressed Ayurvedic oil for delicate skin. Strengthens and calms naturally.</p>
+        <div class="card-foot">
+          <div><span class="price">&#8377;999</span></div>
+          <button class="atc-btn"
+            data-id="4"
+            data-name="Herbal Baby Oil"
+            data-price="999"
+            data-img="{{ url_for('static', filename='baby-oil.jpg') }}">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="skin" style="animation-delay:0.25s">
+      <span class="card-lbl lbl-sale">Sale</span>
+      <div class="img-wrap"><img src="{{ url_for('static', filename='turmeric-soap.webp') }}" alt="Turmeric Soap"></div>
+      <div class="card-body">
+        <p class="cat-tag">Skin Care</p>
+        <h3 class="card-title">Turmeric Soap</h3>
+        <p class="card-desc">Anti-inflammatory, brightening and purifying. Raw turmeric, neem and sandalwood formula.</p>
+        <div class="card-foot">
+          <div><span class="price">&#8377;999</span><span class="price-old">&#8377;1,199</span></div>
+          <button class="atc-btn"
+            data-id="5"
+            data-name="Turmeric Soap"
+            data-price="999"
+            data-img="{{ url_for('static', filename='turmeric-soap.webp') }}">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="skin" style="animation-delay:0.3s">
+      <span class="card-lbl lbl-spf">SPF 50+++</span>
+      <div class="img-wrap"><img src="{{ url_for('static', filename='sunscreen.jpg') }}" alt="Ayurvedic Sunscreen"></div>
+      <div class="card-body">
+        <p class="cat-tag">Skin Care</p>
+        <h3 class="card-title">Ayurvedic Sunscreen 50+++</h3>
+        <p class="card-desc">Broad-spectrum Pitta-cooling herbs. Lightweight, non-greasy daily protection.</p>
+        <div class="card-foot">
+          <div><span class="price">&#8377;999</span></div>
+          <button class="atc-btn"
+            data-id="6"
+            data-name="Sunscreen SPF 50+++"
+            data-price="999"
+            data-img="{{ url_for('static', filename='sunscreen.jpg') }}">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="oil" style="animation-delay:0.35s">
+      <div class="img-wrap"><img src="{{ url_for('static', filename='IMG_6785.JPG') }}" alt="Digestive Herbal Oil"></div>
+      <div class="card-body">
+        <p class="cat-tag">Oils</p>
+        <h3 class="card-title">Digestive Herbal Oil</h3>
+        <p class="card-desc">Stimulates digestive fire (Agni), relieves bloating and supports gut health naturally.</p>
+        <div class="card-foot">
+          <div><span class="price">&#8377;999</span></div>
+          <button class="atc-btn"
+            data-id="7"
+            data-name="Digestive Herbal Oil"
+            data-price="999"
+            data-img="{{ url_for('static', filename='IMG_6785.JPG') }}">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="skin" style="animation-delay:0.4s">
+      <span class="card-lbl lbl-new">New</span>
+      <div class="img-wrap"><img src="{{ url_for('static', filename='IMG_6793.PNG') }}" alt="Glow Skin Kit"></div>
+      <div class="card-body">
+        <p class="cat-tag">Skin Care</p>
+        <h3 class="card-title">Glow Skin Kit</h3>
+        <p class="card-desc">Revive natural radiance with this curated Ayurvedic kit for all skin types.</p>
+        <div class="card-foot">
+          <div><span class="price">&#8377;999</span><span class="price-old">&#8377;1,399</span></div>
+          <button class="atc-btn"
+            data-id="8"
+            data-name="Glow Skin Kit"
+            data-price="999"
+            data-img="{{ url_for('static', filename='IMG_6793.PNG') }}">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- OVERLAY + CART SIDEBAR -->
+<div class="overlay" id="overlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="close-btn" id="closeCart">&#10005;</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+      </svg>
+      <p>Your cart is empty</p>
+    </div>
+    <div id="cartList"></div>
+  </div>
+  <div class="cart-foot">
+    <div class="tot-row"><span>Subtotal</span><span id="cartSubtotal">&#8377;0</span></div>
+    <div class="tot-row"><span>Delivery</span><span id="cartDelivery">&#8377;50</span></div>
+    <div class="tot-row grand"><span>Total</span><span>&#8377;<span id="cartTotal">0</span></span></div>
+    <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout &#8594;</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── CART STATE ── */
+var cart = {};
+
+/* ── CART OPEN / CLOSE ── */
+var sidebar  = document.getElementById('cartSidebar');
+var overlay  = document.getElementById('overlay');
+var cartList = document.getElementById('cartList');
+
+function openCart()  { sidebar.classList.add('open');    overlay.classList.add('on');  }
+function closeCart() { sidebar.classList.remove('open'); overlay.classList.remove('on'); }
+
+document.getElementById('openCart').addEventListener('click', openCart);
+document.getElementById('closeCart').addEventListener('click', closeCart);
+overlay.addEventListener('click', closeCart);
+
+/* ── TOAST ── */
+var toastEl = document.getElementById('toast');
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(function() { toastEl.classList.remove('show'); }, 2200);
+}
+
+/* ── RENDER CART ── */
+function renderCart() {
+  var keys  = Object.keys(cart);
+  var empty = document.getElementById('cartEmpty');
+  empty.style.display = keys.length === 0 ? 'block' : 'none';
+  cartList.innerHTML  = '';
+
+  var sub   = 0;
+  var count = 0;
+
+  keys.forEach(function(id) {
+    var item = cart[id];
+    sub   += item.price * item.qty;
+    count += item.qty;
+
+    var div = document.createElement('div');
+    div.className = 'ci';
+
+    /* ── FIX: build image via DOM to avoid onerror Jinja-escape problem ── */
+    var img    = document.createElement('img');
+    img.src    = item.img || FALLBACK_IMG;
+    img.alt    = escHtml(item.name);
+    img.onerror = function() { this.src = FALLBACK_IMG; this.onerror = null; };
+
+    var info   = document.createElement('div');
+    info.className = 'ci-info';
+    info.innerHTML =
+      '<p class="ci-name">'  + escHtml(item.name) + '</p>' +
+      '<p class="ci-price">&#8377;' + (item.price * item.qty) + '</p>' +
+      '<div class="qty-row">' +
+        '<button class="qb" onclick="chQty(\'' + id + '\',-1)">&#8722;</button>' +
+        '<span class="qn">' + item.qty + '</span>' +
+        '<button class="qb" onclick="chQty(\'' + id + '\',1)">&#43;</button>' +
+        '<button class="rm-btn" onclick="rmItem(\'' + id + '\')">Remove</button>' +
+      '</div>';
+
+    div.appendChild(img);
+    div.appendChild(info);
+    cartList.appendChild(div);
+  });
+
+  var del = sub > 1000 ? 0 : (sub === 0 ? 0 : 50);
+  document.getElementById('cartCount').textContent    = count;
+  document.getElementById('cartSubtotal').innerHTML   = '&#8377;' + sub;
+  document.getElementById('cartDelivery').innerHTML   = del === 0 ? 'FREE' : '&#8377;50';
+  document.getElementById('cartTotal').textContent    = sub + del;
+}
+
+/* ── CART ACTIONS ── */
+window.chQty = function(id, d) {
+  if (!cart[id]) return;
+  cart[id].qty += d;
+  if (cart[id].qty <= 0) delete cart[id];
+  renderCart();
+};
+window.rmItem = function(id) { delete cart[id]; renderCart(); };
+
+/* ── ADD TO CART ── */
+document.querySelectorAll('.atc-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var id    = btn.dataset.id;
+    var name  = btn.dataset.name;
+    var price = Number(btn.dataset.price);
+    var img   = btn.dataset.img;
+
+    if (cart[id]) {
+      cart[id].qty++;
+    } else {
+      cart[id] = { name: name, price: price, img: img, qty: 1 };
+    }
+    renderCart();
+    showToast('&#10003; ' + name + ' added');
+    openCart();
+  });
+});
+
+/* ── CHECKOUT ── */
+document.getElementById('checkoutBtn').addEventListener('click', function() {
+  if (Object.keys(cart).length === 0) {
+    showToast('Your cart is empty!');
+    return;
+  }
+  /* ── FIX: save full cart including img for track-order display ── */
+  localStorage.setItem('checkoutCart', JSON.stringify(cart));
+  window.location.href = URL_CHECKOUT;
+});
+
+/* ── FILTER ── */
+function filterCards(cat, el) {
+  document.querySelectorAll('.chip').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+  document.querySelectorAll('.card').forEach(function(c) {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+/* ── HERO SLIDER ── */
+var slides = document.querySelectorAll('.slide');
+var dots   = document.querySelectorAll('.dot');
+var cur    = 0;
+function goSlide(n) {
+  slides[cur].classList.remove('active'); dots[cur].classList.remove('active');
+  cur = n;
+  slides[cur].classList.add('active'); dots[cur].classList.add('active');
+}
+window.goSlide = goSlide;
+setInterval(function() { goSlide((cur + 1) % slides.length); }, 4000);
+
+/* ── SCROLL REVEAL for cards ── */
+var io = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.animationPlayState = 'running';
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.card').forEach(function(c) {
+  c.style.animationPlayState = 'paused';
+  io.observe(c);
+});
+
+/* ── HELPER ── */
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>

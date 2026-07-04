@@ -1,0 +1,76 @@
+<!-- ══════════════════════════════════════
+     SHARED NAVBAR SNIPPET
+     Copy this block into every page
+══════════════════════════════════════ -->
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-leaf"></div>
+  <div class="loader-txt">Ayurveda</div>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" aria-label="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/919923026215" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-mob" id="closeNav">&times;</button>
+  <a href="index.html" onclick="closeMob()">Home</a>
+  <a href="about.html" onclick="closeMob()">About</a>
+  <a href="service.html" onclick="closeMob()">Services</a>
+  <a href="product.html" onclick="closeMob()">Products</a>
+  <a href="login.html" onclick="closeMob()">Login</a>
+  <div class="mob-sub">
+    <a href="thyroid.html" onclick="closeMob()">Thyroid</a>
+    <a href="kidney.html" onclick="closeMob()">Kidney</a>
+    <a href="skin.html" onclick="closeMob()">Skin &amp; Hair</a>
+    <a href="diabetes.html" onclick="closeMob()">Diabetes</a>
+    <a href="pcod.html" onclick="closeMob()">PCOD / PCOS</a>
+    <a href="book_appointment.html" onclick="closeMob()" style="color:var(--gold)!important;font-weight:700;">📅 Book Appointment</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="site-header" id="siteHeader">
+  <div class="hdr-inner">
+    <a class="brand" href="index.html">
+      <img src="static/logo.png" alt="Dr Ela's Clinic" onerror="this.style.display='none'">
+      <span class="brand-name">Dr Ela's Clinic</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li>
+        <a href="service.html">Services <i class="fas fa-chevron-down" style="font-size:.6rem;"></i></a>
+        <div class="dropdown-menu">
+          <a href="kidney.html">Kidney Treatments</a>
+          <a href="skin.html">Skin &amp; Hair Treatments</a>
+          <a href="thyroid.html">Thyroid Treatments</a>
+          <a href="diesisi.html">diesisi Treatments</a>
+          <a href="piles.html">Piles, Fissures &amp; Fistula</a>
+          <a href="impotency.html">Impotency Treatments</a>
+          <a href="weight.html">Weight &amp; Height</a>
+          <a href="liver.html">Liver Treatments</a>
+          <a href="diabetes.html">Diabetes</a>
+          <a href="pcod.html">PCOD / PCOS</a>
+          <a href="asthama.html">Asthma Treatments</a>
+          <a href="arthritis.html">Arthritis Treatments</a>
+          <a href="cancer.html">Cancer Support</a>
+        </div>
+      </li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="book_appointment.html" class="nav-appt-btn"><i class="fas fa-calendar-check"></i> Book Appointment</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

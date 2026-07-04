@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyurClinic — Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --forest:#1a3a2a;--leaf:#2d6a4f;--herb:#40916c;--mint:#74c69d;
+  --gold:#c9a84c;--cream:#faf6ee;--sand:#f0e8d5;
+  --text:#1c2b20;--muted:#6b7c6e;--white:#fff;--red:#c0392b;
+}
+body{
+  min-height:100vh;font-family:'DM Sans',sans-serif;
+  background:linear-gradient(135deg,var(--forest) 0%,#0d2218 50%,#1a3a2a 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 20px;position:relative;overflow-x:hidden;
+}
+
+/* Botanical BG */
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-deco::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(64,145,108,.15) 0%,transparent 70%);
+}
+.bg-deco::after{
+  content:'';position:absolute;bottom:-150px;left:-150px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.1) 0%,transparent 70%);
+}
+
+/* Main card */
+.register-card{
+  width:100%;max-width:860px;
+  background:var(--cream);border-radius:24px;
+  overflow:hidden;position:relative;z-index:1;
+  box-shadow:0 40px 100px rgba(0,0,0,.4);
+  animation:riseUp .8s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes riseUp{
+  from{transform:translateY(60px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+/* Top banner */
+.card-header{
+  background:linear-gradient(135deg,var(--forest),var(--leaf));
+  padding:40px 50px 36px;position:relative;overflow:hidden;
+}
+.card-header::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:40px;
+  background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%);
+}
+.card-header h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;font-weight:300;color:var(--cream);
+  margin-bottom:6px;
+}
+.card-header p{font-size:13px;color:var(--mint);letter-spacing:.1em;}
+.header-leaf{
+  position:absolute;right:40px;top:50%;transform:translateY(-50%);
+  width:80px;height:80px;opacity:.2;
+}
+
+/* Body */
+.card-body{padding:40px 50px 50px;}
+
+/* Grid */
+.form-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.full{grid-column:1/-1;}
+
+/* Field */
+.field{display:flex;flex-direction:column;}
+.field label{
+  font-size:11px;font-weight:600;color:var(--leaf);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;
+}
+.field-wrap{
+  display:flex;align-items:center;gap:12px;
+  background:#fff;border:1.5px solid #d5e0d7;
+  border-radius:10px;padding:0 14px;
+  transition:.2s;
+}
+.field-wrap:focus-within{
+  border-color:var(--herb);
+  box-shadow:0 0 0 3px rgba(64,145,108,.1);
+}
+.field-wrap.ERR {
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(192,57,43,.08);
+}
+.field-wrap i{color:var(--herb);font-size:14px;min-width:18px;}
+.field-wrap input,
+.field-wrap select{
+  flex:1;padding:13px 0;border:none;outline:none;
+  background:transparent;font-size:14px;color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+.field-wrap select option{color:var(--text);}
+.field-wrap input::placeholder{color:#aab8ae;}
+.field-hint{
+  font-size:11px;color:var(--red);margin-top:5px;
+  display:none;align-items:center;gap:5px;
+}
+.field-hint.show{display:flex;}
+.field-hint i{font-size:10px;}
+
+/* Password strength */
+.pw-bars{display:flex;gap:4px;margin-top:6px;}
+.pw-bar{
+  flex:1;height:3px;border-radius:2px;
+  background:#e0e8e2;transition:.3s;
+}
+.pw-bar.fill-1{background:var(--danger,#c0392b);}
+.pw-bar.fill-2{background:#e67e22;}
+.pw-bar.fill-3{background:var(--gold);}
+.pw-bar.fill-4{background:var(--herb);}
+
+/* Submit */
+.submit-row{margin-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.reg-btn{
+  padding:15px 40px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,var(--forest),var(--leaf));
+  color:var(--cream);font-size:15px;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.reg-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--leaf),var(--gold));
+  opacity:0;transition:.3s;
+}
+.reg-btn:hover::before{opacity:1}
+.reg-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(26,58,42,.3);}
+.reg-btn span{position:relative;z-index:1;}
+
+.login-link{font-size:13px;color:var(--muted);}
+.login-link a{color:var(--leaf);font-weight:600;text-decoration:none;}
+.login-link a:hover{color:var(--gold);}
+
+/* Steps indicator */
+.steps{
+  display:flex;gap:8px;margin-bottom:32px;
+}
+.step-dot{
+  width:8px;height:8px;border-radius:50%;background:#d5e0d7;transition:.3s;
+}
+.step-dot.active{background:var(--leaf);width:24px;border-radius:4px;}
+
+/* Toast */
+.toast{
+  position:fixed;top:24px;right:24px;
+  background:var(--forest);color:var(--cream);
+  padding:14px 22px;border-radius:10px;font-size:13px;
+  transform:translateY(-80px);opacity:0;transition:.4s;z-index:999;
+  border-left:3px solid var(--gold);max-width:320px;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+<div class="bg-deco"></div>
+
+<div class="register-card">
+  <!-- Header -->
+  <div class="card-header">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Dr Ela's Clinic" style="height:52px;width:auto;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:12px;"><h1>Begin Your Healing</h1>
+    <p>AYURCLINIC · PATIENT REGISTRATION</p>
+    <svg class="header-leaf" viewBox="0 0 80 80" fill="none">
+      <path d="M40 5 C65 18 68 50 40 75 C12 50 15 18 40 5Z" fill="white"/>
+      <path d="M40 20 C55 30 56 54 40 68 C24 54 25 30 40 20Z" fill="#2d6a4f"/>
+    </svg>
+  </div>
+
+  <div class="card-body">
+    <div class="steps">
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Full Name</label>
+        <div class="field-wrap" id="wrap-name">
+          <i class="fas fa-user"></i>
+          <input type="text" id="name" placeholder="Arjun Sharma"
+            oninput="onNameInput(this)" onkeypress="return blockDigitsInName(event)">
+        </div>
+        <span class="field-hint" id="hint-name">
+          <i class="fas fa-exclamation-circle"></i>
+          Name must contain only letters and spaces (min 3 characters).
+        </span>
+      </div>
+
+      <div class="field">
+        <label>Email Address</label>
+        <div class="field-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" placeholder="arjun@email.com">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="field-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" placeholder="Min 8 chars" oninput="checkPW()">
+        </div>
+        <div class="pw-bars">
+          <div class="pw-bar" id="b1"></div>
+          <div class="pw-bar" id="b2"></div>
+          <div class="pw-bar" id="b3"></div>
+          <div class="pw-bar" id="b4"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Phone Number</label>
+        <div class="field-wrap" id="wrap-phone">
+          <i class="fas fa-phone"></i>
+          <input type="tel" id="phone" placeholder="10-digit mobile number"
+            maxlength="10" oninput="onPhoneInput(this)" onkeypress="return blockNonDigitsInPhone(event)">
+        </div>
+        <span class="field-hint" id="hint-phone">
+          <i class="fas fa-exclamation-circle"></i>
+          Enter a valid 10-digit mobile number (digits only).
+        </span>
+      </div>
+
+      <div class="field">
+        <label>Date of Birth</label>
+        <div class="field-wrap">
+          <i class="fas fa-calendar"></i>
+          <input type="date" id="date_of_birth">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Gender</label>
+        <div class="field-wrap">
+          <i class="fas fa-venus-mars"></i>
+          <select id="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Address</label>
+        <div class="field-wrap">
+          <i class="fas fa-map-marker-alt"></i>
+          <input type="text" id="address" placeholder="123, Wellness Street, Mumbai">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="submit-row">
+      <button class="reg-btn" onclick="register()"><span>Create My Account →</span></button>
+      <p class="login-link">Already registered? <a href="/login">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg,ok){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.borderLeftColor=ok?'#74c69d':'#c0392b';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function checkPW(){
+  const pw=document.getElementById('password').value;
+  const bars=[document.getElementById('b1'),document.getElementById('b2'),document.getElementById('b3'),document.getElementById('b4')];
+  bars.forEach(b=>{b.className='pw-bar'});
+  let s=0;
+  if(pw.length>=8)s++;
+  if(/[A-Z]/.test(pw)&&/[a-z]/.test(pw))s++;
+  if(/\d/.test(pw))s++;
+  if(/[@$!%*?&]/.test(pw))s++;
+  for(let i=0;i<s;i++)bars[i].classList.add('fill-'+(i+1));
+}
+
+/* ── NAME VALIDATION ── */
+function blockDigitsInName(e) {
+  var char = String.fromCharCode(e.which || e.keyCode);
+  if (e.keyCode < 32) return true; // allow control keys
+  if (/[0-9]/.test(char)) return false; // block digits
+  return true;
+}
+
+function onNameInput(input) {
+  // Strip digits and special characters that may be pasted
+  input.value = input.value.replace(/[^a-zA-Z\s]/g, '');
+  var wrap = document.getElementById('wrap-name');
+  var hint = document.getElementById('hint-name');
+  var val  = input.value.trim();
+  if (val.length > 0 && (val.length < 3 || !/^[a-zA-Z\s]+$/.test(val))) {
+    wrap.classList.add('ERR');
+    hint.classList.add('show');
+  } else {
+    wrap.classList.remove('ERR');
+    hint.classList.remove('show');
+  }
+}
+
+/* ── PHONE VALIDATION ── */
+function blockNonDigitsInPhone(e) {
+  var char = String.fromCharCode(e.which || e.keyCode);
+  if (e.keyCode < 32) return true; // allow control keys
+  if (!/[0-9]/.test(char)) return false; // block non-digits
+  return true;
+}
+
+function onPhoneInput(input) {
+  // Strip anything that isn't a digit (handles paste)
+  input.value = input.value.replace(/\D/g, '').slice(0, 10);
+  var wrap = document.getElementById('wrap-phone');
+  var hint = document.getElementById('hint-phone');
+  if (input.value.length > 0 && input.value.length !== 10) {
+    wrap.classList.add('ERR');
+    hint.classList.add('show');
+  } else {
+    wrap.classList.remove('ERR');
+    hint.classList.remove('show');
+  }
+}
+
+function validateEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+function validatePassword(p){return/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(p);}
+
+function register(){
+  const nameVal  = document.getElementById('name').value.trim();
+  const phoneVal = document.getElementById('phone').value.trim().replace(/\D/g,'');
+
+  // Name: letters and spaces only, min 3 chars
+  if (!nameVal || !/^[a-zA-Z\s]{3,}$/.test(nameVal)) {
+    document.getElementById('wrap-name').classList.add('ERR');
+    document.getElementById('hint-name').classList.add('show');
+    showToast('Please enter a valid name (letters only, min 3 characters).');
+    return;
+  }
+
+  // Phone: exactly 10 digits
+  if (!phoneVal || phoneVal.length !== 10) {
+    document.getElementById('wrap-phone').classList.add('ERR');
+    document.getElementById('hint-phone').classList.add('show');
+    showToast('Phone number must be exactly 10 digits.');
+    return;
+  }
+
+  const payload={
+    name          : nameVal,
+    email         : document.getElementById('email').value.trim(),
+    password      : document.getElementById('password').value,
+    phone         : phoneVal,
+    date_of_birth : document.getElementById('date_of_birth').value,
+    gender        : document.getElementById('gender').value,
+    address       : document.getElementById('address').value.trim()
+  };
+
+  for(const k in payload){
+    if(!payload[k]){
+      showToast('Please fill: '+k.replace(/_/g,' '));
+      return;
+    }
+  }
+  if(!validateEmail(payload.email)){showToast('Invalid email address');return;}
+  if(!validatePassword(payload.password)){showToast('Password needs uppercase, lowercase, number & special char');return;}
+  const dob=new Date(payload.date_of_birth);
+  if(dob>=new Date()){showToast('Date of birth must be in the past');return;}
+  if(payload.address.length<5){showToast('Address must be at least 5 characters');return;}
+
+  fetch('/register',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload)
+  }).then(r=>r.json()).then(d=>{
+    if(d.success){showToast('Account created! Redirecting…',true);setTimeout(()=>window.location.href='/login',1200);}
+    else showToast(d.message||'Registration failed. Try again.');
+  }).catch(()=>showToast('Server error.'));
+}
+</script>
+</body>
+</html>

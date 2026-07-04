@@ -1,0 +1,239 @@
+<?php
+session_start();
+
+/* ---------------------------
+   DATABASE CONNECTION
+---------------------------- */
+$conn = new mysqli("localhost", "root", "", "clinic_db");
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+/* ---------------------------
+   CREATE TABLES IF NOT EXISTS
+---------------------------- */
+$conn->query("CREATE TABLE IF NOT EXISTS doctors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100),
+    password VARCHAR(100)
+)");
+
+$conn->query("CREATE TABLE IF NOT EXISTS patients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    disease VARCHAR(200)
+)");
+
+$conn->query("CREATE TABLE IF NOT EXISTS reports (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT,
+    report_file VARCHAR(255),
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)");
+
+/* ---------------------------
+   DEFAULT DOCTOR (Auto Insert)
+---------------------------- */
+$check = $conn->query("SELECT * FROM doctors WHERE username='doctor'");
+if($check->num_rows == 0){
+    $conn->query("INSERT INTO doctors (username,password) VALUES ('doctor','1234')");
+}
+
+/* ---------------------------
+   LOGIN
+---------------------------- */
+if(isset($_POST['login'])){
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+
+    $result = $conn->query("SELECT * FROM doctors WHERE username='$username' AND password='$password'");
+    if($result->num_rows > 0){
+        $_SESSION['doctor'] = $username;
+    } else {
+        $error = "Invalid Login!";
+    }
+}
+
+/* ---------------------------
+   LOGOUT
+---------------------------- */
+if(isset($_GET['logout'])){
+    session_destroy();
+    header("Location: clinic_management.php");
+}
+
+/* ---------------------------
+   ADD PATIENT
+---------------------------- */
+if(isset($_POST['add_patient'])){
+    $name = $_POST['name'];
+    $age = $_POST['age'];
+    $disease = $_POST['disease'];
+
+    $conn->query("INSERT INTO patients (name,age,disease) VALUES ('$name','$age','$disease')");
+}
+
+/* ---------------------------
+   UPLOAD REPORT
+---------------------------- */
+if(isset($_POST['upload_report'])){
+    $patient_id = $_POST['patient_id'];
+    $file = $_FILES['report_file']['name'];
+    $tmp = $_FILES['report_file']['tmp_name'];
+
+    if(!file_exists("uploads")){
+        mkdir("uploads");
+    }
+
+    move_uploaded_file($tmp, "uploads/".$file);
+
+    $conn->query("INSERT INTO reports (patient_id,report_file) VALUES ('$patient_id','$file')");
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clinic Management System</title>
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(to right,#e3f2fd,#ffffff);
+    margin:0;
+}
+.container{
+    width:90%;
+    margin:auto;
+    padding:20px;
+}
+.card{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+h2{
+    color:#1565c0;
+}
+input, select{
+    padding:10px;
+    margin:8px 0;
+    width:100%;
+}
+button{
+    padding:10px 15px;
+    background:#1565c0;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0d47a1;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th, td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+th{
+    background:#1565c0;
+    color:white;
+}
+.logout{
+    float:right;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<?php if(!isset($_SESSION['doctor'])): ?>
+
+<!-- LOGIN FORM -->
+<div class="card">
+<h2>Doctor Login</h2>
+<form method="POST">
+<input type="text" name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<button type="submit" name="login">Login</button>
+</form>
+<?php if(isset($error)) echo "<p style='color:red;'>$error</p>"; ?>
+<p><b>Default Login:</b> doctor / 1234</p>
+</div>
+
+<?php else: ?>
+
+<h2>Clinic Management Dashboard 
+<a href="?logout=true" class="logout">Logout</a>
+</h2>
+
+<!-- ADD PATIENT -->
+<div class="card">
+<h3>Add Patient</h3>
+<form method="POST">
+<input type="text" name="name" placeholder="Patient Name" required>
+<input type="number" name="age" placeholder="Age" required>
+<input type="text" name="disease" placeholder="Disease" required>
+<button type="submit" name="add_patient">Add Patient</button>
+</form>
+</div>
+
+<!-- UPLOAD REPORT -->
+<div class="card">
+<h3>Upload Patient Report</h3>
+<form method="POST" enctype="multipart/form-data">
+<select name="patient_id" required>
+<option value="">Select Patient</option>
+<?php
+$patients = $conn->query("SELECT * FROM patients");
+while($row = $patients->fetch_assoc()){
+    echo "<option value='".$row['id']."'>".$row['name']."</option>";
+}
+?>
+</select>
+<input type="file" name="report_file" required>
+<button type="submit" name="upload_report">Upload Report</button>
+</form>
+</div>
+
+<!-- VIEW REPORTS -->
+<div class="card">
+<h3>Patient Reports</h3>
+<table>
+<tr>
+<th>Patient Name</th>
+<th>Age</th>
+<th>Disease</th>
+<th>Report</th>
+<th>Date</th>
+</tr>
+<?php
+$result = $conn->query("SELECT patients.name,patients.age,patients.disease,reports.report_file,reports.uploaded_at 
+FROM reports 
+JOIN patients ON reports.patient_id = patients.id
+ORDER BY reports.uploaded_at DESC");
+
+while($row = $result->fetch_assoc()){
+    echo "<tr>
+    <td>".$row['name']."</td>
+    <td>".$row['age']."</td>
+    <td>".$row['disease']."</td>
+    <td><a href='uploads/".$row['report_file']."' target='_blank'>View</a></td>
+    <td>".$row['uploaded_at']."</td>
+    </tr>";
+}
+?>
+</table>
+</div>
+
+<?php endif; ?>
+
+</div>
+</body>
+</html>

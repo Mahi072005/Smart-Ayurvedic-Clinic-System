@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AyurClinic — Patient Progress</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --forest:#1a3a2a;--leaf:#2d6a4f;--herb:#40916c;--mint:#74c69d;
+  --gold:#c9a84c;--gold-lt:#f0d080;--cream:#faf6ee;
+  --text:#1c2b20;--muted:#6b7c6e;--white:#fff;--sw:260px;
+}
+body{display:flex;background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--text);}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sw);min-height:100vh;position:fixed;background:linear-gradient(180deg,var(--forest),#0d2218);display:flex;flex-direction:column;padding:32px 0;}
+.sb-brand{padding:0 28px 32px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-nav{flex:1;padding:20px 0;}
+.sb-link{display:flex;align-items:center;gap:14px;padding:13px 28px;color:rgba(255,255,255,.65);text-decoration:none;font-size:14px;transition:.2s;margin:2px 12px;border-radius:10px;}
+.sb-link i{width:18px;text-align:center;}
+.sb-link:hover,.sb-link.active{background:rgba(201,168,76,.12);color:var(--cream);}
+.sb-footer{padding:20px 28px;border-top:1px solid rgba(255,255,255,.08);}
+.sb-logout{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;padding:10px 12px;border-radius:8px;transition:.2s;}
+.sb-logout:hover{background:rgba(192,57,43,.2);color:#ff7675;}
+.sb-logo-img{height:38px;width:auto;object-fit:contain;filter:brightness(0) invert(1);}
+.sb-logo-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--cream);line-height:1.1;}
+.sb-logo-sub{font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sw);flex:1;padding:40px;}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--herb);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:24px;transition:.2s;}
+.back-link:hover{color:var(--forest);}
+
+/* ── PATIENT HEADER ── */
+.pat-header{
+  background:linear-gradient(135deg,var(--forest),var(--leaf));
+  border-radius:20px;padding:32px;margin-bottom:28px;
+  display:flex;align-items:center;justify-content:space-between;
+  animation:fadeUp .5s ease both;position:relative;overflow:hidden;
+}
+.pat-header::after{content:'🌿';position:absolute;right:200px;top:50%;transform:translateY(-50%);font-size:90px;opacity:.06;pointer-events:none;}
+.pat-left{display:flex;align-items:center;gap:20px;}
+
+/* Patient avatar — shows photo if available */
+.pat-avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  border:3px solid rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--cream);
+  overflow:hidden;flex-shrink:0;
+}
+.pat-avatar img{width:100%;height:100%;object-fit:cover;}
+
+.pat-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--cream);}
+.pat-email{font-size:13px;color:var(--mint);margin-top:3px;}
+.pat-meta{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;}
+.pat-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  border-radius:20px;padding:4px 12px;
+  font-size:11px;font-weight:600;color:rgba(255,255,255,.8);
+}
+.pat-tag i{font-size:10px;color:var(--mint);}
+
+.recovery-pill{
+  background:rgba(116,198,157,.15);
+  border:1px solid rgba(116,198,157,.25);
+  border-radius:16px;padding:20px 28px;text-align:center;
+  flex-shrink:0;
+}
+.recovery-pill .pct{
+  font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;
+  color:var(--gold);line-height:1;
+}
+.recovery-pill .lbl{font-size:11px;color:var(--mint);letter-spacing:.1em;margin-top:4px;}
+.recovery-pill .sublbl{font-size:10px;color:rgba(255,255,255,.35);margin-top:2px;}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;}
+.stat-card{
+  background:var(--white);border-radius:16px;padding:22px;
+  border:1px solid #e8f0ea;transition:.3s;animation:fadeUp .5s ease both;
+  text-align:center;position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0;
+}
+.stat-card:nth-child(1)::before{background:linear-gradient(90deg,var(--leaf),var(--mint));}
+.stat-card:nth-child(2)::before{background:linear-gradient(90deg,var(--herb),var(--mint));}
+.stat-card:nth-child(3)::before{background:linear-gradient(90deg,#e74a3b,#ff9f7f);}
+.stat-card:nth-child(4)::before{background:linear-gradient(90deg,var(--gold),var(--gold-lt));}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(26,58,42,.1);}
+.stat-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 12px;}
+.stat-card:nth-child(1) .stat-icon{background:#e8f5ee;color:var(--leaf);}
+.stat-card:nth-child(2) .stat-icon{background:#d5f0e5;color:var(--herb);}
+.stat-card:nth-child(3) .stat-icon{background:#fde8e8;color:#c0392b;}
+.stat-card:nth-child(4) .stat-icon{background:#fff3cd;color:var(--gold);}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--forest);}
+.stat-lbl{font-size:12px;color:var(--muted);margin-top:4px;}
+
+/* ── CHARTS ── */
+.charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:28px;}
+.chart-card{background:var(--white);border-radius:20px;padding:28px;border:1px solid #e8f0ea;}
+.chart-card h2{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--forest);margin-bottom:20px;}
+.gauge-center{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.gauge-val{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:var(--leaf);margin-top:-16px;}
+.gauge-lbl{font-size:12px;color:var(--muted);}
+
+/* Gauge labels */
+.gauge-scale{
+  display:flex;justify-content:space-between;
+  width:100%;padding:0 8px;margin-top:6px;
+}
+.gauge-scale span{font-size:10px;color:var(--muted);}
+
+/* Progress colour by value */
+.gauge-val.low   { color:#c0392b; }
+.gauge-val.mid   { color:var(--gold); }
+.gauge-val.high  { color:var(--herb); }
+
+/* ── DAILY BREAKDOWN ── */
+.daily-card{background:var(--white);border-radius:20px;padding:28px;border:1px solid #e8f0ea;margin-bottom:28px;}
+.daily-card h2{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--forest);margin-bottom:20px;}
+.day-bars{display:flex;flex-direction:column;gap:10px;}
+.day-bar-row{
+  background:var(--cream);border-radius:12px;padding:14px 18px;
+  border:1px solid #e0ebe2;transition:.2s;
+}
+.day-bar-row:hover{border-color:var(--mint);background:#f0faf4;}
+.day-bar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.day-date{font-size:13px;font-weight:600;color:var(--forest);}
+.day-meta{font-size:11px;color:var(--muted);margin-left:6px;}
+.day-pct{font-size:13px;font-weight:700;color:var(--herb);}
+.day-pct.low{color:#c0392b;}
+.day-pct.mid{color:var(--gold);}
+.prog-wrap{background:#d5e8dc;border-radius:20px;height:8px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--herb),var(--mint));transition:width 1s ease;}
+.prog-fill.low{background:linear-gradient(90deg,#e74a3b,#ff9f7f);}
+.prog-fill.mid{background:linear-gradient(90deg,var(--gold),var(--gold-lt));}
+
+/* ── TASK LIST ── */
+.task-list-card{background:var(--white);border-radius:20px;padding:28px;border:1px solid #e8f0ea;}
+.task-list-card h2{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--forest);margin-bottom:20px;}
+.task-filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.filter-btn{
+  padding:6px 16px;border-radius:20px;border:1.5px solid #d5e0d7;
+  background:transparent;font-size:12px;font-weight:600;color:var(--muted);
+  cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;
+}
+.filter-btn:hover,.filter-btn.active{background:var(--forest);color:var(--cream);border-color:var(--forest);}
+.task-row{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;border-radius:10px;margin-bottom:6px;
+  background:#f7faf8;border:1px solid #eaf2ec;transition:.2s;
+}
+.task-row:hover{background:#eef6f1;}
+.task-row.done{opacity:.6;}
+.task-date-badge{
+  font-size:11px;font-weight:700;color:var(--herb);
+  background:#e8f5ee;border:1px solid #c5e8d0;
+  border-radius:6px;padding:3px 8px;white-space:nowrap;flex-shrink:0;
+}
+.task-time{font-size:11px;color:var(--muted);min-width:54px;flex-shrink:0;}
+.task-desc{flex:1;font-size:13px;color:var(--text);}
+.task-desc.striked{text-decoration:line-through;color:var(--muted);}
+.task-status-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.task-status-dot.done{background:var(--herb);}
+.task-status-dot.pending{background:#e74a3b;}
+
+/* Animations */
+@keyframes fadeUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.stat-card:nth-child(1){animation-delay:.05s}
+.stat-card:nth-child(2){animation-delay:.1s}
+.stat-card:nth-child(3){animation-delay:.15s}
+.stat-card:nth-child(4){animation-delay:.2s}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:12px;">
+      <img class="sb-logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Dr Ela's Clinic">
+      <div>
+        <div class="sb-logo-name">Dr Ela's Clinic</div>
+        <div class="sb-logo-sub">Ayurvedic Healing</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sb-nav">
+    <a class="sb-link active" href="/doctor_dashboard"><i class="fas fa-home"></i>Dashboard</a>
+    <a class="sb-link" href="/doctor_calendar"><i class="fas fa-calendar-alt"></i>Calendar</a>
+  </nav>
+  <div class="sb-footer">
+    <a class="sb-logout" href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <a class="back-link" href="/doctor_dashboard"><i class="fas fa-arrow-left"></i>Back to Dashboard</a>
+
+  <!-- Patient Header -->
+  <div class="pat-header">
+    <div class="pat-left">
+      <!-- Show profile photo if patient has uploaded one, else show initial -->
+      <div class="pat-avatar">
+        {% if patient.profile_photo %}
+          <img src="/static/uploads/{{ patient.profile_photo }}" alt="{{ patient.name }}">
+        {% else %}
+          {{ patient.name[0].upper() if patient.name else 'P' }}
+        {% endif %}
+      </div>
+      <div>
+        <div class="pat-name">{{ patient.name }}</div>
+        <div class="pat-email">{{ patient.email }}</div>
+        <div class="pat-meta">
+          {% if patient.gender %}
+            <span class="pat-tag"><i class="fas fa-user"></i>{{ patient.gender }}</span>
+          {% endif %}
+          {% if patient.phone %}
+            <span class="pat-tag"><i class="fas fa-phone"></i>{{ patient.phone }}</span>
+          {% endif %}
+          {% if patient.date_of_birth %}
+            <span class="pat-tag"><i class="fas fa-birthday-cake"></i>{{ patient.date_of_birth }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="recovery-pill">
+      <div class="pct">{{ percent }}%</div>
+      <div class="lbl">RECOVERY SCORE</div>
+      <div class="sublbl">Based on task completion</div>
+    </div>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+      <div class="stat-val">{{ total }}</div>
+      <div class="stat-lbl">Total Tasks</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="stat-val">{{ completed }}</div>
+      <div class="stat-lbl">Completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-clock"></i></div>
+      <div class="stat-val">{{ pending }}</div>
+      <div class="stat-lbl">Pending</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-percent"></i></div>
+      <div class="stat-val">{{ percent }}%</div>
+      <div class="stat-lbl">Completion Rate</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h2>Daily Completion Analytics</h2>
+      <canvas id="dailyChart"></canvas>
+    </div>
+    <div class="chart-card gauge-center">
+      <h2 style="width:100%;">Recovery Gauge</h2>
+      <canvas id="gaugeChart" style="max-height:220px;"></canvas>
+      <div class="gauge-val {% if percent >= 70 %}high{% elif percent >= 40 %}mid{% else %}low{% endif %}">
+        {{ percent }}%
+      </div>
+      <div class="gauge-lbl">Recovery Progress</div>
+      <div class="gauge-scale">
+        <span>0%</span>
+        <span>50%</span>
+        <span>100%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Breakdown bars -->
+  <div class="daily-card">
+    <h2>Daily Progress Overview</h2>
+    <div class="day-bars">
+      {% for day in tasks | groupby("date") %}
+        {% set total_day = day.list | length %}
+        {% set done_day  = day.list | selectattr("status","equalto","Completed") | list | length %}
+        {% set pct_day   = (done_day / total_day * 100) | round | int if total_day > 0 else 0 %}
+        <div class="day-bar-row">
+          <div class="day-bar-top">
+            <span>
+              <span class="day-date">📅 {{ day.grouper }}</span>
+              <span class="day-meta">{{ done_day }}/{{ total_day }} tasks</span>
+            </span>
+            <span class="day-pct {% if pct_day < 40 %}low{% elif pct_day < 70 %}mid{% endif %}">
+              {{ pct_day }}%
+            </span>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-fill {% if pct_day < 40 %}low{% elif pct_day < 70 %}mid{% endif %}"
+                 style="width:{{ pct_day }}%"></div>
+          </div>
+        </div>
+      {% else %}
+        <p style="color:var(--muted);padding:20px 0;">No tasks found for this patient.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Full Task List -->
+  <div class="task-list-card">
+    <h2>All Assigned Tasks</h2>
+    <div class="task-filters">
+      <button class="filter-btn active" onclick="filterTasks('all',this)">All ({{ total }})</button>
+      <button class="filter-btn" onclick="filterTasks('Completed',this)">Completed ({{ completed }})</button>
+      <button class="filter-btn" onclick="filterTasks('Pending',this)">Pending ({{ pending }})</button>
+    </div>
+    {% if tasks %}
+      {% for task in tasks %}
+      <div class="task-row {% if task.status=='Completed' %}done{% endif %}"
+           data-status="{{ task.status }}">
+        <div class="task-date-badge">{{ task.date }}</div>
+        <div class="task-time">
+          {% if task.time %}
+            {% set t = task.time %}
+            {{ t }}
+          {% else %}—{% endif %}
+        </div>
+        <div class="task-desc {% if task.status=='Completed' %}striked{% endif %}">
+          {{ task.task_description }}
+        </div>
+        <div class="task-status-dot {% if task.status=='Completed' %}done{% else %}pending{% endif %}"></div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--muted);padding:20px 0;">No tasks assigned yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+
+<script>
+/* ── Charts ── */
+const labels     = [{% for day in tasks|groupby("date") %}"{{ day.grouper }}",{% endfor %}];
+const dataValues = [{% for day in tasks|groupby("date") %}{% set t=day.list|length %}{% set d=day.list|selectattr("status","equalto","Completed")|list|length %}{{ (d/t*100)|round|int if t>0 else 0 }},{% endfor %}];
+
+new Chart(document.getElementById('dailyChart'), {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [{
+      label: 'Daily Completion %',
+      data: dataValues,
+      borderColor: '#40916c',
+      backgroundColor: 'rgba(64,145,108,.08)',
+      borderWidth: 2.5,
+      fill: true,
+      tension: .4,
+      pointBackgroundColor: '#40916c',
+      pointBorderColor: '#fff',
+      pointBorderWidth: 2,
+      pointRadius: 5,
+      pointHoverRadius: 7,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#1a3a2a',
+        titleFont: { family: 'DM Sans' },
+        bodyFont:  { family: 'DM Sans' },
+        callbacks: { label: ctx => ` ${ctx.parsed.y}% completed` }
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true, max: 100,
+        grid: { color: 'rgba(0,0,0,.04)' },
+        ticks: { color: '#6b7c6e', font: { family: 'DM Sans', size: 11 }, callback: v => v + '%' }
+      },
+      x: {
+        grid: { display: false },
+        ticks: { color: '#6b7c6e', font: { family: 'DM Sans', size: 11 } }
+      }
+    }
+  }
+});
+
+/* Gauge colour by score */
+const pct    = {{ percent }};
+const filled = pct >= 70 ? '#40916c' : pct >= 40 ? '#c9a84c' : '#e74a3b';
+new Chart(document.getElementById('gaugeChart'), {
+  type: 'doughnut',
+  data: {
+    datasets: [{
+      data: [pct, 100 - pct],
+      backgroundColor: [filled, '#e8f0ea'],
+      cutout: '75%',
+      borderWidth: 0
+    }]
+  },
+  options: {
+    rotation: -90,
+    circumference: 180,
+    plugins: { legend: { display: false }, tooltip: { enabled: false } }
+  }
+});
+
+/* ── Task filter ── */
+function filterTasks(status, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.task-row').forEach(row => {
+    if (status === 'all' || row.dataset.status === status) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

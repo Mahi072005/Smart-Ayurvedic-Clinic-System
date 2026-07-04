@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyurClinic — Assign Tasks</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --forest:#1a3a2a;--leaf:#2d6a4f;--herb:#40916c;--mint:#74c69d;
+  --gold:#c9a84c;--gold-lt:#f0d080;--cream:#faf6ee;--sand:#f0e8d5;
+  --text:#1c2b20;--muted:#6b7c6e;--white:#fff;--sw:260px;
+}
+body{display:flex;background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--text);}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sw);min-height:100vh;position:fixed;
+  background:linear-gradient(180deg,var(--forest),#0d2218);
+  display:flex;flex-direction:column;padding:32px 0;
+}
+.sb-brand{padding:0 28px 32px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-logo{display:flex;align-items:center;gap:12px;}
+.sb-logo-icon{display:flex;align-items:center;}
+.sb-logo h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--cream);}
+.sb-nav{flex:1;padding:20px 0;}
+.sb-link{display:flex;align-items:center;gap:14px;padding:13px 28px;color:rgba(255,255,255,.65);text-decoration:none;font-size:14px;transition:.2s;margin:2px 12px;border-radius:10px;}
+.sb-link i{width:18px;text-align:center;}
+.sb-link:hover,.sb-link.active{background:rgba(201,168,76,.12);color:var(--cream);}
+.sb-footer{padding:20px 28px;border-top:1px solid rgba(255,255,255,.08);}
+.sb-logout{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;padding:10px 12px;border-radius:8px;transition:.2s;}
+.sb-logout:hover{background:rgba(192,57,43,.2);color:#ff7675;}
+
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;padding:40px;}
+
+/* Back link */
+.back-link{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--herb);font-size:13px;font-weight:600;
+  text-decoration:none;margin-bottom:24px;transition:.2s;
+}
+.back-link:hover{color:var(--forest);}
+
+/* Page header */
+.page-header{margin-bottom:32px;}
+.page-header h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:600;color:var(--forest);
+  margin-bottom:4px;
+}
+.date-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--forest),var(--leaf));
+  color:var(--cream);padding:8px 18px;border-radius:50px;font-size:13px;font-weight:600;
+}
+
+/* Card */
+.card{
+  background:var(--white);border-radius:20px;padding:32px;
+  border:1px solid #e8f0ea;box-shadow:0 4px 20px rgba(26,58,42,.06);
+  animation:riseUp .6s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes riseUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* Patient select */
+.field{margin-bottom:28px;}
+.field label{
+  display:block;font-size:11px;font-weight:700;color:var(--leaf);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;
+}
+.select-wrap{
+  display:flex;align-items:center;gap:12px;
+  background:var(--cream);border:1.5px solid #d5e0d7;
+  border-radius:12px;padding:0 16px;max-width:400px;transition:.2s;
+}
+.select-wrap:focus-within{border-color:var(--herb);box-shadow:0 0 0 3px rgba(64,145,108,.1);}
+.select-wrap i{color:var(--herb);}
+.select-wrap select{
+  flex:1;padding:14px 0;border:none;outline:none;
+  background:transparent;font-size:14px;color:var(--text);
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+}
+
+/* Section title */
+.sched-title{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+}
+.sched-title h3{
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--forest);
+}
+.sched-title .pill{
+  background:var(--sage);color:var(--forest);
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;
+}
+
+/* Schedule grid */
+.schedule-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;
+}
+.sched-row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--cream);border:1.5px solid #e0ebe2;
+  border-radius:12px;padding:12px 16px;transition:.2s;
+}
+.sched-row:hover{border-color:var(--mint);background:#f0faf4;}
+.sched-row:focus-within{border-color:var(--herb);box-shadow:0 0 0 3px rgba(64,145,108,.08);}
+.time-tag{
+  background:linear-gradient(135deg,var(--forest),var(--leaf));
+  color:var(--cream);font-size:11px;font-weight:700;
+  padding:5px 10px;border-radius:8px;white-space:nowrap;min-width:70px;text-align:center;
+}
+.sched-input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;
+}
+.sched-input::placeholder{color:#a8bdb0;}
+.sched-row .icon{color:#b0c4b8;font-size:13px;}
+
+/* Submit btn */
+.submit-row{display:flex;align-items:center;gap:16px;}
+.submit-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:15px 32px;border:none;border-radius:12px;
+  background:linear-gradient(135deg,var(--forest),var(--leaf));
+  color:var(--cream);font-size:15px;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;transition:.3s;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(26,58,42,.25);}
+.clear-btn{
+  padding:15px 24px;border:1.5px solid #d5e0d7;border-radius:12px;
+  background:transparent;color:var(--muted);font-size:14px;
+  cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;
+}
+.clear-btn:hover{border-color:var(--herb);color:var(--herb);}
+
+/* Toast */
+.toast{
+  position:fixed;top:24px;right:24px;z-index:999;
+  background:var(--forest);color:var(--cream);
+  padding:16px 22px;border-radius:12px;font-size:14px;
+  display:flex;align-items:center;gap:12px;
+  transform:translateY(-80px);opacity:0;transition:.4s;
+  border-left:3px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.2);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+.sb-logo-img{height:38px;width:auto;object-fit:contain;filter:brightness(0) invert(1);}
+.sb-logo-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--cream);line-height:1.1;}
+.sb-logo-sub{font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;}
+
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-brand">
+    <a href="/" class="sb-logo" style="text-decoration:none;">
+      <img class="sb-logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Dr Ela's Clinic">
+      <div>
+        <div class="sb-logo-name">Dr Ela's Clinic</div>
+        <div class="sb-logo-sub">Ayurvedic Healing</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sb-nav">
+    <a class="sb-link" href="/doctor_dashboard"><i class="fas fa-home"></i>Dashboard</a>
+    <a class="sb-link" href="/doctor_calendar"><i class="fas fa-calendar-alt"></i>Calendar</a>
+  </nav>
+  <div class="sb-footer">
+    <a class="sb-logout" href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+  </div>
+</aside>
+
+<div class="main">
+  <a class="back-link" href="/doctor_calendar"><i class="fas fa-arrow-left"></i>Back to Calendar</a>
+
+  <div class="page-header">
+    <h1>Assign Daily Tasks</h1>
+    <div class="date-pill"><i class="fas fa-calendar"></i>{{ date_selected }}</div>
+  </div>
+
+  <div class="card">
+
+    <!-- Patient selector -->
+    <div class="field">
+      <label><i class="fas fa-user"></i> Select Patient</label>
+      <div class="select-wrap">
+        <i class="fas fa-user-circle"></i>
+        <select id="patient">
+          {% for p in patients %}
+          <option value="{{p.id}}">{{p.name}} — {{p.email}}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <!-- Schedule -->
+    <div class="sched-title">
+      <h3>Daily Schedule</h3>
+      <div class="pill">12 time slots</div>
+    </div>
+
+    <div class="schedule-grid">
+      {% set slots = [
+        ("6:00 AM","06:00:00"),("7:00 AM","07:00:00"),
+        ("8:00 AM","08:00:00"),("9:00 AM","09:00:00"),
+        ("10:00 AM","10:00:00"),("12:00 PM","12:00:00"),
+        ("1:00 PM","13:00:00"),("3:00 PM","15:00:00"),
+        ("4:00 PM","16:00:00"),("6:00 PM","18:00:00"),
+        ("8:00 PM","20:00:00"),("9:00 PM","21:00:00")
+      ] %}
+      {% for label, t in slots %}
+      <div class="sched-row">
+        <span class="time-tag">{{label}}</span>
+        <input type="text" class="sched-input task" data-time="{{t}}" placeholder="Enter Ayurvedic task…">
+        <i class="fas fa-leaf icon"></i>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="submit-row">
+      <button class="submit-btn" onclick="submitTasks()">
+        <i class="fas fa-check-circle"></i>Assign All Tasks
+      </button>
+      <button class="clear-btn" onclick="clearAll()">
+        <i class="fas fa-eraser"></i> Clear All
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle" style="color:var(--mint)"></i><span id="toastMsg"></span></div>
+
+<script>
+function showToast(msg,ok){
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.style.borderLeftColor = ok ? '#74c69d' : '#c0392b';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function clearAll(){
+  document.querySelectorAll('.task').forEach(i=>i.value='');
+}
+
+async function submitTasks(){
+  const patient=document.getElementById('patient').value;
+  const date="{{ date_selected }}";
+  const tasks=document.querySelectorAll('.task');
+  let sent=0;
+  const promises=[];
+  tasks.forEach(input=>{
+    const description=input.value.trim();
+    const time=input.dataset.time;
+    if(description){
+      sent++;
+      promises.push(
+        fetch('/api/assign_task',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({patient_id:patient,date,time,description})
+        })
+      );
+    }
+  });
+  if(sent===0){showToast('Please enter at least one task',false);return;}
+  await Promise.all(promises);
+  showToast(`${sent} task${sent>1?'s':''} assigned successfully!`,true);
+  setTimeout(()=>window.location.href='/doctor_dashboard',1500);
+}
+</script>
+</body>
+</html>

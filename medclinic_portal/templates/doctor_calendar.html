@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AyurClinic — Doctor Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--forest:#1a3a2a;--leaf:#2d6a4f;--herb:#40916c;--mint:#74c69d;--gold:#c9a84c;--gold-lt:#f0d080;--cream:#faf6ee;--text:#1c2b20;--muted:#6b7c6e;--white:#fff;--sw:260px;}
+body{display:flex;background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--text);}
+.sidebar{width:var(--sw);min-height:100vh;position:fixed;background:linear-gradient(180deg,var(--forest),#0d2218);display:flex;flex-direction:column;padding:32px 0;}
+.sb-brand{padding:0 28px 32px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-logo{display:flex;align-items:center;gap:12px;}
+.sb-logo-icon{display:flex;align-items:center;}
+.sb-logo h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--cream);}
+.sb-nav{flex:1;padding:20px 0;}
+.sb-link{display:flex;align-items:center;gap:14px;padding:13px 28px;color:rgba(255,255,255,.65);text-decoration:none;font-size:14px;transition:.2s;margin:2px 12px;border-radius:10px;}
+.sb-link i{width:18px;text-align:center;}
+.sb-link:hover,.sb-link.active{background:rgba(201,168,76,.12);color:var(--cream);}
+.sb-footer{padding:20px 28px;border-top:1px solid rgba(255,255,255,.08);}
+.sb-logout{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;padding:10px 12px;border-radius:8px;transition:.2s;}
+.sb-logout:hover{background:rgba(192,57,43,.2);color:#ff7675;}
+.main{margin-left:var(--sw);flex:1;padding:40px;}
+.page-header{margin-bottom:28px;}
+.page-header h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--forest);}
+.page-header p{font-size:13px;color:var(--muted);margin-top:4px;}
+.cal-card{
+  background:var(--white);border-radius:20px;padding:32px;
+  border:1px solid #e8f0ea;animation:riseUp .6s ease both;
+}
+@keyframes riseUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+/* FullCalendar overrides */
+.fc{font-family:'DM Sans',sans-serif!important;}
+.fc .fc-toolbar-title{font-family:'Cormorant Garamond',serif!important;font-size:22px!important;color:var(--forest)!important;font-weight:600!important;}
+.fc .fc-button{background:var(--forest)!important;border-color:var(--forest)!important;border-radius:8px!important;font-family:'DM Sans',sans-serif!important;font-size:12px!important;}
+.fc .fc-button:hover{background:var(--leaf)!important;border-color:var(--leaf)!important;}
+.fc .fc-button-primary:not(:disabled).fc-button-active{background:var(--leaf)!important;border-color:var(--leaf)!important;}
+.fc .fc-today-button{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--forest)!important;}
+.fc-day-today{background:rgba(64,145,108,.08)!important;}
+.fc .fc-daygrid-day-number{color:var(--text)!important;font-weight:500!important;}
+.fc .fc-col-header-cell-cushion{color:var(--muted)!important;font-size:12px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.08em!important;}
+.fc .fc-daygrid-day:hover{background:rgba(64,145,108,.05)!important;cursor:pointer!important;}
+.hint-bar{
+  background:linear-gradient(135deg,#f0faf4,#e8f5ee);
+  border:1px solid #c5e5d0;border-radius:12px;padding:14px 20px;
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  font-size:13px;color:var(--leaf);font-weight:500;
+}
+
+.sb-logo-img{height:38px;width:auto;object-fit:contain;filter:brightness(0) invert(1);}
+.sb-logo-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--cream);line-height:1.1;}
+.sb-logo-sub{font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;}
+
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-brand">
+    <a href="/" class="sb-logo" style="text-decoration:none;">
+      <img class="sb-logo-img" src="{{ url_for('static', filename='logo.png') }}" alt="Dr Ela's Clinic">
+      <div>
+        <div class="sb-logo-name">Dr Ela's Clinic</div>
+        <div class="sb-logo-sub">Ayurvedic Healing</div>
+      </div>
+    </a>
+  </div>
+  <nav class="sb-nav">
+    <a class="sb-link" href="/doctor_dashboard"><i class="fas fa-home"></i>Dashboard</a>
+    <a class="sb-link active" href="/doctor_calendar"><i class="fas fa-calendar-alt"></i>Calendar Scheduler</a>
+  </nav>
+  <div class="sb-footer"><a class="sb-logout" href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+</aside>
+<div class="main">
+  <div class="page-header">
+    <h1>Task Scheduler</h1>
+    <p>Select a date to assign daily wellness tasks to your patients</p>
+  </div>
+  <div class="hint-bar">
+    <i class="fas fa-hand-pointer"></i>
+    Click any date on the calendar to open the task assignment panel for that day.
+  </div>
+  <div class="cal-card">
+    <div id="calendar"></div>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var cal=new FullCalendar.Calendar(document.getElementById('calendar'),{
+    initialView:'dayGridMonth',height:660,
+    headerToolbar:{left:'prev,next today',center:'title',right:'dayGridMonth,dayGridWeek'},
+    dateClick:function(info){
+      window.location.href='/assign_tasks?date='+info.dateStr;
+    },
+    dayCellDidMount:function(info){
+      info.el.style.cursor='pointer';
+    }
+  });
+  cal.render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Patient Login & Interaction</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+  }
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+  }
+  #login-section, #interaction-section {
+    display: none;
+  }
+  #login-section.active, #interaction-section.active {
+    display: block;
+  }
+  input[type="text"] {
+    padding: 8px;
+    width: 200px;
+    margin-right: 10px;
+  }
+  button {
+    padding: 8px 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  h2 {
+    margin-top: 20px;
+  }
+  #report-thread {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #fafafa;
+  }
+  .report {
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: #fff;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Patient Login & Interaction System</h1>
+</header>
+<div class="container">
+
+<!-- Login Section -->
+<div id="login-section" class="active">
+  <h2>Login</h2>
+  <p>Enter your Patient ID to continue:</p>
+  <input type="text" id="patient-id-input" placeholder="Patient ID" />
+  <button id="login-btn">Login</button>
+  <p id="login-error" style="color:red; display:none;">Invalid ID. Please try again.</p>
+</div>
+
+<!-- Interaction Section -->
+<div id="interaction-section">
+  <h2>Welcome, <span id="patient-name"></span></h2>
+  <button id="logout-btn">Logout</button>
+
+  <h3>Your Reports & Replies</h3>
+  <div id="report-thread"></div>
+
+  <h3>Upload Report / Reply</h3>
+  <form id="upload-form">
+    <label for="file-input">Select File:</label>
+    <input type="file" id="file-input" accept=".pdf,.doc,.docx,.jpg,.png" required />
+    <button type="submit">Upload</button>
+  </form>
+  <p id="upload-message" style="color:green; margin-top:10px;"></p>
+</div>
+
+</div>
+
+<script>
+  // Predefined patients data
+  const patients = [
+    { id: 'patient1', name: 'Alice' },
+    { id: 'patient2', name: 'Bob' },
+    { id: 'patient3', name: 'Charlie' }
+  ];
+
+  // Storage for reports per patient
+  const reportThreads = {
+    'patient1': [],
+    'patient2': [],
+    'patient3': []
+  };
+
+  let currentPatient = null;
+
+  // DOM Elements
+  const loginSection = document.getElementById('login-section');
+  const interactionSection = document.getElementById('interaction-section');
+  const patientNameSpan = document.getElementById('patient-name');
+  const reportThreadDiv = document.getElementById('report-thread');
+  const loginBtn = document.getElementById('login-btn');
+  const logoutBtn = document.getElementById('logout-btn');
+  const patientIdInput = document.getElementById('patient-id-input');
+  const loginError = document.getElementById('login-error');
+  const uploadForm = document.getElementById('upload-form');
+  const uploadMessage = document.getElementById('upload-message');
+
+  // Handle login
+  document.getElementById('login-btn').addEventListener('click', () => {
+    const enteredId = patientIdInput.value.trim().toLowerCase();
+    const patient = patients.find(p => p.id === enteredId);
+    if (patient) {
+      currentPatient = patient;
+      showInteractionSection();
+    } else {
+      loginError.style.display = 'block';
+    }
+  });
+
+  // Handle logout
+  logoutBtn.addEventListener('click', () => {
+    currentPatient = null;
+    patientIdInput.value = '';
+    loginError.style.display = 'none';
+    showLoginSection();
+  });
+
+  // Show login screen
+  function showLoginSection() {
+    loginSection.classList.add('active');
+    interactionSection.style.display = 'none';
+  }
+
+  // Show interaction screen
+  function showInteractionSection() {
+    loginSection.classList.remove('active');
+    interactionSection.style.display = 'block';
+    patientNameSpan.textContent = currentPatient.name;
+    displayReportThread();
+    uploadMessage.textContent = '';
+  }
+
+  // Display reports for current patient
+  function displayReportThread() {
+    reportThreadDiv.innerHTML = '';
+    const thread = reportThreads[currentPatient.id];
+    if (thread.length === 0) {
+      reportThreadDiv.innerHTML = '<p>No reports or replies yet.</p>';
+      return;
+    }
+    thread.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'report';
+      div.innerHTML = `<strong>${item.author}:</strong> <br>
+                       <em>${item.timestamp}</em> <br>
+                       <a href="${item.fileURL}" target="_blank">${item.fileName}</a>`;
+      reportThreadDiv.appendChild(div);
+    });
+  }
+
+  // Handle file upload
+  document.getElementById('upload-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const fileInput = document.getElementById('file-input');
+    const file = fileInput.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        reportThreads[currentPatient.id].push({
+          author: currentPatient.name,
+          timestamp: new Date().toLocaleString(),
+          fileName: file.name,
+          fileURL: e.target.result
+        });
+        displayReportThread();
+        uploadMessage.textContent = 'File uploaded successfully!';
+        setTimeout(() => { uploadMessage.textContent = ''; }, 3000);
+        fileInput.value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Initialize
+  showLoginSection();
+</script>
+</body>
+</html>

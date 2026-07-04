@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Patient Dashboard | Ayurvedic Clinic</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="card">
+    <h2>🌿 Welcome to Your Dashboard</h2>
+    <p style="text-align:center; color:#555;">
+        Your health is your wealth. Access your personalized reports and stay in tune with your wellness journey.
+    </p>
+    <div class="patient-info">
+        <p><strong>Patient Name:</strong> <span id="pName"></span></p>
+        <p><strong>Patient ID:</strong> <span id="pId"></span></p>
+    </div>
+    <a href="view-report.html"><button style="margin-top:20px;">View My Medical Reports</button></a>
+    <br><br>
+    <button onclick="logoutPatient()" style="background:#b71c1c;">Logout</button>
+</div>
+<script src="script.js"></script>
+<script>
+    // Load patient data safely
+    let patient = JSON.parse(localStorage.getItem("currentPatient"));
+    if (!patient) {
+        alert("Unauthorized access. Please login again.");
+        window.location.href = "patient-login.html";
+    } else {
+        document.getElementById("pName").innerText = patient.name;
+        document.getElementById("pId").innerText = patient.id;
+    }
+    function logoutPatient() {
+        localStorage.removeItem("currentPatient");
+        window.location.href = "patient-login.html";
+    }
+</script>
+</body>
+</html>

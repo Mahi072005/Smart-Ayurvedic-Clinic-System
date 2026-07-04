@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ela's Beauty Academy - Workshops</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ela-primary': '#d9b89a', // Light, dusty peach/tan
+                        'ela-accent': '#b87f64',  // Warm brown/copper
+                        'ela-muted': '#9b8f86',  // Muted warm grey/taupe
+                        'ela-bg': '#fefcfb',      // Near white for content contrast
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    keyframes: {
+                        'slide-up': {
+                            '0%': { opacity: 0, transform: 'translateY(20px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                        'pulse-accent': {
+                            '0%, 100%': { 'box-shadow': '0 0 0 0 rgba(184, 127, 100, 0.4)' },
+                            '50%': { 'box-shadow': '0 0 0 5px rgba(184, 127, 100, 0)' },
+                        }
+                    },
+                    animation: {
+                        'slide-up': 'slide-up 0.5s ease-out forwards',
+                        'pulse-accent': 'pulse-accent 2s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* General page styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefcfb;
+            color: #333;
+        }
+
+        /* Card Animation Delay for Staggering */
+        .workshop-card:nth-child(1) { animation-delay: 0.2s; }
+        .workshop-card:nth-child(2) { animation-delay: 0.4s; }
+        .workshop-card:nth-child(3) { animation-delay: 0.6s; }
+        .workshop-card:nth-child(4) { animation-delay: 0.8s; }
+
+        /* Button Hover Effect (Slight scale) */
+        .register-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .register-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* --- Carousel specific styles --- */
+        .carousel-slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        /* --- Video specific styles (for responsive embed) --- */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem; /* rounded-xl */
+        }
+        /* Ensure the iframe itself takes up the whole container */
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+         /* interested service */
+    .services-cta {
+  background-color: #f9f0ff; /* A light lavender/pink color */
+  padding: 4rem 3rem;      /* Adds vertical and horizontal spacing */
+  text-align: center;      /* Centers all the text */
+  font-family: Arial, Helvetica, sans-serif; /* A common sans-serif font */
+}
+
+.services-cta h2 {
+  font-size: 1.80rem;   /* Larger font size for the heading */
+  font-weight: bold;
+  color: #3b3bd6;     /* Dark purple text color */
+  margin-top: 0;
+  margin-bottom: 0.5rem; /* Adds a small space below the heading */
+}
+
+.services-cta p {
+  font-size: 1.2rem;    /* Slightly smaller font size for the phone numbers */
+  font-weight: bold;
+  color: #d1340c;     /* Dark purple text color */
+  margin: 0;           /* Removes default paragraph margins */
+}
+        footer{
+    background:#d9b89a;
+    color:white;
+    padding:22px 28px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+    justify-content:center
+}
+/* New style for footer links */
+.footer-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.footer-link:hover {
+    color: white;
+    text-decoration: underline;
+}
+    </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+    <header class="bg-ela-primary text-gray-800 p-4 shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-serif font-bold text-ela-accent">Dr. Ela's Beauty Academy</h1>
+            <nav class="space-x-6 hidden sm:block">
+                <a href="beauty1.html" class="hover:text-ela-accent transition-colors font-medium">home</a>
+                <a href="training.html" class="hover:text-ela-accent transition-colors font-medium">training</a>
+                <a href="workshop.html" class="hover:text-ela-accent transition-colors font-medium">workshop</a>
+                <a href="workshopcontact.html" class="hover:text-ela-accent transition-colors font-medium">contact for workshop</a>
+
+
+                <div class="relative inline-block group">
+                    <a href="#workshops" class="hover:text-ela-accent transition-colors font-medium inline-flex items-center focus:outline-none focus:ring-2 focus:ring-ela-accent/50 rounded-md">
+                        Workshop
+                        <svg class="w-4 h-4 ml-1 transform transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    
+                    <div class="absolute left-1/2 transform -translate-x-1/2 mt-3 w-52 rounded-xl shadow-2xl bg-white border border-ela-primary opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 z-20 overflow-hidden">
+                        <a href="#workshops" class="block px-4 py-3 text-sm font-medium text-gray-700 hover:bg-ela-primary/50 hover:text-ela-accent">Pro Skin Barrier Repair</a>
+                        <a href="#workshops" class="block px-4 py-3 text-sm font-medium text-gray-700 hover:bg-ela-primary/50 hover:text-ela-accent border-t border-gray-100">Advanced Bridal Artistry</a>
+                        <a href="#workshops" class="block px-4 py-3 text-sm font-medium text-gray-700 hover:bg-ela-primary/50 hover:text-ela-accent border-t border-gray-100">Modern Updo & Braiding</a>
+                        <a href="#workshops" class="block px-4 py-3 text-sm font-medium text-gray-700 hover:bg-ela-primary/50 hover:text-ela-accent border-t border-gray-100">Freelance Beauty Blueprint</a>
+                    </div>
+                </div>
+                </nav>
+        </div>
+    </header>
+
+    <section id="image-carousel" class="relative w-full h-[50vh] sm:h-[70vh] overflow-hidden shadow-xl">
+        <div id="carousel-container" class="w-full h-full relative">
+            
+            <div class="carousel-slide active" style="background-image: url('beutyimg/treat5.jpg');">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                    <div class="text-center p-8 bg-white/20 backdrop-blur-sm rounded-xl transform opacity-0" id="hero-text-1">
+                        <h2 class="text-4xl sm:text-6xl font-serif font-extrabold tracking-tight text-white drop-shadow-lg mb-4">
+                            Master Your Craft.
+                        </h2>
+                        <p class="mt-4 text-xl text-ela-primary drop-shadow-md">
+                            Exclusive hands-on workshops personally curated by Dr. Ela.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide active" style="background-image: url('beutyimg/treat7.jpg');">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                    <div class="text-center p-8 bg-white/20 backdrop-blur-sm rounded-xl transform opacity-0" id="hero-text-2">
+                        <h2 class="text-4xl sm:text-6xl font-serif font-extrabold tracking-tight text-white drop-shadow-lg mb-4">
+                            Elevate Your Beauty.
+                        </h2>
+                        <p class="mt-4 text-xl text-ela-primary drop-shadow-md">
+                            Advanced techniques for professional success.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide" style="background-image: url('beutyimg/professional-img.jpg');">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                    <div class="text-center p-8 bg-white/20 backdrop-blur-sm rounded-xl transform opacity-0" id="hero-text-3">
+                        <h2 class="text-4xl sm:text-6xl font-serif font-extrabold tracking-tight text-white drop-shadow-lg mb-4">
+                            Enroll Today.
+                        </h2>
+                        <p class="mt-4 text-xl text-ela-primary drop-shadow-md">
+                            Unlock your professional potential with Dr. Ela.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="carousel-dots" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-3 z-20">
+            </div>
+
+        <a href="#workshops" class="absolute bottom-16 left-1/2 transform -translate-x-1/2 px-8 py-3 register-button bg-ela-accent text-white font-semibold rounded-full hover:bg-ela-accent/90 transition duration-300 animate-pulse-accent z-20">
+            Explore Workshops
+        </a>
+    </section>
+
+    <section id="workshops" class="py-16 sm:py-24 bg-ela-bg">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h3 class="text-3xl sm:text-4xl font-serif font-bold text-center text-ela-muted mb-12">Our Signature Workshops</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2 gap-8">
+
+                <div class="workshop-card bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.01] transition duration-300 opacity-0 animate-slide-up">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-ela-primary text-gray-800 mb-3">Masterclass</span>
+                        <h4 class="text-2xl font-serif font-semibold text-ela-accent mb-3">Skin Aesthetic & Chemical Peel Workshop</h4>
+                        <p class="text-ela-muted text-sm mb-4">
+                        It includes Hands on practice / Certificate 
+                        </p>
+                        <div class="text-sm space-y-2 mb-6 text-gray-700">
+                            <p class="flex items-center"><svg class="w-4 h-4 mr-2 text-ela-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> 4-5 Days</p>
+                            <p class="flex items-center"><svg class="w-4 h-4 mr-2 text-ela-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2-3 .895-3 2 1.343 2 3 2m0-8V6m0 12v-2"></path></svg> ₹17,000</p>
+                        </div>
+                        <button onclick="register('Skin Aesthetic And Chemical Peel Workshop')" class="register-button w-full px-4 py-2 bg-ela-accent text-white font-medium rounded-lg shadow-md transition-colors hover:bg-ela-muted/80">
+                            Register Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="workshop-card bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.01] transition duration-300 opacity-0 animate-slide-up">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-ela-primary text-gray-800 mb-3">Certification</span>
+                        <h4 class="text-2xl font-serif font-semibold text-ela-accent mb-3">Hydra Facial Masterclass Workshop</h4>
+                        <p class="text-ela-muted text-sm mb-4">
+                          Peel for Acne, Acne scar & Pimples, Sensitive skin with inflamation & irritation
+                        </p>
+                        <div class="text-sm space-y-2 mb-6 text-gray-700">
+                            <p class="flex items-center"><svg class="w-4 h-4 mr-2 text-ela-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> 4-5 days</p>
+                            <p class="flex items-center"><svg class="w-4 h-4 mr-2 text-ela-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2-3 .895-3 2 1.343 2 3 2m0-8V6m0 12v-2"></path></svg> ₹7,000</p>
+                        </div>
+                        <button onclick="register('Chemical Peel Workshop')" class="register-button w-full px-4 py-2 bg-ela-accent text-white font-medium rounded-lg shadow-md transition-colors hover:bg-ela-muted/80">
+                            Register Now
+                        </button>
+                    </div>
+                </div>
+
+                                <div class="workshop-card bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.01] transition duration-300 opacity-0 animate-slide-up">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-ela-primary text-gray-800 mb-3">Masterclass</span>
+                        <h4 class="text-2xl font-serif font-semibold text-ela-accent mb-3">Cosmotology Workshop</h4>
+                        <p class="text-ela-muted text-sm mb-4">
+                        It includes Hands on practice material / Certificate 
+                        </p>
+                        <div class="text-sm space-y-2 mb-6 text-gray-700">
+                            <p class="flex items-center"><svg class="w-4 h-4 mr-2 text-ela-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> 1 months</p>
+                            <p class="flex items-center"><svg class="w-4 h-4 mr-2 text-ela-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2-3 .895-3 2 1.343 2 3 2m0-8V6m0 12v-2"></path></svg> ₹37,000</p>
+                        </div>
+                        <button onclick="register('Cosmotology Workshop')" class="register-button w-full px-4 py-2 bg-ela-accent text-white font-medium rounded-lg shadow-md transition-colors hover:bg-ela-muted/80">
+                            Register Now
+                        </button>
+                    </div>
+                </div>
+
+                    <div class="workshop-card bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.01] transition duration-300 opacity-0 animate-slide-up">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-ela-primary text-gray-800 mb-3">Masterclass</span>
+                        <h4 class="text-2xl font-serif font-semibold text-ela-accent mb-3">Ayurvedic Workshop</h4>
+                        <p class="text-ela-muted text-sm mb-4">
+                        It includes Hands on practice material / Certificate 
+                        </p>
+                        <div class="text-sm space-y-2 mb-6 text-gray-700">
+                            <p class="flex items-center"><svg class="w-4 h-4 mr-2 text-ela-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> 1 months</p>
+                            <p class="flex items-center"><svg class="w-4 h-4 mr-2 text-ela-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2-3 .895-3 2 1.343 2 3 2m0-8V6m0 12v-2"></path></svg> ₹</p>
+                        </div>
+                        <button onclick="register('Ayurvedic Workshop')" class="register-button w-full px-4 py-2 bg-ela-accent text-white font-medium rounded-lg shadow-md transition-colors hover:bg-ela-muted/80">
+                            Register Now
+                        </button>
+                    </div>
+                </div>
+
+            
+            </div>
+            </div>
+    </section>
+    
+    <section id="video-intro" class="py-16 sm:py-24 **bg-ela-accent**">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+            <h3 class="text-3xl sm:text-4xl font-serif font-bold **text-white** mb-4">
+                Our Vision: Dr Ela's Beuty Academy 
+            </h3>
+            <p class="text-lg **text-white/90** mb-8">
+                Introducing the workshop by Dr Ela !
+            </p>
+            
+            <div class="video-container shadow-2xl">
+                <iframe 
+                    id="academyVideo"
+                    width="100%" 
+                    height="100%" 
+                    src="" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                    class="rounded-xl"
+                ></iframe>
+                </div>
+        </div>
+    </section>
+    
+    <section class="services-cta">
+  <h2>Interested in our services?</h2>
+  <p>Contact : 9923026215 / 7709592485 to Schedule an appointment</p>
+</section>
+
+    <div class="mt-16 text-center max-w-4xl mx-auto px-6 lg:px-8 pb-16" id="about">
+        <div class="p-8 rounded-xl bg-ela-primary/50 border-4 border-ela-accent/30 shadow-2xl">
+            <blockquote class="text-lg italic text-ela-muted font-serif">
+                ""This beauty treatment workshop will change your whole life."
+            </blockquote>
+            <p class="mt-4 font-semibold text-gray-800">- Dr Ela Rasal</p>
+        </div>
+    </div>
+
+
+    <footer id="contact">
+    <div style="text-align:center;">
+        <div style="font-size:18px;font-weight:700">Ready to Begin Your Skin | Hair | Gut Transformation?</div>
+        <div style="margin-top:8px;color:rgba(255,255,255,0.95)">Book your consultation today and experience personalized care from Dr. Ela’s Academy.</div>
+    </div>
+
+    <div style="margin-top:10px">
+        <button class="btn" onclick="alert('Demo: booking modal (replace)')">Book Appointment</button>
+    </div>
+
+    <div class="quick-links">
+        <div style="font-size: 14px; font-weight: 600; margin-top: 15px; margin-bottom: 8px; color: #FFF3E0;">
+            Quick Links
+        </div>
+        <div style="display:flex; gap: 20px; font-size: 14px;">
+            <a href="beauty1.html" class="footer-link">Home</a>
+            <a href="training.html" class="footer-link">Training</a>
+            <a href="workshop.html" class="footer-link">workshop</a>
+            <a href="workshopcontact.html" class="footer-link">contact</a>
+        </div>
+    </div>
+    <div class="workshop-contact-info">
+        <div style="font-size: 14px; font-weight: 600; margin-top: 15px; margin-bottom: 5px; color: #FFF3E0;">
+            Home Training Workshop Inquiries:
+        </div>
+        <div class="contact-links-container">
+            <a href="https://wa.me/919923026215" target="_blank" style="color: #4CAF50; margin: 0 10px; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center;">
+                <span style="font-size:16px;">💬</span> WhatsApp Now
+            </a>
+            <a href="tel:+919923026215" style="color: #FFECB3; margin: 0 10px; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center;">
+                <span style="font-size:16px;">📞</span> Call 9923026215
+            </a>
+        </div>
+    </div>
+    <div style="margin-top:14px;font-size:13px;color:rgba(255,255,255,0.9)">© <span id="year"></span>  Dr. Ela’s Skin | Hair | Gut | Laser Clinic — All rights reserved</div>
+</footer>
+
+    <div id="registrationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden justify-center items-center p-4">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full text-center transform transition-transform duration-300 scale-95" id="modalContent">
+            <h5 class="text-3xl font-serif font-bold text-ela-accent mb-4">Registration Request Sent!</h5>
+            <p class="text-lg text-ela-muted mb-6">Thank you for your interest in the <span id="workshopTitle" class="font-bold text-ela-accent"></span> workshop.</p>
+            <p class="text-sm text-gray-600 mb-8">A member of our team will contact you shortly with the full enrollment details and next steps.</p>
+            <button onclick="closeModal()" class="px-6 py-3 bg-ela-primary text-gray-800 font-semibold rounded-full hover:bg-ela-primary/80 transition duration-300">
+                Close
+            </button>
+        </div>
+    </div>
+
+   <script>
+    // --- JavaScript for User Interaction and Animation ---
+
+    /**
+     * Redirects the user to the contact form page with the workshop title
+     * as a query parameter for pre-filling/tracking.
+     * @param {string} title - The title of the workshop being registered for.
+     */
+    function register(title) {
+        console.log(`User registering interest for: ${title}. Redirecting to contact form...`);
+        
+        // 1. URL-encode the title to handle spaces and special characters
+        const encodedTitle = encodeURIComponent(title);
+
+        // 2. Construct the URL to the contact form page, adding the title as a parameter
+        const redirectUrl = `workshopcontact.html?workshop=${encodedTitle}`;
+        
+        // 3. Perform the redirection
+        window.location.href = redirectUrl;
+    }
+
+    // --- The rest of your existing JavaScript functions remain below ---
+
+    /**
+     * Closes the confirmation modal.
+     */
+    function closeModal() {
+        const modal = document.getElementById('registrationModal');
+        const modalContent = document.getElementById('modalContent');
+        
+        modalContent.classList.remove('scale-100');
+        modalContent.classList.add('scale-95');
+
+        // Wait for the scale-out transition to finish before hiding
+        setTimeout(() => {
+            modal.classList.remove('flex', 'opacity-100');
+            modal.classList.add('hidden', 'opacity-0');
+        }, 300); 
+    }
+
+    // --- Carousel Logic ---
+    let currentSlide = 0;
+    let slideInterval;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dotsContainer = document.getElementById('carousel-dots');
+    const intervalTime = 5000; // Slide change every 5 seconds
+
+    function initCarousel() {
+        // Create navigation dots
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('button');
+            dot.classList.add('w-3', 'h-3', 'rounded-full', 'bg-white', 'bg-opacity-50', 'hover:bg-opacity-100', 'transition-colors');
+            dot.setAttribute('data-index', index);
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                startCarousel(); // Reset timer on manual click
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        showSlide(0);
+        startCarousel();
+    }
+
+    function showSlide(index) {
+        
+        // Hide all slides and remove active class
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            const heroTextDiv = slide.querySelector('div.absolute > div');
+            if (heroTextDiv) {
+                // Reset animation style to allow re-triggering
+                heroTextDiv.style.opacity = 0;
+                heroTextDiv.style.animation = 'none';
+            }
+        });
+
+        // Update dots
+        const dots = dotsContainer.querySelectorAll('button');
+        dots.forEach(dot => {
+            dot.classList.remove('bg-opacity-100');
+            dot.classList.add('bg-opacity-50');
+        });
+        
+        // Show the new slide and apply pop-in animation to its text
+        slides[index].classList.add('active');
+        const newHeroTextDiv = slides[index].querySelector('div.absolute > div');
+        if (newHeroTextDiv) {
+              // Trigger the slide-up animation for the text content
+              newHeroTextDiv.style.animation = 'slide-up 1s ease-out 0.2s forwards';
+        }
+        dots[index].classList.remove('bg-opacity-50');
+        dots[index].classList.add('bg-opacity-100');
+        
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        const nextIndex = (currentSlide + 1) % slides.length;
+        showSlide(nextIndex);
+    }
+
+    function startCarousel() {
+        clearInterval(slideInterval); // Clear any existing interval
+        slideInterval = setInterval(nextSlide, intervalTime);
+    }
+    
+    // --- Video Logic ---
+    /**
+      * Loads the video iframe immediately on DOM load with autoplay and mute enabled.
+      */
+    function loadAutoplayVideo() {
+        const iframe = document.getElementById('academyVideo');
+        
+        // **IMPORTANT:** Replace this URL with your actual YouTube, Vimeo, or other embed link.
+        // It must include `autoplay=1` and `mute=1` to work reliably across modern browsers.
+        const videoUrl = 'images/workshop.mp4'; 
+
+        // Set the video source to trigger immediate loading and autoplay
+        iframe.src = videoUrl;
+        iframe.classList.remove('hidden'); // Ensure it's not hidden (was removed from HTML, but here for safety)
+    }
+
+
+    // Initialize all components on DOM Load
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Initialize Carousel
+        initCarousel(); 
+
+        // 2. Load and Autoplay the video
+        loadAutoplayVideo();
+
+        // 3. Initialize Staggered Card Animation (existing logic)
+        const cards = document.querySelectorAll('.workshop-card');
+        cards.forEach(card => {
+            card.style.opacity = 0; 
+            card.style.animation = `slide-up 0.7s ease-out forwards ${card.style.animationDelay || '0s'}`;
+        });
+    });
+
+</script>
+</body>
+</html>

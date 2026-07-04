@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayurveda Bliss | Natural Healing</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background: #fff;
+    color: #333;
+    overflow-x: hidden;
+  }
+
+  .latest {
+    padding: 50px 100px;
+    background: #fff;
+    color: #333;
+  }
+
+  .product-intro {
+    text-align: center;
+  }
+
+  .product-intro h1 {
+    color: #cc699f;
+    letter-spacing: 0.2rem;
+    font-size: 2rem;
+    font-weight: bolder;
+  }
+
+  .product-intro h1 span {
+    color: rgb(148, 152, 152);
+  }
+
+  .slidepic {
+    overflow: hidden;
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .wrap {
+    display: flex;
+    animation: slide 20s linear infinite;
+    gap: 20px;
+  }
+
+  .wrap img {
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .healing-section {
+    font-family: 'Poppins', sans-serif;
+    background-color: #96ffa4;
+    color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 10%;
+    gap: 60px;
+    flex-wrap: wrap;
+    animation: fadeIn 1.5s ease;
+  }
+
+  .quote-left,
+  .belief-right {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+  }
+
+  .quote-left.show,
+  .belief-right.show,
+  .video-box.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .quote-left p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  .quote-left b {
+    color: #000;
+  }
+  .author {
+    margin-top: 20px;
+    font-weight: 600;
+  }
+
+  .video-box {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1s ease;
+  }
+  .video-box video {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .belief-right p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .belief-right b {
+    color: #000;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 900px) {
+    .healing-section {
+      flex-direction: column;
+    }
+  }
+
+  .services {
+    padding: 50px 5%;
+    text-align: center;
+  }
+
+  .services h2 {
+    font-size: 36px;
+    color: #333;
+    margin-top: 10px;
+    margin-bottom: 60px;
+  }
+
+  .services-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .service-column-left,
+  .service-column-right {
+    flex: 1;
+  }
+
+  .service-item {
+    text-align: left;
+    margin-bottom: 30px;
+  }
+  .service-column-left .service-item {
+    text-align: right;
+    padding-right: 30px;
+  }
+  .service-column-right .service-item {
+    padding-left: 30px;
+  }
+
+  .service-item h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  .service-image-center img {
+    max-width: 60%;
+    border-radius: 50%;
+  }
+
+  .founder {
+    background: #f6f8f3;
+    padding: 80px 10%;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #3b7a57;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .founder-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .founder-img img {
+    width: 350px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .founder-content {
+    flex: 1;
+    margin-left: 40px;
+    text-align: left;
+  }
+
+  .founder-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #3b7a57;
+    margin-bottom: 15px;
+  }
+
+  .founder-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #444;
+  }
+
+  .founder-content .btn {
+    background: #3b7a57;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s;
+  }
+
+  .founder-content .btn:hover {
+    background: #2d5d43;
+  }
+
+  .social-icons {
+    margin-top: 20px;
+  }
+
+  .social-icons a {
+    color: #fff;
+    background: #3b7a57;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 6px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+  }
+
+  .social-icons a:hover {
+    background: #2d5d43;
+    transform: scale(1.1);
+  }
+
+  @media (max-width: 900px) {
+    .founder-container {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .founder-content {
+      margin-left: 0;
+      margin-top: 25px;
+    }
+
+    .founder-img img {
+      width: 80%;
+    }
+  }
+
+  .services-cta {
+    background-color: #f9f0ff;
+    padding: 2rem 1rem;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .services-cta h2 {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #4a007c;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .services-cta p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4a007c;
+    margin: 0;
+  }
+
+  .btn {
+    display: inline-block;
+    background: #3b7a57;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    background: #2e5d44;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(59, 122, 87, 0.4);
+  }
+  </style>
+</head>
+<body>
+
+  <!-- latest section -->
+  <section class="latest">
+    <div class="product-intro">
+      <h1>हिताहितं सुखं दुःखमायुः तस्य हिताहितम्।
+<span>मानं च तच्च यत्रोक्तमायुर्वेदः स उच्यते॥</span></h1>
+    </div>
+    <div class="slidepic">
+      <div class="wrap">
+        <img src="{{ url_for('static', filename='patient1.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='patient2.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='patient2.webp') }}" alt="">
+        <img src="{{ url_for('static', filename='slide.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='aryavishwa1.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='slide3.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='aryavishwa2.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='result10.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='slide8.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='slide9.jpg') }}" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- healing section -->
+  <section class="healing-section">
+    <div class="quote-left">
+      <p>
+        Ayurveda isn't about treating <b>ILLNESS</b>, it's about<br>
+        cultivating a healthy lifestyle that nourishes the body,<br>
+        mind, and soul.
+      </p>
+      <div class="author">Aryavishwa Ayurvedic Clinic</div>
+    </div>
+
+    <div class="video-box">
+      <video autoplay muted loop playsinline poster="thumbnail.jpg">
+        <source src="{{ url_for('static', filename='video1.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="belief-right">
+      <p>
+        Ayurveda believes that:<br>
+        Healing starts from <b>within.</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- services -->
+  <section class="services">
+    <h3 style="color: #007f3e; size: 50%;" class="subtitle">Our Services</h3>
+    <h2 style="color: #074932af;">What We Provide</h2>
+
+    <div class="services-container">
+      <div class="service-column-left">
+        <div class="service-item">
+          <h3>🌿 Personalized Ayurvedic Formulations for Every Patient</h3>
+          <p>At Dr. Ela’s Clinic, we believe that every individual’s body and health condition are unique — and so should be their treatment. We carefully study the patient’s health concerns, lifestyle, and body constitution before preparing customized herbal medicines. Whether it’s diabetes, thyroid imbalance, or hormonal issues, every formulation is tailor-made to suit your body’s exact needs for safe and effective healing.</p>
+        </div>
+        <div class="service-item">
+          <h3>💚 Customized Medicine with Natural Ingredients and Zero Side Effects</h3>
+          <p>We prepare each Ayurvedic medicine using pure, natural herbs and ingredients — free from harmful chemicals or preservatives..</p>
+        </div>
+      </div>
+
+      <div class="service-image-center">
+        <img src="{{ url_for('static', filename='medicine.jpg') }}" alt="Facial Treatment">
+      </div>
+
+      <div class="service-column-right">
+        <div class="service-item">
+          <h3>🌺 Professionally Packed and Delivered with Cares</h3>
+          <p>Once the personalized medicine is prepared, we ensure it is professionally packed and labeled according to the patient’s name and treatment plan. Every package is sealed with hygiene and care to maintain freshness and potency. This thoughtful process ensures that patients receive authentic Ayurvedic remedies that are ready to use and easy to identify — bringing the essence of traditional healing right to your home also!!!!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- founder -->
+  <section class="founder" id="founder">
+    <h2 class="section-title">Our Founder</h2>
+    <div class="founder-container">
+      <div class="founder-img">
+        <img src="{{ url_for('static', filename='Screenshot 2025-10-29 132551.png') }}" alt="Founder Image">
+      </div>
+      <div class="founder-content">
+        <h3>SAA clinic skin | hair | Gult | Laser</h3>
+        <p>Personalized Herbal Treatment on chronic Disease.</p>
+        <a href="about.html" class="btn">Read More</a>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="www.youtube.com/aryavishwa_ayurveda"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- services-cta -->
+  <section class="services-cta" style="background-color: #85ec81;">
+    <h2>OUR MOST TREATED :- THYROID</h2>
+    <p>To know more details contact Call : 9923026215 / 7709592485 to Schedule an appointment</p>
+    <a href="thyroid.html" class="btn">Know More</a>
+    <a href="https://www.instagram.com/saa_clinic?igsh=MWdhYmdqbGpoM20ybQ==">instagram<i class="fab fa-instagram"></i></a>
+  </section>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Fade-in on Scroll (for elements)
+    const fadeEls = document.querySelectorAll('.quote-left, .video-box, .belief-right');
+    if (fadeEls.length) {
+      const fadeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('show');
+        });
+      }, { threshold: 0.2 });
+      fadeEls.forEach(el => fadeObserver.observe(el));
+    }
+  });
+  </script>
+
+</body>
+</html>

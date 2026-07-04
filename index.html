@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayurveda Bliss | Natural Healing</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+   /* header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 25px;
+    }
+
+    nav img {
+  height: 60px; /* adjust size as needed 
+  width: auto;
+  object-fit: contain;
+}
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #3b7a57;
+      font-family: 'Playfair Display', serif;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #3b7a57;
+    }*/
+    body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+.header {
+  margin-bottom: 0;
+}
+
+.navbar {
+  margin: 0;
+  padding: 12px 0;
+  background: #470047; /* This is the correct dark purple background */
+  border: none;
+}
+
+section, .hero, .banner {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+    .header {
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  /*border-bottom: 2px solid #eee; */
+  
+  flex-wrap: wrap;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  height: 70px;
+  width: auto;
+  transition: transform 0.4s ease;
+}
+.logo:hover {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.clinic-info h1 {
+  font-size: 1.5rem;
+  color: #b30059;
+}
+.clinic-info span {
+  color: #5a0048;
+}
+.clinic-info p {
+  font-size: 0.9rem;
+  color: #888;
+  font-style: italic;
+}
+
+/* Contact Info */
+.contact-info {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.info-block {
+  text-align: left;
+  transition: transform 0.3s ease, color 0.3s;
+}
+.info-block:hover {
+  transform: scale(1.05);
+}
+.info-block h4 {
+  color: #0082a1;
+  font-size: 0.9rem;
+}
+.info-block p {
+  color: #5a0048;
+  font-weight: 500;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #57f55c;
+  text-align: center;
+  padding: 12px 0;
+  position: relative;
+}
+
+.nav-links {
+  list-style: none;
+  display: inline-flex;
+  gap: 40px;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #ffcae1;
+  transform: scale(1.1);
+}
+
+/* Dropdowns */
+.dropdown {
+  position: relative;
+}
+.dropdown-menu {
+
+  display: none;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  background: #42f6e7;
+  list-style: none;
+  padding: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(255, 254, 254, 0.15);
+  animation: fadeIn 0.3s ease;
+}
+.dropdown-menu li a {
+  background-color: #000;
+  display: block;
+  color: #ffffff;
+  padding: 8px 20px;
+}
+.dropdown-menu li a:hover {
+  background: #ffffff;
+}
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.navbar {
+  position: relative;
+  z-index: 10;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  background: inherit;
+  z-index: 9999; /* keeps it above other elements */
+  pointer-events: auto;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Optional: add small delay so hover doesn’t flicker */
+.dropdown-menu li a {
+  display: block;
+  padding: 8px 14px;
+  text-decoration: none;
+}
+.dropdown-menu li a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@media (max-width: 900px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .contact-info {
+    flex-direction: column;
+  }
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+/* --- Toggle Button --- */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: white;
+  background: #470047;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  z-index: 1000;
+}
+
+/* --- Responsive Navbar --- */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #470047;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 100%;
+    padding: 20px 0;
+    gap: 20px;
+  }
+
+  .nav-links.active {
+ display: flex;
+  flex-direction: column;
+  background: #02894f;  }
+
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    background: #02894f;
+  }
+
+  .dropdown-menu li a {
+    color: #fff;
+  }
+}
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #470047;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 100%;
+    padding: 20px 0;
+    gap: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+    /* Mobile Menu Button */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: #3b7a57;
+      margin-bottom: 5px;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      margin-top: 70px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      text-align: center;
+      padding: 0 20px;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .content p {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: #07d162;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #13cc69;
+    }
+
+    @keyframes fadeIn {
+      0% {opacity: 0; transform: translate(-50%, -60%);}
+      100% {opacity: 1; transform: translate(-50%, -50%);}
+    }
+
+    /* latest */
+    /* image sliding sliding 1 */
+
+
+    .latest {
+      padding: 50px 100px;
+      background: #fff;
+      color: #333;
+    }
+
+    .product-intro {
+      text-align: center;
+    }
+
+    .product-intro h1 {
+      color: #cc699f;
+      letter-spacing: 0.2rem;
+      font-size: 2rem;
+      font-weight: bolder;
+    }
+
+    .product-intro h1 span {
+      color: rgb(148, 152, 152);
+    }
+
+    .slidepic {
+      overflow: hidden;
+      width: 100%;
+      margin-top: 30px;
+    }
+
+    .wrap {
+      display: flex;
+      animation: slide 20s linear infinite;
+      gap: 20px;
+    }
+
+    .wrap img {
+      width: 200px;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    @keyframes slide {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* The Modal (popup) Background */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1000; /* Sit on top of everything */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+}
+
+/* Modal Content/Box */
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 40px;
+  border-radius: 12px;
+  width: 80%; /* Could be more or less, depending on screen size */
+  max-width: 600px; /* Limits the size on large screens */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.modal-content h2 {
+    color: #38761d; /* A nice, calming color */
+    margin-bottom: 15px;
+}
+
+/* The buttons */
+.options-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.option-button {
+    text-decoration: none; /* Remove underline */
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    flex-grow: 1; /* Makes buttons share space nicely */
+}
+
+/* 1st pop up ayurveda or beauty */
+.ayurveda {
+    background-color: #6aa84f; /* Green for Ayurveda */
+    color: white;
+}
+
+.beauty {
+    background-color: #91625c; /* Pink/Red for Beauty */
+    color: white;
+}
+
+.option-button:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.ayurveda:hover {
+    background-color: #5b9242;
+}
+
+.beauty:hover {
+    background-color: #a30042;
+}
+    /* About Section */
+    /*.about {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      padding: 80px 10%;
+      background: #f6f8f3;
+    }
+
+    .about img {
+      width: 420px;
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .about-text {
+      max-width: 500px;
+      animation: slideUp 1s ease;
+      text-align: left;
+    }
+
+    @keyframes slideUp {
+      0% {opacity: 0; transform: translateY(40px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #3b7a57;
+      margin-bottom: 15px;
+    }
+
+    .about-text p {
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }*/
+   .about {
+  background: #f6f8f3;
+  padding: 100px 10%;
+  overflow: hidden;
+}
+
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.about-img {
+  width: 420px;
+  max-width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  transform: translateX(-150px);
+  transition: transform 0.2s ease-out;
+}
+
+.about-text {
+  max-width: 500px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.about-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #3b7a57;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.btn {
+  display: inline-block;
+  background: #3b7a57;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #2e5d44;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(59, 122, 87, 0.4);
+}
+    /* video information */
+    .healing-section {
+      font-family: 'Poppins', sans-serif;
+  background-color: #96ffa4;
+  color: #222;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 10%;
+  gap: 60px;
+  flex-wrap: wrap;
+  animation: fadeIn 1.5s ease;
+}
+
+.quote-left,
+.belief-right {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.quote-left.show,
+.belief-right.show,
+.video-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Left quote */
+.quote-left p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.quote-left b {
+  color: #000;
+}
+.author {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+/* Video */
+.video-box {
+  flex: 1;
+  min-width: 300px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 1s ease;
+}
+.video-box video {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Right text */
+.belief-right p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.belief-right b {
+  color: #000;
+}
+
+/* WhatsApp floating button */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  animation: pulse 2s infinite;
+  z-index: 999;
+}
+.whatsapp-btn:hover {
+  background-color: #1ebc59;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .healing-section {
+    flex-direction: column;
+  }
+}
+
+/* product scroll */
+.productscroll {
+  position: relative;
+  padding: 60px 5%;
+  background: url("images/ayur-bg.jpg") center/cover no-repeat; /* background image */
+  overflow: hidden;
+}
+
+.productscroll::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 0;
+}
+
+.productscroll h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2rem;
+  color: #3b2d1f;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.productscroll h2 img {
+  width: 40px;
+  height: 40px;
+}
+
+.product-wrapper {
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.product-container {
+  display: flex;
+  gap: 25px;
+  transition: transform 1s ease-in-out;
+}
+
+.product-card {
+  flex: 0 0 270px;
+  height: 420px;
+  border-radius: 20px;
+  background: #f9f7f3;
+  background-image: url("images/bg-pattern.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s forwards;
+}
+
+.product-card img {
+  width: 200px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.1);
+}
+
+.product-card h3 {
+  font-size: 1.2rem;
+  color: #503422;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 55%;
+  transform: translateY(-50%);
+  background: #fff;
+  border: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  font-size: 26px;
+  border-radius: 50%;
+  padding: 10px 15px;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.scroll-btn:hover {
+  background: #e2f2dd;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.scroll-btn.left { left: 30px; }
+.scroll-btn.right { right: 30px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+    /* founder section */
+   
+.founder {
+  background: #f6f8f3;
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #3b7a57;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.founder-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.founder-img img {
+  width: 350px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.founder-content {
+  flex: 1;
+  margin-left: 40px;
+  text-align: left;
+}
+
+.founder-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #3b7a57;
+  margin-bottom: 15px;
+}
+
+.founder-content p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  color: #444;
+}
+
+.founder-content .btn {
+  background: #3b7a57;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.founder-content .btn:hover {
+  background: #2d5d43;
+}
+
+.social-icons {
+  margin-top: 20px;
+}
+
+.social-icons a {
+  color: #fff;
+  background: #3b7a57;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 6px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  background: #2d5d43;
+  transform: scale(1.1);
+}
+
+/* image sliding  */
+/* ========== Carousel Base ========== */
+.carousel {
+  position: relative;
+  width: 85%;
+  margin: 100px auto;
+  perspective: 1000px;
+  height: 420px; /* fixes overlapping */
+}
+
+.carousel-track {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 400px;
+}
+
+/* ========== Cards ========== */
+.card {
+  position: absolute;
+  width: 300px;
+  height: 360px;
+  background: #000;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  transform-origin: center;
+  transition: all 1.2s ease; /* slower & smoother */
+  opacity: 0;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card .caption {
+  position: absolute;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  color: #fff;
+  width: 100%;
+  padding: 15px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ========== States ========== */
+.card.active {
+  transform: translateX(0) scale(1.15);
+  z-index: 3;
+  opacity: 1;
+}
+
+.card.left {
+  transform: translateX(-240px) rotateY(25deg) scale(0.9);
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.card.right {
+  transform: translateX(240px) rotateY(-25deg) scale(0.9);
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.card.hide-left {
+  transform: translateX(-400px) rotateY(45deg) scale(0.7);
+  z-index: 1;
+  opacity: 0;
+}
+
+.card.hide-right {
+  transform: translateX(400px) rotateY(-45deg) scale(0.7);
+  z-index: 1;
+  opacity: 0;
+}
+
+/* ========== Buttons ========== */
+button.prev, button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.4);
+  color: white;
+  font-size: 26px;
+  border: none;
+  border-radius: 50%;
+  padding: 12px 17px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.prev:hover, button.next:hover {
+  background: rgba(0,0,0,0.6);
+}
+
+button.prev { left: -50px; }
+button.next { right: -50px; }
+
+@media (max-width: 768px) {
+  .card {
+    width: 220px;
+    height: 260px;
+  }
+  .carousel {
+    height: 320px;
+  }
+}
+
+
+/* featured products */
+.featured-products {
+  text-align: center;
+  padding: 80px 10%;
+  font-family: "Poppins", sans-serif;
+}
+
+.featured-products h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 50px;
+}
+
+.product-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  width: 300px;
+  padding: 25px;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+.product-image {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+.hover-icons .icons {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 15px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hover-icons:hover .icons {
+  opacity: 1;
+}
+
+.icons i {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 10px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.icons i:hover {
+  background: #4a7c59;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.rating {
+  color: #1a1a1a;
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+
+.rating span {
+  color: #555;
+  font-size: 0.8rem;
+  margin-left: 5px;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #000;
+  margin-top: 5px;
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  .founder-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .founder-content {
+    margin-left: 0;
+    margin-top: 25px;
+  }
+
+  .founder-img img {
+    width: 80%;
+  }
+}
+/* Add this to your CSS */
+.founder-container::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Or, you can do this instead */
+.founder-container {
+  overflow: auto; /* This also works! */
+}
+/* health package section*/
+/* Health Packages Section */
+.packages {
+  background: #f6f8f3;
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.section-subtitle {
+  color: #6b7c63;
+  font-size: 1rem;
+  margin-bottom: 50px;
+  font-weight: 500;
+}
+
+.package-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.package-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  max-width: 480px;
+  flex: 1 1 320px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(59, 122, 87, 0.2);
+}
+
+.package-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: #f9f8f4;
+}
+
+.package-info {
+  padding: 25px 20px 35px;
+  text-align: left;
+}
+
+.package-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #3b7a57;
+  margin-bottom: 10px;
+}
+
+.package-info p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.package-info .price {
+  font-weight: 600;
+  color: #333;
+  margin-top: 10px;
+}
+
+.package-info .btn {
+  display: inline-block;
+  background: #e5c47a;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 15px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.package-info .btn:hover {
+  background: #3b7a57;
+  transform: scale(1.05);
+}
+
+/*contact line number*/
+/* You can add this to your main stylesheet */
+
+.services-cta {
+  background-color: #f9f0ff; /* A light lavender/pink color */
+  padding: 2rem 1rem;      /* Adds vertical and horizontal spacing */
+  text-align: center;      /* Centers all the text */
+  font-family: Arial, Helvetica, sans-serif; /* A common sans-serif font */
+}
+
+.services-cta h2 {
+  font-size: 1.75rem;   /* Larger font size for the heading */
+  font-weight: bold;
+  color: #4a007c;     /* Dark purple text color */
+  margin-top: 0;
+  margin-bottom: 0.5rem; /* Adds a small space below the heading */
+}
+
+.services-cta p {
+  font-size: 1.2rem;    /* Slightly smaller font size for the phone numbers */
+  font-weight: bold;
+  color: #4a007c;     /* Dark purple text color */
+  margin: 0;           /* Removes default paragraph margins */
+}
+
+/* therapies section */
+.therapies-section {
+  text-align: center;
+  padding: 80px 10%;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1c2a4a;
+  margin-bottom: 50px;
+  letter-spacing: 1px;
+}
+
+.therapy-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.therapy-card {
+  background-color: #fcf7ea;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 350px;
+  text-align: left;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+}
+
+.therapy-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.therapy-image img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.therapy-content {
+  padding: 25px;
+}
+
+.therapy-content h3 {
+  color: #1c2a4a;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.therapy-content p {
+  color: #555;
+  line-height: 1.7;
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+.read-more {
+  display: inline-block;
+  background-color: #e4c776;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.read-more:hover {
+  background-color: #d4b660;
+  transform: scale(1.05);
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .therapy-card {
+    width: 90%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .package-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .package-card {
+    max-width: 100%;
+  }
+
+  .package-card img {
+    height: 200px;
+  }
+}
+ .package-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+  .package-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+/* calendar section */
+/* Appointment Calendar Section */
+.calendar-section {
+  background: #f4f7f8;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.calendar-section h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.calendar-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.calendar-header button {
+  padding: 5px 10px;
+  border: none;
+  background: #6b8e23;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.calendar-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-dates div {
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.calendar-dates div:hover {
+  transform: scale(1.05);
+}
+
+.calendar-dates div.available {
+  background: #c8e6c9;
+  color: #256029;
+}
+
+.calendar-dates div.unavailable {
+  background: #ffcdd2;
+  color: #b71c1c;
+  cursor: not-allowed;
+}
+
+.calendar-dates div.today {
+  border: 2px solid #6b8e23;
+}
+
+
+
+    /* Footer */
+   .footer {
+  background: linear-gradient(180deg, #e2f0d9 0%, #c8e6c9 100%);
+  color: #2d4739;
+  position: relative;
+  overflow: hidden;
+  padding: 70px 10% 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-column h2 {
+  margin-bottom: 20px;
+  color: #2e7d32;
+  font-size: 1.4rem;
+  position: relative;
+}
+
+.footer-column h2::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background-color: #81c784;
+  border-radius: 10px;
+}
+
+.footer-column p, .footer-column li, .footer-column a {
+  color: #2d4739;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  transition: 0.3s;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column a:hover {
+  color: #1b5e20;
+  letter-spacing: 0.5px;
+}
+
+.social-icons a {
+  display: inline-block;
+  color: #fff;
+  background: #66bb6a;
+  margin: 5px;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.4s ease;
+}
+
+.social-icons a:hover {
+  background: #388e3c;
+  transform: rotate(360deg);
+}
+
+.footer-bottom .social a {
+  margin-left: 10px;
+  padding: 8px 20px;
+  border-radius: 25px;
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-bottom .social a.call {
+  background: #007f3e;
+}
+
+.footer-bottom .social a.facebook {
+  background: #3b5998;
+}
+
+.footer-bottom .social a.whatsapp {
+  background: #25d366;
+}
+
+.footer-bottom .social a:hover {
+  opacity: 0.9;
+}
+.brand-logos img {
+  width: 80px;
+  margin: 10px;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+  transition: transform 0.4s;
+}
+
+.brand-logos img:hover {
+  transform: scale(1.1);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  font-size: 0.9rem;
+  color: #1b5e20;
+}
+
+/* Floating Leaf Animation */
+/* .floating-leaf {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: url('https://cdn-icons-png.flaticon.com/512/765/765613.png') no-repeat center/contain;
+  top: -60px;
+  left: 50%;
+  animation: floatLeaf 12s linear infinite;
+  opacity: 0.7;
+} */
+
+.leaf2 { left: 30%; animation-delay: 3s; width: 50px; }
+.leaf3 { left: 70%; animation-delay: 6s; width: 70px; }
+
+@keyframes floatLeaf {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(400px) rotate(180deg); opacity: 0.8; }
+  100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .footer-container { flex-direction: column; align-items: center; text-align: center; }
+  .footer-column h2::after { left: 50%; transform: translateX(-50%); }
+}
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .content h1 {
+        font-size: 2.2rem;
+      }
+
+      .content p {
+        font-size: 1rem;
+      }
+
+      nav ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #fff;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        display: none;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      nav ul li {
+        margin: 15px 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .content h1 {
+        font-size: 1.8rem;
+      }
+      .content p {
+        font-size: 0.95rem;
+      }
+      .btn {
+        padding: 10px 20px;
+      }
+      .about-text {
+        text-align: center;
+      }
+    }
+
+    /* --- Services Section --- */
+.services {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 36px;
+    color: #333;
+    margin-top: 10px;
+    margin-bottom: 60px;
+}
+
+.services-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.service-column-left,
+.service-column-right {
+    flex: 1;
+}
+
+.service-item {
+    text-align: left; /* Aligns text left as in image */
+    margin-bottom: 30px;
+}
+.service-column-left .service-item {
+    text-align: right; /* Aligns left column text right */
+    padding-right: 30px;
+}
+.service-column-right .service-item {
+     padding-left: 30px;
+}
+
+.service-item h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.service-image-center img {
+    max-width: 60%;
+    border-radius: 50%; /* Makes image circular */
+}
+  </style>
+</head>
+<body>
+
+
+   <header class="header">
+    <div class="top-bar">
+      <div class="logo-area">
+        <img src="images/logo.png" alt="Clinic Logo" class="logo" />
+        <div class="clinic-info">
+          <h1>Dr Ela's SAA <span>Clinic</span></h1>
+          <p>Welcome to Dr Ela's Clinic</p>
+        </div>
+      </div>
+      <div class="contact-info">
+        <div class="info-block">
+          <h4>Emergency Help</h4>
+          <p>91+ 9923026215</p>
+        </div>
+        <div class="info-block">
+          <h4>Location</h4>
+          <p>Shree Aryavishwa Ayurvedic Clinic Plot No 42, Daulatnagar Co-operative Housing Society Ltd. Daulat Nagar, Dhankawadi Pune Maharashtra 411043</p>
+        </div>
+        <div class="info-block">
+          <h4>Hours</h4>
+          <p>Mon–Sat: 11:30am–2pm & 6pm–8:15pm</p>
+        </div>
+      </div>
+    </div>
+    <div class="menu-toggle" id="menu-toggle">
+  ☰
+</div>
+
+    <nav class="navbar">
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li class="dropdown">
+      <a href="about.html">ABOUT</a>
+    </li>
+    <li class="dropdown">
+      <a href="service.html">SERVICES ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="thyroid.html">Thyroid Services</a></li>
+        <li><a href="kidney.html">Kidney Treatments</a></li>
+        <li><a href="diesisi.html">diesisi Treatments</a></li>
+        <li><a href="piles.html">Piles, Fishers, Fistula</a></li>
+        <li><a href="liver.html">Liver Treatments</a></li>
+        <li><a href="diabetes.html">Diabetes Treatments</a></li>
+        <li><a href="pcod.html">PCOD/PCOS Treatments</a></li>
+        <li><a href="impotency.html">Impotency Treatments</a></li>
+        <li><a href="skin.html">Skin Treatments</a></li>
+        <li><a href="digestive.html">Digestive Treatments</a></li>
+        <li><a href="asthama.html">Asthama Treatments</a></li>
+        <li><a href="paralisys.html">Paralisys, Parkinsons</a></li>
+        <li><a href="corn.html">Corn, Gout Treatments</a></li>
+        <li><a href="weight.html">Weight & Height Treatments</a></li>
+        <li><a href="cancer.html">Cancer Treatments</a></li>
+
+      </ul>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="contact.html">contact</a></li>
+        <li><a href="patient-login.html">login</a></li>
+        <li><a href="view-report.html">patient-reports</a></li>
+        <li><a href="doctor-dashboard.html">doctor</a></li>
+
+
+</nav>
+
+  </header>
+
+
+  <!-- Hero Section with Animated Slider -->
+  <section class="hero" id="home">
+   <div id="welcomePopup" class="modal">
+  <div class="modal-content">
+    <h2>Welcome to Dr Ela's Clinic !!!</h2>
+    <p>Please choose a section to explore our specialized services.</p>
+    
+    <div class="options-container">
+      <a href="#" id="ayurvedaStay" class="option-button ayurveda">
+        **🌿 Ayurvedic Treatments**
+      </a>
+      
+      <a href="beauty1.html" class="option-button beauty">
+        **💅 Beauty Treatments**
+      </a>
+    </div>
+  </div>
+</div>
+    <div class="slide active" style="background-image:url('images/slide3.jpg');">
+      <div class="overlay"></div>
+      <div class="content">
+        <h1>Dr Ela's SAA Clinic</h1>
+        <p>Global Health Expert | Reversing Rheumatoid Arthritis | Thyroid , PCOS , Certified GCTA Australia , reached 35+ countries and International courier service/Porter Service/DTDC service</p>
+        <a href="about.html" class="btn">Explore More</a>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('images/viddha\ karma.jpg');">
+      <div class="overlay"></div>
+      <div class="content">
+        <h1>Viddha Karma / Agni Karma / Leech Therapy</h1>
+        <p>Allergic rhinitis is a common condition characterized by inflammation of the nasal passages due to an allergic reaction. Symptoms include sneezing, runny nose, congestion, and itching.</p>
+        <a href="about.html" class="btn">Learn More</a>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('images/slide5.jpg');">
+      <div class="overlay"></div>
+      <div class="content">
+        <h1>Personalized Herbal Treatment</h1>
+        <p>Personalized Ayurvedic care for holistic well-being.</p>
+        <a href="about.html" class="btn">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+    <section class="latest">
+    <div class="product-intro">
+      <h2>हिताहितं सुखं दुःखमायुः तस्य हिताहितम्।
+<span>मानं च तच्च यत्रोक्तमायुर्वेदः स उच्यते॥</span></h1>
+    </div>
+    <div class="slidepic">
+      <div class="wrap">
+        <img src="images/patient1.jpg" alt="">
+        <img src="images/patient2.jpg" alt="">
+        <img src="images/patient2.webp" alt="">
+        <img src="images/slide.jpg" alt="">
+        <img src="images/aryavishwa1.jpg" alt="">
+        <img src="images/slide3.jpg" alt="">
+        <img src="images/aryavishwa2.jpg" alt="">
+        <img src="images/result10.jpg" alt="">
+        <img src="images/slide8.jpg" alt="">
+        <img src="images/slide9.jpg" alt="">
+      </div>
+    </div>
+  </section>
+  <!-- About Section -->
+<section class="about" id="about">
+  <div class="about-content">
+    <img src="images/slide8.jpg" alt="Ayurveda Treatments" class="about-img">
+    <div class="about-text">
+      <h2>About Our Clinic</h2>
+      <p>That's great! To make it even more impactful and attractive, let's structure it with a stronger marketing focus, highlighting the benefits and ancient wisdom in a very accessible way.
+
+Here is a third version:
+
+✨ Shri Aryavishwa Ayurved: The Path to Lasting Wellness
+Our mission is simple: to offer the most comprehensive Ayurvedic treatment that doesn't just treat symptoms, but achieves lasting relief. We focus on not only reducing your current suffering but also controlling and preventing recurrence for true, long-term health.
+
+🌿 Medicine Rooted in Tradition
+We provide the best Ayurvedic medicines—powerful Tablets, Capsules, and Oils—that have been carefully formulated and time-tested over generations by our lineage of healers. These aren't new experiments; they are effective remedies proven by history.</p>
+      <p></p>
+      <a href="about.html" class="btn">Know More</a>
+    </div>
+  </div>
+</section>
+
+  <!-- video information -->
+   <section class="healing-section">
+  <div class="quote-left">
+    <p>
+      Ayurveda isn't about treating <b>ILLNESS</b>, it's about<br>
+      cultivating a healthy lifestyle that nourishes the body,<br>
+      mind, and soul.
+    </p>
+    <div class="author">Aryavishwa Ayurvedic Clinic</div>
+  </div>
+
+  <div class="video-box">
+   <video autoplay muted loop playsinline poster="thumbnail.jpg">
+  <source src="images/video1.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+  </div>
+
+  <div class="belief-right">
+    <p>
+      Ayurveda believes that:<br>
+      Healing starts from <b>within.</b>
+    </p>
+  </div>
+</section>
+
+<a href="https://wa.me/919923026215" class="whatsapp-btn" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+<!-- what we provide -->
+  <section class="services">
+        <h3 style="color: #007f3e; size: 50%;" class="subtitle">Our Services</h3>
+        <h2 style="color: #074932af;">What We Provide</h2>
+
+        <div class="services-container">
+            <div class="service-column-left">
+                <div class="service-item">
+                    <h3>🌿 Personalized Ayurvedic Formulations for Every Patient</h3>
+                    <p>At Dr. Ela’s Clinic, we believe that every individual’s body and health condition are unique — and so should be their treatment. We carefully study the patient’s health concerns, lifestyle, and body constitution before preparing customized herbal medicines. Whether it’s diabetes, thyroid imbalance, or hormonal issues, every formulation is tailor-made to suit your body’s exact needs for safe and effective healing.</p>
+                </div>
+                <div class="service-item">
+                    <h3>💚 Customized Medicine with Natural Ingredients and Zero Side Effects</h3>
+                    <p>We prepare each Ayurvedic medicine using pure, natural herbs and ingredients — free from harmful chemicals or preservatives..</p>
+                </div>
+               
+            </div>
+            
+            <div class="service-image-center">
+                <img src="images/medicine.jpg" alt="Facial Treatment">
+            </div>
+
+            <div class="service-column-right">
+                <div class="service-item">
+                    <h3>🌺 Professionally Packed and Delivered with Cares</h3>
+                    <p>Once the personalized medicine is prepared, we ensure it is professionally packed and labeled according to the patient’s name and treatment plan. Every package is sealed with hygiene and care to maintain freshness and potency. This thoughtful process ensures that patients receive authentic Ayurvedic remedies that are ready to use and easy to identify — bringing the essence of traditional healing right to your home also!!!!</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+<!-- product scroll  -->
+ <section class="productscroll">
+  <h2>
+    <img src="images/logo.png" alt="">
+    Featured Services
+  </h2>
+
+  <div class="product-wrapper">
+    <div class="product-container">
+      <div class="product-card">
+        <img src="images/slide1.jpg" alt="">
+        <h3>Varicose Veins & Calf Muscle Pain</h3>
+      </div>
+      <div class="product-card">
+        <img src="images/slide2.jpg" alt="">
+        <h3>RA Factor</h3>
+      </div>
+      <div class="product-card">
+        <img src="images/slide3.jpg" alt="">
+        <h3>IBS+GUT</h3>
+      </div>
+      <div class="product-card">
+        <img src="images/thyroidback.jpg" alt="">
+        <h3>THYROID</h3>
+      </div>
+    </div>
+  </div>
+
+
+</section>
+
+
+
+
+  <!-- Founder Section -->
+<section class="founder" id="founder">
+  <h2 class="section-title">Our Founder</h2>
+  <div class="founder-container">
+    <div class="founder-img">
+      <img src="images/Screenshot 2025-10-29 132551.png" alt="Founder Image">
+    </div>
+    <div class="founder-content">
+      <h3>SAA clinic skin | hair | Gult | Laser</h3>
+      <p>Personalized Herbal Treatment on chronic Disease.</p>
+      <a href="about.html" class="btn">Read More</a>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="www.youtube.com/aryavishwa_ayurveda"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-cta" style="background-color: #85ec81;">
+  <h2>OUR MOST TREATED :- THYROID</h2>
+  <p>To know more details contact Call : 9923026215 / 7709592485 to Schedule an appointment</p>
+        <a href="thyroid.html" class="btn">Know More</a>
+
+  
+   <a href="https://www.instagram.com/saa_clinic?igsh=MWdhYmdqbGpoM20ybQ==">instagram<i class="fab fa-instagram"></i></a>
+
+</section>
+<!-- image sliding section -->
+<section class="carousel">
+  <div class="carousel-track">
+    <div class="card active">
+      <img src="images/slide.jpg" alt="">
+      <div class="caption">
+        <h3>The 5th Exotic</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide1.jpg" alt="">
+      <div class="caption">
+        <h3>The 5th Exotic</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide2.jpg" alt="">
+      <div class="caption">
+        <h3>The 5th Exotic</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide3.jpg" alt="">
+      <div class="caption">
+        <h3>SY - Traveler LP</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide4.jpg" alt="">
+      <div class="caption">
+        <h3>Another Album</h3>
+        <p>Artist</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide5.jpg" alt="">
+      <div class="caption">
+        <h3>The 5th Exotic</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide6.jpg" alt="">
+      <div class="caption">
+        <h3>The 5th Exotic</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide7.jpg" alt="">
+      <div class="caption">
+        <h3>SY - Traveler LP</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide8.jpg" alt="">
+      <div class="caption">
+        <h3>The 5th Exotic</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/slide9.jpg" alt="">
+      <div class="caption">
+        <h3>The 5th Exotic</h3>
+        <p>Quantic</p>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</section>
+
+<!-- featured products -->
+ <!-- <section class="featured-products">
+  <h2>Our Featured Products</h2>
+  <div class="product-container">
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="images/Screenshot 2025-10-28 222936.png" alt="Shirobala Head & Hair Oil">
+      </div>
+      <h3>Dr. Sheth's for Indian Skin</h3>
+      <div class="rating">★★★★★ <span>1 review</span></div>
+      <p class="price">₹1,499.00</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image hover-icons">
+        <img src="images/Screenshot 2025-10-28 223037.png" alt="Suvarna Prashan Drops">
+        <div class="icons">
+          <i class="fa fa-link"></i>
+          <i class="fa fa-shopping-cart"></i>
+        </div>
+      </div>
+      <h3>Brilante Max Serum</h3>
+      <div class="rating">☆☆☆☆☆</div>
+      <p class="price">₹4,499.00</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="abhyanga.jpg" alt="Abhyanga Oil">
+      </div>
+      <h3>Abhyanga Oil</h3>
+      <div class="rating">☆☆☆☆☆</div>
+      <p class="price">₹1,249.00</p>
+    </div>
+
+  </div>
+</section> -->
+
+<!-- contact services  -->
+<section class="services-cta">
+  <h2>Interested in our services?</h2>
+  <p>Call : 9923026215 / 7709592485 to Schedule an appointment</p>
+   <a href="https://www.instagram.com/saa_clinic?igsh=MWdhYmdqbGpoM20ybQ==">instagram<i class="fab fa-instagram"></i></a>
+
+</section>
+
+
+<!-- Health Packages Section -->
+<!-- <section class="packages" id="packages">
+  <h2 class="section-title">services</h2>
+  <p class="section-subtitle">Create The Life You Want To Live</p>
+
+  <div class="package-container">
+    <!-- Package 1 
+    <div class="package-card">
+      <img src="images/patient1.jpg" alt="Liver Detox & Rejuvenation">
+      <div class="package-info">
+        <h3>Hydra Facial | Medi Facial</h3>
+        <p>  </p>
+        <p class="price">start from: <strong>₹1000</strong></p>
+        <a href="contact.html" class="btn">Book Appointment</a>
+      </div>
+    </div>
+
+    <!-- Package 2 
+    <div class="package-card">
+      <img src="images/patient2.jpg" alt="Reverse Your Age with Ayurveda">
+      <div class="package-info">
+        <h3>Korean Glass Facial</h3>
+        <p>  .</p>
+        <p class="price">start from: <strong>₹1000</strong></p>
+        <a href="contact.html" class="btn">Book Appointment</a>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- therapies section -->
+ <section class="therapies-section">
+  <h2 class="section-title">OUR FEATURED SERVICES</h2>
+  <div class="therapy-container">
+    
+    <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/kidney.jpg" alt="Viddha Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Kidney Treatments</h3>
+        <a href="kidney.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+    <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/diesisi.jpg" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>diesisi Treatments</h3>
+        <a href="diesisi.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/piles.png" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Piles, Fishers, Fistula</h3>
+        <a href="piles.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/liver.jpg" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Liver Treatments</h3>
+        <a href="liver.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/thyroidback.jpg" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Thyroid Treatments</h3>
+        <a href="thyroid.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/diabetes.jpg" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Diabetes Treatments</h3>
+        <a href="diabetes.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/pcod.webp" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>PCOD/PCOS Treatments</h3>
+        <a href="pcod.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/impotency.jpg" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Impotency Treatments</h3>
+        <a href="impotency.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/skin.png" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Skin Treatments</h3>
+        <a href="skin.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/digestive.avif" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Digestive Treatments</h3>
+        <a href="digestive.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/asthama.png" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Asthama Treatments</h3>
+        <a href="asthama.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/parkinson.jpg" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Paralisys, Parkinsons Treatments</h3>
+        <a href="paralisys.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/Corn,Gout Treatments.webp" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Corn,Gout Treatments</h3>
+        <a href="corn.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/weight.jpg" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Weight & Height Treatments</h3>
+        <a href="weight.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+     <div class="therapy-card">
+      <div class="therapy-image">
+        <img src="images/cancer.jpg" alt="Agni Karma">
+      </div>
+      <div class="therapy-content">
+        <h3>Cancer Treatments</h3>
+        <a href="cancer.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- calendar section -->
+ <!-- <section id="appointment-calendar" class="calendar-section">
+  <h2>Book Your Appointment</h2>
+  <div class="calendar-container">
+      <div class="calendar-header">
+          <button id="prevMonth">&lt;</button>
+          <h3 id="monthYear"></h3>
+          <button id="nextMonth">&gt;</button>
+      </div>
+      <div class="calendar-days">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+          <div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div class="calendar-dates" id="calendarDates"></div>
+  </div>
+</section> -->
+
+
+
+  <!-- Footer -->
+<section class="footer">
+  <div class="footer-container">
+    <div class="footer-column about">
+      <h2>About Us</h2>
+      <p>At <b>Dr Ela's Clinic</b>, we believe in healing through nature. Our therapies and herbal remedies rejuvenate your body, mind, and soul with ancient Ayurvedic wisdom.</p>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/saa_clinic?igsh=MWdhYmdqbGpoM20ybQ=="><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@drelaclinic?si=_cCr-H7ExnGHqQg6"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column links">
+      <!-- <img src="images/logo.png" alt="Clinic Logo"> -->
+
+
+      <h2>Useful Links</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="kidney.html">services</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="beauty1.html">Beauty Treatments & Workshops</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column contact">
+      <h2>Get In Touch</h2>
+      <ul>
+        <li><i class="fas fa-map-marker-alt"></i> shree aryavidhwa ayurvedic clinic Plot no 42 Daulatnagar co-operative society ltd Daulatnagar dhankawadi pune maharashtra 411043</li>
+        <li><i class="fas fa-phone"></i> +91 92099 25659</li>
+        <li><i class="fas fa-envelope"></i> info@aryavishwa.com</li>
+      </ul>
+    </div>
+
+  
+
+  <div class="footer-bottom">
+  <div class="social">
+    <!-- Call Button -->
+    <a href="tel:+919923026215" class="call">
+      <i class="fa fa-phone"></i> Call
+    </a>
+
+    <!-- Instagram Link -->
+    <a href="https://www.instagram.com/yourinstagramusername" target="_blank" class="instagram">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+
+    <!-- WhatsApp Link -->
+    <a href="https://wa.me/919923026215" target="_blank" class="whatsapp">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+
+  <p>SAA Ayurvedic Clinic Dr Ela Rasal | Sudhir Rasal 💚</p>
+</div>
+
+  <div class="floating-leaf"></div>
+  <div class="floating-leaf leaf2"></div>
+  <div class="floating-leaf leaf3"></div>
+</section>
+
+
+
+
+  <!-- JavaScript for Slider and Menu -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 🌿 Slider
+  const slides = document.querySelectorAll(".slide");
+  let index = 0;
+  if (slides.length > 0) {
+    setInterval(() => {
+      slides[index].classList.remove("active");
+      index = (index + 1) % slides.length;
+      slides[index].classList.add("active");
+    }, 4000);
+  }
+
+  // 🌸 Navbar Toggle
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      menuToggle.classList.toggle("open");
+    });
+  }
+
+  // ✨ Package Cards Animation
+  const packageCards = document.querySelectorAll(".package-card");
+  if (packageCards.length) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.2 });
+    packageCards.forEach(card => observer.observe(card));
+  }
+
+  // 🌿 Calendar Setup (if exists)
+  const calendarDates = document.querySelector('#appointment-calendar #calendarDates');
+  const monthYear = document.querySelector('#appointment-calendar #monthYear');
+  const prevMonth = document.querySelector('#appointment-calendar #prevMonth');
+  const nextMonth = document.querySelector('#appointment-calendar #nextMonth');
+  if (calendarDates && monthYear && prevMonth && nextMonth) {
+    // renderCalendar() and related code can go here
+  }
+
+  // 💫 Fade-in on Scroll (for elements)
+  const fadeEls = document.querySelectorAll('.quote-left, .video-box, .belief-right');
+  if (fadeEls.length) {
+    const fadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+    fadeEls.forEach(el => fadeObserver.observe(el));
+  }
+
+  // 🪷 Therapies Fade-in
+  const therapyCards = document.querySelectorAll(".therapy-card");
+  if (therapyCards.length) {
+    const fadeInOnScroll = () => {
+      therapyCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) card.style.opacity = "1";
+      });
+    };
+    window.addEventListener("scroll", fadeInOnScroll);
+    fadeInOnScroll();
+  }
+
+  // 🖼️ Image Carousel
+  const imageCards = document.querySelectorAll(".card");
+  let current = 0;
+  const nextBtn = document.querySelector(".next");
+  const prevBtn = document.querySelector(".prev");
+
+  function updateCarousel() {
+    imageCards.forEach((card, index) => {
+      card.classList.remove("active", "left", "right", "hide-left", "hide-right");
+      if (index === current) card.classList.add("active");
+      else if (index === current - 1) card.classList.add("left");
+      else if (index === current + 1) card.classList.add("right");
+      else if (index < current - 1) card.classList.add("hide-left");
+      else if (index > current + 1) card.classList.add("hide-right");
+    });
+  }
+
+  if (imageCards.length && nextBtn && prevBtn) {
+    nextBtn.addEventListener("click", () => {
+      current = (current + 1) % imageCards.length;
+      updateCarousel();
+    });
+    prevBtn.addEventListener("click", () => {
+      current = (current - 1 + imageCards.length) % imageCards.length;
+      updateCarousel();
+    });
+    setInterval(() => {
+      current = (current + 1) % imageCards.length;
+      updateCarousel();
+    }, 6000);
+    updateCarousel();
+  }
+
+  // 🛍️ Featured Products Icons
+  const icons = document.querySelectorAll(".icons i");
+  if (icons.length) {
+    icons.forEach(icon => {
+      icon.addEventListener("click", () => {
+        if (icon.classList.contains("fa-link")) alert("View product details");
+        else if (icon.classList.contains("fa-shopping-cart")) alert("Added to cart!");
+      });
+    });
+  }
+
+  // 🦶 Footer Animation
+  const footer = document.querySelector(".footer");
+  if (footer) {
+    const footerCols = document.querySelectorAll(".footer-column");
+    footerCols.forEach(col => {
+      col.style.opacity = "0";
+      col.style.transform = "translateY(50px)";
+      col.style.transition = "all 0.8s ease";
+    });
+
+    window.addEventListener("scroll", () => {
+      const footerPos = footer.getBoundingClientRect().top;
+      if (footerPos < window.innerHeight - 100) {
+        footerCols.forEach((col, index) => {
+          setTimeout(() => {
+            col.style.opacity = "1";
+            col.style.transform = "translateY(0)";
+          }, index * 150);
+        });
+      }
+    });
+  }
+
+  // 🔽 Navbar Dropdown
+  const dropdowns = document.querySelectorAll(".dropdown");
+  if (dropdowns.length) {
+    dropdowns.forEach(drop => {
+      const menu = drop.querySelector(".dropdown-menu");
+      if (!menu) return;
+      drop.addEventListener("mouseenter", () => menu.style.display = "block");
+      drop.addEventListener("mouseleave", () => menu.style.display = "none");
+    });
+  }
+});
+
+document.querySelectorAll('.dropdown > a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 900) {
+        e.preventDefault();
+        const submenu = link.nextElementSibling;
+        submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+      }
+    });
+  });
+// 🌺 About Page Fade-in Scroll Effect
+const aboutSection = document.querySelector('.about');
+const aboutImg = document.querySelector('.about-img');
+const aboutText = document.querySelector('.about-text');
+if (aboutSection && aboutImg && aboutText) {
+  window.addEventListener('scroll', () => {
+    const rect = aboutSection.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+
+    if (rect.top < windowHeight && rect.bottom > 0) {
+      const scrollProgress = 1 - rect.top / windowHeight;
+      const moveX = Math.min(scrollProgress * 200, 150);
+      aboutImg.style.transform = `translateX(${moveX}px)`;
+    }
+
+    if (rect.top < windowHeight * 0.8) {
+      aboutText.classList.add('visible');
+    } else {
+      aboutText.classList.remove('visible');
+    }
+  });
+}
+
+// 🛒 Product Scroll
+const container = document.querySelector('.product-container');
+const leftBtn = document.querySelector('.scroll-btn.left');
+const rightBtn = document.querySelector('.scroll-btn.right');
+if (container && leftBtn && rightBtn) {
+  let scrollPosition = 0;
+  const cardWidth = 300; // Adjust based on actual width + gap
+
+  rightBtn.addEventListener('click', () => {
+    const maxScroll = container.scrollWidth - container.clientWidth;
+    if (scrollPosition < maxScroll) {
+      scrollPosition += cardWidth;
+      container.style.transform = `translateX(-${scrollPosition}px)`;
+    }
+  });
+
+  leftBtn.addEventListener('click', () => {
+    if (scrollPosition > 0) {
+      scrollPosition -= cardWidth;
+      container.style.transform = `translateX(-${scrollPosition}px)`;
+    }
+  });
+
+  // Optional Auto Scroll
+  setInterval(() => {
+    const maxScroll = container.scrollWidth - container.clientWidth;
+    scrollPosition = (scrollPosition >= maxScroll) ? 0 : scrollPosition + cardWidth;
+    container.style.transform = `translateX(-${scrollPosition}px)`;
+  }, 4000);
+}
+
+//  first pop up of the ayurveda or beauty
+   var modal = document.getElementById("welcomePopup");
+    
+    // Get the new Ayurveda button element
+    var ayurvedaBtn = document.getElementById("ayurvedaStay");
+
+    // Function to display the modal (stays the same)
+    function showPopup() {
+        modal.style.display = "block";
+    }
+
+    // NEW: Function to hide the modal and stay on the current page
+    function hidePopup() {
+        modal.style.display = "none";
+    }
+
+    // Event listener for the Ayurveda button
+    ayurvedaBtn.addEventListener('click', function(event) {
+        // Prevent the default anchor action (e.g., jumping to the top of the page)
+        event.preventDefault(); 
+        hidePopup();
+    });
+
+    // Call the function when the entire page is loaded (stays the same)
+    window.onload = showPopup;
+</script>
+
+
+
+
+
+
+</body>
+</html>
+provide me a new file i want only latest section,healing section,services,founder,services-cta,and provide new file with these sections only html css js in one file 

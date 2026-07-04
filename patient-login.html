@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Login | Ayurvedic Clinic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Patient Login</h2>
+
+    <input type="text" id="patientName" placeholder="Enter Full Name">
+    <button onclick="patientLogin()">Login</button>
+</div>
+
+<script>
+    function patientLogin() {
+        let name = document.getElementById("patientName").value.trim();
+
+        if (name === "") {
+            alert("Please enter your name");
+            return;
+        }
+
+        // Get all stored patients
+        let patients = JSON.parse(localStorage.getItem("patients")) || [];
+
+        // Check if patient already exists
+        let existingPatient = patients.find(
+            p => p.name.toLowerCase() === name.toLowerCase()
+        );
+
+        let patientData;
+
+        if (existingPatient) {
+            // Existing patient → keep same ID
+            patientData = existingPatient;
+        } else {
+            // New patient → create ID only once
+            patientData = {
+                name: name,
+                id: "AYU" + Date.now().toString().slice(-6)
+            };
+            patients.push(patientData);
+            localStorage.setItem("patients", JSON.stringify(patients));
+        }
+
+        // Store current login session
+        localStorage.setItem("currentPatient", JSON.stringify(patientData));
+
+        // Redirect to dashboard
+        window.location.href = "patient-dashboard.html";
+    }
+</script>
+
+</body>
+</html>

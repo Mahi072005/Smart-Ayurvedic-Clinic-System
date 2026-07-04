@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thyroid Treatment - Ayurvedic Recovery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;background:#fff;color:#333;}
+
+     /* Navbar */
+    .header{background:#1b5e20;}
+    .navbar{background:#2e7d32;padding:12px 0;text-align:center;}
+    .navbar ul{list-style:none;}
+    .navbar ul li{display:inline-block;margin:0 10px;}
+    .navbar ul li a{color:#fff;text-decoration:none;font-weight:500;transition:0.3s;}
+    .navbar ul li a:hover{color:#c8e6c9;}
+    .navbar ul li{display:inline-block;margin:0 10px; position: relative;}
+/* Dropdown specific styles */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #2e7d32; /* Match navbar background */
+    min-width: 250px; /* Increased width for longer links */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    top: 100%; /* Position right below the main link */
+    left: 50%;
+    transform: translateX(-50%); /* Center the dropdown */
+    padding: 10px 0;
+    border-radius: 0 0 5px 5px;
+    text-align: left;
+}
+
+.dropdown-content a {
+    color: white !important; /* Force white text */
+    padding: 10px 20px;
+    text-decoration: none;
+    display: block;
+    font-weight: 400;
+    font-size: 0.95rem;
+}
+
+.dropdown-content a:hover {
+    background-color: #4CAF50; /* A nice hover color */
+    color: #fff !important;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block; /* Show the dropdown on hover */
+}
+
+/* Updated Responsive */
+@media(max-width:900px){
+    /* ... existing responsive styles ... */
+    /* Remove display:inline-block on small screens for vertical stack */
+    .navbar ul li{display:block;margin:5px 0;} 
+    /* Adjust dropdown positioning for mobile view */
+    .dropdown-content {
+        position: relative;
+        left: 0;
+        transform: none;
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        text-align: center;
+    }
+}
+
+    /* Hero Section */
+    .hero{
+      background:linear-gradient(rgba(0,128,0,0.55),rgba(0,128,0,0.55)),
+      url('images/digestive.avif') center/cover no-repeat;
+      color:#fff;text-align:left;padding:80px 10%;
+    }
+    .hero h1{font-size:48px;font-weight:700;}
+    .breadcrumb{margin-top:10px;font-size:16px;}
+    .breadcrumb a{color:#c8e6c9;text-decoration:none;}
+
+    /* Content Section */
+    .content-section{padding:80px 10%;background:#f9fff9;}
+    .content-container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+    .video-side video{
+      width:450px;
+      height:auto;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+      object-fit:cover;
+    }
+    .text-side{flex:1;padding-left:40px;}
+    .text-side h2{font-size:36px;font-weight:700;color:#1b5e20;}
+    .text-side h3{font-size:22px;color:#2e7d32;margin-top:10px;margin-bottom:15px;}
+    .text-side p{line-height:1.7;color:#444;margin-bottom:10px;}
+
+    /* List Section */
+    .services-list{margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;}
+    .services-list ul{list-style:none;flex:1;margin-right:20px;}
+    .services-list li{font-weight:500;color:#2e7d32;margin:10px 0;}
+    .services-list i{color:#43a047;margin-right:10px;font-size:10px;}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .content-container{flex-direction:column;text-align:center;}
+      .text-side{padding:0;margin-top:30px;}
+      .video-side video{width:100%;max-width:500px;}
+      .services-list{flex-direction:column;}
+    }
+
+         /* ---------- Footer ---------- */
+.footer {
+  background: linear-gradient(180deg, #e2f0d9 0%, #c8e6c9 100%);
+  color: #2d4739;
+  position: relative;
+  overflow: hidden;
+  padding: 70px 10% 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-column h2 {
+  margin-bottom: 20px;
+  color: #2e7d32;
+  font-size: 1.4rem;
+  position: relative;
+}
+
+.footer-column h2::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background-color: #81c784;
+  border-radius: 10px;
+}
+
+.footer-column p,
+.footer-column li,
+.footer-column a {
+  color: #2d4739;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  transition: 0.3s;
+}
+
+.footer-column ul { list-style: none; padding: 0; }
+
+.footer-column a:hover { color: #1b5e20; letter-spacing: 0.5px; }
+
+.social-icons a {
+  display: inline-block;
+  color: #fff;
+  background: #66bb6a;
+  margin: 5px;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.4s ease;
+}
+
+.social-icons a:hover {
+  background: #388e3c;
+  transform: rotate(360deg);
+}
+
+.footer-bottom .social a {
+  margin-left: 10px;
+  padding: 8px 20px;
+  border-radius: 25px;
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-bottom .social a.call { background: #007f3e; }
+.footer-bottom .social a.facebook { background: #3b5998; }
+.footer-bottom .social a.whatsapp { background: #25d366; }
+
+.footer-bottom .social a:hover { opacity: 0.9; }
+
+.brand-logos img {
+  width: 80px;
+  margin: 10px;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+  transition: transform 0.4s;
+}
+
+.brand-logos img:hover { transform: scale(1.1); }
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  font-size: 0.9rem;
+  color: #1b5e20;
+}
+
+@media (max-width: 768px) {
+    .footer-container { flex-direction: column; align-items: center; text-align: center; }
+  .footer-column h2::after { left: 50%; transform: translateX(-50%); }
+
+ }
+
+ .services-section {
+  padding: 60px 20px;
+  background: #fffaf7; /* soft background */
+  font-family: "Poppins", sans-serif;
+}
+
+.services-list h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #4a2c2a; /* elegant brown tone */
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.services-list h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background-color: #b87f64;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+.treatment-columns {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.treatment-columns ul {
+  list-style: none;
+  padding: 0;
+}
+
+.treatment-columns li {
+  margin: 12px 0;
+}
+
+.treatment-columns a {
+  text-decoration: none;
+  color: #333;
+  font-size: 1rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.treatment-columns a:hover {
+  color: #b87f64;
+  transform: translateX(5px);
+}
+
+.treatment-columns i {
+  color: #b87f64;
+  margin-right: 8px;
+}
+
+/* Responsive for small screens */
+@media (max-width: 768px) {
+  .treatment-columns {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+}
+
+.appointment-btn {
+  position: absolute;           /* So it can sit on top of the video */
+  top: 350px;                    /* Distance from top of the page or video */
+  right: 50px;                  /* Distance from right edge */
+  background: linear-gradient(135deg, #16793f, #2424d2);
+  color: #fff;
+  padding: 14px 420px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 18px rgba(46, 125, 50, 0.35);
+  transition: all 0.3s ease;
+  display: inline-block;
+  z-index: 10;                  /* Keeps it above the video */
+}
+
+.appointment-btn:hover {
+  background: linear-gradient(135deg, #1b5e20, #388e3c);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(46, 125, 50, 0.45);
+}
+
+/* 🌿 Optional glow animation (subtle) */
+.appointment-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.appointment-btn:hover::after {
+  opacity: 1;
+}
+
+/* 📱 Responsive for mobile */
+@media (max-width: 768px) {
+  .appointment-btn {
+    top: 20px;
+    right: 20px;
+    padding: 10px 26px;
+    font-size: 0.9rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+   <header class="header">
+    <div class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About <i class="fa fa-caret-down"></i></a></li>
+ <li class="dropdown">
+                <a href="#">Services <i class="fa fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="kidney.html">Kidney Treatments</a>
+                    <a href="diesisi.html">diesisi Treatments</a>
+                    <a href="piles.html">Piles, Fishers, Fistula Treatments</a>
+                    <a href="impotency.html">Impotency Treatments</a>
+                    <a href="skin.html">Skin Treatments</a>
+                    <a href="weight.html">Weight & Height Treatments</a>
+                    <a href="liver.html">Liver Treatments</a>
+                    <a href="diabetes.html">Diabetes Treatments</a>
+                    <a href="pcod.html">PCOD/PCOS Treatments</a>
+                    <a href="asthama.html">Asthma Treatments</a>
+                    <a href="arthritis.html">Arthritis Treatments</a>
+                    <a href="corn.html">Corn, Gout Treatments</a>
+                    <a href="cancer.html">Cancer Treatments</a>
+                </div>
+            </li>      
+            <li><a href="beauty1.html">Beauty Treatments</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="hero">
+      <h1>Digestive Recovery - Ayurvedic Healing</h1>
+      <div class="breadcrumb">
+        <a href="#">Home</a> &gt; <span>Digestive Treatment</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <section class="content-section">
+    <div class="content-container">
+      <div class="video-side">
+        <!-- 🔹 Autoplay, Muted, Loop Video (Replace with your clinic video URL) -->
+        <video autoplay muted loop playsinline>
+          <source src="images/thyroid.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="text-side">
+        <h2>Digestive Recovery at Our Clinic</h2>
+        <h3>Ayurvedic Approach</h3>
+        <p>
+          Digestive Problems Ayurvedic Treatments
+The act of eating is life giving. All human beings & even non living things required food or fuel to work properly. But the requirement is not just the food but the correct time, quantity & quality of taking that food.
+        </p>
+        <p>
+          We use Ayurvedic Therapies for Digestive Problems
+Constipation – It refers to the bowel movements that are infrequent & hard to pass. But constipation is actually a symptom & not a disease so treatment of it lies in first finding its actual cause. It can be improper diet, hormonal imbalance or any other thing. It can be cured with ayurvedic treatement for digestion related problems.
+
+Hyper acidity/Heartburn/GERD – chest burning, pain & cough are the symptoms a person face in this problem. Best way to prevent this problem is to avoid various triggers such as certain foods, medications, obesity, or even stress in few people. Ayurvedic treatement for digestion related problems is the best way to prevent it.
+
+Gallstones – gall bladder is a small organ located beneath the liver which stores the bile, a product produced by the liver. After taking the meals, gallbladder contracts & put this bile into intestines to aids in digestion. But sometimes due to high cholesterol level in bile, it becomes hardened & not easily passed to intestines & blocks the exit from gallbladder. It can cause jaundice, indigestion, gas, vomiting & various other digestion problems.
+        </p>
+        <p>
+          Experience the gentle yet powerful healing of Ayurveda and restore your health naturally and safely.
+        </p>
+      </div>
+       <a href="contact.html?subject=Appointment%20related%20to%20digestive%20Treatment" class="appointment-btn">
+  Book Appointment
+</a>
+    </div>
+
+   <section class="services-section">
+  <div class="services-list">
+    <h1>More Treatments in Dr Ela's Clinic</h1>
+    <div class="treatment-columns">
+      <ul>
+        <li><a href="kidney.html"><i class="fa fa-square-full"></i> Kidney Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> diesisi Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Piles, Fishers, Fistula Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Impotency Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Skin Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Weight & Height Treatments</a></li>
+      </ul>
+
+      <ul>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Liver Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Diabetes Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> PCOD/PCOS Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Asthma Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Arthritis Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Corn, Gout Treatments</a></li>
+        <li><a href="thyroid.html"><i class="fa fa-square-full"></i> Cancer Treatments</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer html -->
+<section class="footer">
+  <div class="footer-container">
+    <div class="footer-column about">
+      <h2>About Us</h2>
+      <p>At <b>Dr Ela's Clinic</b>, we believe in healing through nature. Our therapies and herbal remedies rejuvenate your body, mind, and soul with ancient Ayurvedic wisdom.</p>
+       <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/saa_clinic?igsh=MWdhYmdqbGpoM20ybQ=="><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@drelaclinic?si=_cCr-H7ExnGHqQg6"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column links">
+      <!-- <img src="images/logo.png" alt="Clinic Logo"> -->
+
+
+      <h2>Useful Links</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="kidney.html">services</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="beauty1.html">Beauty Treatments & Workshops</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column contact">
+      <h2>Get In Touch</h2>
+      <ul>
+        <li><i class="fas fa-map-marker-alt"></i> shree aryavidhwa ayurvedic clinic Plot no 42 Daulatnagar co-operative society ltd Daulatnagar dhankawadi pune maharashtra 411043</li>
+        <li><i class="fas fa-phone"></i> +91 92099 25659</li>
+        <li><i class="fas fa-envelope"></i> info@aryavishwa.com</li>
+      </ul>
+    </div>
+
+  
+
+  <div class="footer-bottom">
+  <div class="social">
+    <!-- Call Button -->
+    <a href="tel:+919923026215" class="call">
+      <i class="fa fa-phone"></i> Call
+    </a>
+
+    <!-- Instagram Link -->
+    <a href="https://www.instagram.com/saa_clinic?igsh=MWdhYmdqbGpoM20ybQ==" target="_blank" class="instagram">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+
+    <!-- WhatsApp Link -->
+    <a href="https://wa.me/919923026215" target="_blank" class="whatsapp">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+
+  <p>SAA Ayurvedic Clinic Dr Ela Rasal | Sudhir Rasal 💚</p>
+</div>
+
+  
+</section>
+
+  <script>
+    // Optional dropdown demo
+    document.addEventListener("DOMContentLoaded", () => {
+      const dropdowns = document.querySelectorAll(".navbar ul li a i");
+      dropdowns.forEach(icon => {
+        icon.addEventListener("click", e => {
+          alert("Dropdown menu can be implemented here!");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
